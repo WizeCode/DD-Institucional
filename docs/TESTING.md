@@ -1,0 +1,138 @@
+# Testes e CI
+
+Há **um só ponto de teste**: o site rodando, visto por HTTP e pelo navegador. Não
+há teste unitário. A suíte faz o build, sobe o site no mesmo motor da Cloudflare
+(`workerd`) e o visita. Nenhum teste chama terceiros: o navegador só alcança o
+próprio site.
+
+## Como rodar
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm run test:e2e
+```
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run test:e2e` | tudo |
+| `npm run test:e2e:pages` | rotas, textos, metadados, redirecionamento e 404 |
+| `npm run test:e2e:interaction` | menus, rodapé e teclado |
+| `npm run test:e2e -- -- --headed` | o que vem depois do segundo `--` vai para o Playwright |
+| `npm run e2e:site` | só o site, para repetir testes sem novo build |
+
+Com o `e2e:site` aberto, a suíte o reaproveita **sem refazer o build**. Depois de
+mudar o código, reinicie-o.
+
+`E2E_BASE_URL` aponta a suíte para outro endereço, `E2E_WORKERS` muda o paralelismo
+e `E2E_SKIP_BUILD=1` usa o último build. O relatório fica em `playwright-report/`.
+
+## Onde fica cada coisa
+
+```
+e2e/
+  tests/pages/         um arquivo por página
+  tests/interaction/   um arquivo por parte interativa
+  support/             checkPage() e a comparação de texto
+  contract/            o tipo das diferenças declaradas
+  snapshots/text/      textos de referência
+  site/, scripts/      sobem o site e chamam o Playwright
+```
+
+## Textos de referência
+
+`e2e/snapshots/text/` guarda o texto das oito páginas do site em WordPress, lido
+em dezembro de 2026 das páginas públicas: o `innerText` do conteúdo principal numa
+janela de 1440 px, uma linha por bloco. O cabeçalho e o rodapé eram iguais nas oito
+páginas e ficam em `header.txt` e `footer.txt`. Não há dado de Lead.
+
+São a fonte da verdade. **Nunca os edite para um teste passar**: se o site novo
+difere de propósito, declare a diferença; se difere sem querer, corrija o site.
+
+### Quais páginas já são comparadas
+
+| Página | Referência | Comparada |
+| --- | --- | --- |
+| `/politica-de-privacidade` | `politica-de-privacidade` | sim |
+| cabeçalho e rodapé | `header`, `footer` | sim |
+| `/` | `home` | quando a página existir |
+| `/solucoes/climatizacao` | `solucoes-climatizacao` | quando a página existir |
+| `/solucoes/seguranca` | `solucoes-seguranca` | quando a página existir |
+| `/solucoes/automacao` | `solucoes-automacao` | quando a página existir |
+| `/solucoes/energia-solar` | `solucoes-energia-solar` | quando a página existir |
+| `/solucoes/quadro-eletrico` | `solucoes-quadro-eletrico` | quando a página existir |
+| `/solucoes/instalacao-eletrica` | `solucoes-instalacao-eletrica` | quando a página existir |
+
+Não há teste pulado nem desativado para as páginas que faltam: elas ainda não têm
+teste. `e2e/tests/pages/` é que diz o que está ligado.
+
+### Como ligar a comparação de uma página
+
+Crie **um arquivo novo** em `e2e/tests/pages/`, sem mexer nos outros:
+
+```ts
+// e2e/tests/pages/<pagina>.spec.ts
+import { checkPage } from "../../support/check-page"
+
+checkPage({
+    path: "/solucoes/<slug>",
+    reference: "solucoes-<slug>",
+    title: "<título da página atual>",
+    description: "<descrição da página atual>",
+    heading: "<título principal>",
+})
+```
+
+`checkPage()` cobre a resposta 200, o conteúdo sem JavaScript, o texto palavra por
+palavra, o título, a descrição, o endereço canônico e o redirecionamento da barra
+final.
+
+## Diferenças propositais
+
+O que o site novo faz diferente é declarado **no teste que o confere**, com o
+motivo, o valor antigo e o novo:
+
+```ts
+const contactAnchor: Difference = {
+    reason: "Por que mudou, e onde foi decidido (#2).",
+    before: "#contato",
+    after: "/#contato",
+}
+```
+
+Para texto, passe a lista em `textDifferences` do `checkPage()`. Uma diferença cujo
+`before` não está na referência faz o teste falhar, então não sobra declaração
+velha. A suíte imprime no fim todas as que usou.
+
+As que não são texto nem destino de link, e por isso não aparecem nessa lista:
+
+| Diferença | Motivo |
+| --- | --- |
+| Endereço canônico sem barra final | é o endereço novo de cada página |
+| Na Política de Privacidade, o título é `h1` e as seções são `h2` | a página não tinha `h1`; a aparência é a mesma |
+| O foco do teclado é visível | o tema do WordPress o escondia |
+| O logo do rodapé leva ao início e tem texto alternativo | era uma imagem sem link nem descrição |
+| `Esc` fecha o submenu de SOLUÇÕES | não havia como fechá-lo pelo teclado |
+| Fontes e imagens vêm do próprio site | nada é pedido a terceiros |
+
+## CI
+
+O workflow [`site.yml`](../.github/workflows/site.yml) roda em **todo PR** e em cada
+push na `development`. Não usa segredos e não publica nada. São dois checks, que
+rodam em paralelo:
+
+| Nome exato do check | O que confere |
+| --- | --- |
+| `Tipos e lint` | `typecheck`, `lint` sem avisos e `format:check` |
+| `Build e testes` | build de produção e a suíte inteira |
+
+Para que nenhum PR entre sem eles, os dois nomes precisam ser marcados como
+obrigatórios nas regras da `development` **e** da `main` (GitHub → Settings →
+Rules). Na `development`, o merge permitido é o **squash**; na `main`, o **merge
+normal**. Renomear um job trava todos os merges até a regra ser atualizada: mude o
+workflow, esta tabela e a regra juntos.
+
+Quando `Build e testes` falha, o relatório fica no artefato `relatorio-dos-testes`,
+por sete dias.

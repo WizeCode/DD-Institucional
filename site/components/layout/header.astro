@@ -1,0 +1,61 @@
+---
+import DesktopMenu from "@/site/components/layout/desktop-menu.astro"
+import { MobileMenu } from "@/site/components/layout/mobile-menu"
+import ButtonLink from "@/site/components/ui/button-link.astro"
+import Logo, { type LogoData } from "@/site/components/ui/logo.astro"
+
+/**
+ * Header of every page. Only the mobile menu is React, loaded only on the
+ * screen sizes that show it.
+ */
+interface Link {
+    label: string
+    href: string
+}
+
+export interface MenuItem extends Link {
+    submenu?: Link[]
+}
+
+export interface HeaderData {
+    logo: LogoData
+    /** Name of the menu for screen readers. */
+    menuLabel: string
+    menu: MenuItem[]
+    quote: Link
+    mobileMenu: {
+        /** Name of the panel for screen readers. */
+        title: string
+        openLabel: string
+        closeLabel: string
+        /** Opens in a new tab. */
+        quote: Link
+    }
+}
+
+interface Props {
+    data: HeaderData
+}
+
+const { logo, menuLabel, menu, quote, mobileMenu } = Astro.props.data
+---
+
+<header
+    class="flex h-24 items-center justify-between bg-chrome px-4 text-base font-bold text-chrome-foreground"
+>
+    <div class="lg:flex-1">
+        <Logo data={logo} width={176} loading="eager" class="block w-fit" />
+    </div>
+    <DesktopMenu label={menuLabel} items={menu} class="hidden lg:block" />
+    <div class="hidden flex-1 justify-end lg:flex">
+        <ButtonLink href={quote.href}>{quote.label}</ButtonLink>
+    </div>
+    <div class="lg:hidden">
+        <MobileMenu
+            client:media="(width < 64.0625rem)"
+            items={menu}
+            label={menuLabel}
+            {...mobileMenu}
+        />
+    </div>
+</header>

@@ -1,0 +1,58 @@
+---
+import { ChevronsRight } from "lucide-react"
+
+/**
+ * Whole page for a legal document, written as a sequence of blocks.
+ *
+ * ```astro
+ * <LegalPage data={content} />
+ * ```
+ */
+export type LegalBlock =
+    { heading: string } | { paragraph: string } | { list: string[] }
+
+export interface LegalPageData {
+    title: string
+    blocks: LegalBlock[]
+}
+
+interface Props {
+    data: LegalPageData
+}
+
+const { title, blocks } = Astro.props.data
+---
+
+<article
+    class="mx-auto max-w-[82.5rem] px-10 py-12 text-center text-base leading-[1.4] wrap-anywhere lg:text-left"
+>
+    <h1 class="mb-10 text-center text-[2rem] leading-[1.4] font-bold">
+        {title}
+    </h1>
+    <div class="space-y-2">
+        {
+            blocks.map((block) => {
+                if ("heading" in block)
+                    return (
+                        <h2 class="mt-10 mb-4 text-[2rem] leading-[1.4] font-bold">
+                            {block.heading}
+                        </h2>
+                    )
+                if ("paragraph" in block) return <p>{block.paragraph}</p>
+                return (
+                    <ul class="space-y-2">
+                        {block.list.map((item) => (
+                            <li class="flex justify-center gap-1 lg:justify-start">
+                                <ChevronsRight
+                                    className="mt-0.5 size-4 shrink-0"
+                                    aria-hidden="true"
+                                />
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                )
+            })
+        }
+    </div>
+</article>

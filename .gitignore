@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Cloudflare build output and local secrets
+/.cloudflare/
+.dev.vars*
+!.dev.vars.example
+
+# Playwright
+/playwright-report/
+/test-results/

@@ -1,0 +1,54 @@
+---
+import "@/site/styles/globals.css"
+import { Font } from "astro:assets"
+import Footer from "@/site/components/layout/footer.astro"
+import Header from "@/site/components/layout/header.astro"
+import SkipLink from "@/site/components/layout/skip-link.astro"
+import PageMetadata from "@/site/components/seo/page-metadata.astro"
+import { footer, header, skipLink } from "@/site/data/layout.data"
+import { siteMetadata } from "@/site/data/site.data"
+
+/**
+ * Document shared by every page: `<head>`, header and footer.
+ *
+ * ```astro
+ * <BaseLayout title={metadata.title} canonical="/politica-de-privacidade">
+ * ```
+ */
+interface Props {
+    /** Without the " | Derivada Engenharia" suffix. */
+    title: string
+    /** Site description when the page has none of its own. */
+    description?: string
+    /** Path of the page; absent when it has no address of its own (404). */
+    canonical?: string
+}
+
+const { title, description = siteMetadata.description, canonical } = Astro.props
+---
+
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Font cssVariable="--font-montserrat" preload />
+        <PageMetadata
+            title={title}
+            description={description}
+            canonical={canonical}
+        />
+    </head>
+    <body class="flex min-h-dvh flex-col">
+        <SkipLink {...skipLink} />
+        <Header data={header} />
+        <main
+            id={skipLink.href.slice(1)}
+            tabindex="-1"
+            class="grow outline-none"
+        >
+            <slot />
+        </main>
+        <Footer data={footer} />
+    </body>
+</html>

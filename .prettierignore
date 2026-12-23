@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.astro/
+.cloudflare/
+.turbo/
+coverage/
+pnpm-lock.yaml
+.pnpm-store/
+playwright-report/
+test-results/
