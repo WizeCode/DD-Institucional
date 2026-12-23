@@ -1,14 +1,10 @@
 ---
 import { icons, type IconName } from "@/lib/icons"
+import type { Link } from "@/lib/link"
 import Logo, { type LogoData } from "@/site/components/ui/logo.astro"
 import RichText from "@/site/components/ui/rich-text.astro"
 
 /** Footer of every page. Social links and the credit open in a new tab. */
-interface Link {
-    label: string
-    href: string
-}
-
 export interface FooterData {
     logo: LogoData
     socials: (Link & { icon: IconName })[]

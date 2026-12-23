@@ -159,7 +159,6 @@ vite.config.ts.timestamp-*
 # Cloudflare build output and local secrets
 /.cloudflare/
 .dev.vars*
-!.dev.vars.example
 
 # Playwright
 /playwright-report/

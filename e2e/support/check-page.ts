@@ -5,9 +5,9 @@ import { expectReferenceText } from "./text"
 
 /** Address the site declares to search engines, whatever host serves it. */
 const CANONICAL_ORIGIN = "https://www.derivadaengenharia.com"
-export const PERMANENT = [301, 308]
+const PERMANENT = [301, 308]
 
-export interface PageContract {
+interface PageContract {
     path: string
     /** Name of the reference file in e2e/snapshots/text, without `.txt`. */
     reference: string
@@ -22,23 +22,21 @@ export interface PageContract {
 export function checkPage(contract: PageContract) {
     const { path, title, description, heading } = contract
 
-    test(`${path} abre com o conteúdo principal, mesmo sem JavaScript`, async ({
-        browser,
-        request,
-    }) => {
-        const response = await request.get(path, { maxRedirects: 0 })
-        expect(response.status()).toBe(200)
+    test.describe("sem JavaScript", () => {
+        test.use({ javaScriptEnabled: false })
 
-        const context = await browser.newContext({
-            baseURL,
-            javaScriptEnabled: false,
+        test(`${path} abre com o conteúdo principal`, async ({
+            page,
+            request,
+        }) => {
+            const response = await request.get(path, { maxRedirects: 0 })
+            expect(response.status()).toBe(200)
+
+            await page.goto(path)
+            await expect(
+                page.getByRole("heading", { level: 1, name: heading })
+            ).toBeVisible()
         })
-        const page = await context.newPage()
-        await page.goto(path)
-        await expect(
-            page.getByRole("heading", { level: 1, name: heading })
-        ).toBeVisible()
-        await context.close()
     })
 
     test(`${path} mantém os textos`, async ({ page }) => {

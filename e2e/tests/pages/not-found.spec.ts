@@ -7,6 +7,12 @@ const search: Difference<{ hint: string; wayBack: string }> = {
     after: { hint: "", wayBack: "Voltar para o início" },
 }
 
+const title: Difference = {
+    reason: "404: o título da aba estava em inglês, por falta de tradução do WordPress. Agora está em português, como o resto do site (#2).",
+    before: "404 - Page not found - Derivada Engenharia",
+    after: "Página não encontrada | Derivada Engenharia",
+}
+
 // `/solucoes` never had a page of its own.
 for (const path of [
     "/endereco-que-nao-existe",
@@ -42,9 +48,7 @@ test("a página 404 fica fora dos buscadores e sem endereço canônico", async (
     page,
 }) => {
     await page.goto("/endereco-que-nao-existe")
-    await expect(page).toHaveTitle(
-        "Página não encontrada | Derivada Engenharia"
-    )
+    await expect(page).toHaveTitle(expected(title))
     await expect(page.locator("meta[name=robots]")).toHaveAttribute(
         "content",
         "noindex"

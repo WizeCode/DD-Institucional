@@ -1,6 +1,6 @@
 import type { NotFoundData } from "@/site/components/templates/not-found.astro"
 
-export const metadata = { title: "Página não encontrada" }
+export const metadata = { title: "Página não encontrada | Derivada Engenharia" }
 
 export const content: NotFoundData = {
     title: "Oops! Página Não Encontrada.",

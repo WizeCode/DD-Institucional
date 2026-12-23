@@ -9,15 +9,11 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet"
 import { MenuIcon } from "@/lib/custom-icons"
+import type { Link, MenuItem } from "@/lib/link"
 import { cn } from "@/lib/utils"
 
-interface Link {
-    label: string
-    href: string
-}
-
 interface MobileMenuProps {
-    items: (Link & { submenu?: Link[] })[]
+    items: MenuItem[]
     label: string
     title: string
     openLabel: string

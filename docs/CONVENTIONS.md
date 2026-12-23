@@ -66,7 +66,7 @@ O dado é sempre serializável (string, número, array, objeto simples), nunca J
 - **Ícone** entra por string (`icon: "whatsapp"`), resolvida em `lib/icons.ts`.
   Ícone novo é uma linha nesse registro.
 - **Destaque** usa marcador, traduzido por `<RichText>`: `*texto*` vira
-  `text-primary`, `_texto_` vira `<em>`.
+  `text-primary`.
 
 O que várias partes do site repetem (as Soluções, o telefone, o WhatsApp) tem uma
 fonte só, em `lib/`.

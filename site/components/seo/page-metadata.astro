@@ -1,6 +1,4 @@
 ---
-import { siteMetadata } from "@/site/data/site.data"
-
 /** Search and icon tags. A page without its own address stays out of search. */
 interface Props {
     title: string
@@ -11,7 +9,7 @@ interface Props {
 const { title, description, canonical } = Astro.props
 ---
 
-<title>{`${title}${siteMetadata.titleSuffix}`}</title>
+<title>{title}</title>
 <meta name="description" content={description} />
 {
     canonical ? (

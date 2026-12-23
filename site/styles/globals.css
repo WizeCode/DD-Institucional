@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 
 @theme inline {
-    /* Where the desktop header takes over, as in the WordPress theme. */
+    /* Where the desktop header takes over, as in the WordPress theme.
+       Media queries cannot read it: header.astro and mobile-menu.tsx repeat it. */
     --breakpoint-lg: 64.0625rem;
 
     --font-sans: var(--font-montserrat);
@@ -15,7 +16,6 @@
     --color-chrome: var(--chrome);
     --color-chrome-foreground: var(--chrome-foreground);
     --color-panel: var(--panel);
-    --color-ring: var(--ring);
 }
 
 :root {

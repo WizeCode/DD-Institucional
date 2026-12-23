@@ -27,7 +27,7 @@ TypeScript · Tailwind v4 · shadcn/ui · Prettier · ESLint. Suíte Playwright
   imagem importada). **Nunca JSX, markup nem função no `.data.ts`.**
   - Ícone entra por **string**, resolvida pelo registro `lib/icons.ts`.
   - Destaque usa marcador, traduzido por `<RichText>`: `*texto*` vira
-    `text-primary`, `_texto_` vira `<em>`.
+    `text-primary`.
 - **A página é só composição:** `site/pages/*.astro` importa o `.data.ts`,
   escolhe componentes, injeta props.
 

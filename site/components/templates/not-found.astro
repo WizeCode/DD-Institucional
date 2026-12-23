@@ -1,11 +1,18 @@
 ---
+import type { Link } from "@/lib/link"
 import ButtonLink from "@/site/components/ui/button-link.astro"
 
-/** Whole page for an address that does not exist. */
+/**
+ * Whole page for an address that does not exist, with a way back.
+ *
+ * ```astro
+ * <NotFound data={content} />
+ * ```
+ */
 export interface NotFoundData {
     title: string
     description: string
-    link: { label: string; href: string }
+    link: Link
 }
 
 interface Props {
