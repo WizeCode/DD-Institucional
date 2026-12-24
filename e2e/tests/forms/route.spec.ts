@@ -1,5 +1,6 @@
 import { NO_EMAIL_URL, WRONG_WEBHOOK_URL } from "../../site/ports.mjs"
 import {
+    backupRecipients,
     expectBackups,
     deliveries,
     openBackup,
@@ -229,6 +230,18 @@ test("no celular, uma palavra enorme não alarga o e-mail de backup", async ({
     expect(
         await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBeLessThanOrEqual(375)
+})
+
+test("o e-mail de backup vai para cada endereço configurado", async ({
+    request,
+}) => {
+    const data = lead()
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+
+    await expect
+        .poll(() => backupRecipients(data.nome))
+        .toBe("backup@example.com, copy@example.com")
 })
 
 test("o backup não é usado quando o n8n aceita", async ({ request }) => {

@@ -1,5 +1,6 @@
+import { readFile } from "node:fs/promises"
 import type { Page } from "@playwright/test"
-import { FAKE_WEBHOOK_SECRET, STUB_URL } from "../site/ports.mjs"
+import { FAKE_WEBHOOK_SECRET, SITE_LOG, STUB_URL } from "../site/ports.mjs"
 import { baseURL, stagingURL } from "./env"
 import { submissionBlock } from "./submission-guard"
 import { expect, test } from "./test"
@@ -85,4 +86,16 @@ export async function expectBackups(name: string, count: number) {
     const kept = await read()
     expect(kept).toHaveLength(count)
     return kept
+}
+
+/**
+ * Who the backup e-mail about this visitor went to. Only the log of the local
+ * runtime has it: the files it writes hold the body of the message.
+ */
+export async function backupRecipients(name: string) {
+    const log = await readFile(SITE_LOG, "utf8")
+    const message = log
+        .split("send_email binding called")
+        .find((entry) => entry.includes(name))
+    return message?.match(/^To: (.*)$/m)?.[1]
 }
