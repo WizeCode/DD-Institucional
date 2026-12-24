@@ -1,0 +1,54 @@
+---
+import { icons, type IconName } from "@/lib/icons"
+import type { Link } from "@/lib/link"
+import ButtonLink from "@/site/components/ui/button-link.astro"
+import CoverImage, {
+    type CoverImageData,
+} from "@/site/components/ui/cover-image.astro"
+import SlantedEdges from "@/site/components/ui/slanted-edges.astro"
+
+/**
+ * What every opening shares: the darkened picture between two slanted yellow
+ * stripes and the two buttons. The text goes in the slot, with its own space
+ * before the buttons. Pages use `HeroImage` or `HeroIcon`.
+ */
+export interface HeroFrameData {
+    /** The icon shows up when the mouse is over the button. */
+    primary: Link & { icon: IconName }
+    secondary: Link
+    image: CoverImageData
+}
+
+type Props = HeroFrameData
+
+const { primary, secondary, image } = Astro.props
+const PrimaryIcon = icons[primary.icon]
+---
+
+{/* Narrow screens show the picture by its height, wider than the screen. */}
+<section class="relative isolate flex min-h-148 items-center overflow-hidden">
+    <CoverImage image={image} sizes="max(100vw, 28rem)" priority />
+    <div
+        class="absolute inset-0 bg-linear-to-b/srgb from-black from-5% to-white mix-blend-multiply lg:bg-linear-to-r/srgb lg:from-15%"
+    >
+    </div>
+    <SlantedEdges thick="left" />
+    <div
+        class="relative mx-auto w-full max-w-[82.5rem] px-6 py-12 text-center text-white lg:text-left"
+    >
+        <slot />
+        <div class="flex flex-col items-center gap-4 lg:items-start">
+            <ButtonLink href={primary.href} class="group gap-2 hover:scale-100">
+                {primary.label}
+                <span
+                    class="w-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:w-5 group-hover:opacity-100"
+                >
+                    <PrimaryIcon className="size-5" aria-hidden="true" />
+                </span>
+            </ButtonLink>
+            <ButtonLink href={secondary.href} variant="outline">
+                {secondary.label}
+            </ButtonLink>
+        </div>
+    </div>
+</section>

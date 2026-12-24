@@ -162,3 +162,156 @@ export function RatingStarIcon(props: SVGProps<SVGSVGElement>) {
         </svg>
     )
 }
+
+export function BatteryIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <rect x="1" y="6" width="18" height="12" rx="2" />
+            <path d="M23 13v-2" />
+        </svg>
+    )
+}
+
+export function OctagonIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z" />
+        </svg>
+    )
+}
+
+export function BatteryChargingIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19M15 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3.19M23 13v-2M11 6l-4 6h6l-4 6" />
+        </svg>
+    )
+}
+
+export function BellIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0" />
+        </svg>
+    )
+}
+
+export function CloudUploadIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M16 16l-4-4-4 4M12 12v9" />
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+        </svg>
+    )
+}
+
+export function FileIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+            <path d="M13 2v7h7" />
+        </svg>
+    )
+}
+
+export function GridIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" />
+        </svg>
+    )
+}
+
+export function HouseIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <path d="M9 22V12h6v10" />
+        </svg>
+    )
+}
+
+export function LayersIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+    )
+}
+
+export function ThumbsUpIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+        </svg>
+    )
+}
+
+export function UndoIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M1 4v6h6" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </svg>
+    )
+}
+
+export function ZapOffIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M12.41 6.75L13 2l-2.43 2.92M18.57 12.91L21 10h-5.34M8 8l-5 6h9l-1 8 5-6M1 1l22 22" />
+        </svg>
+    )
+}
+
+/** Attributes shared by the filled drawings. */
+const solid = { fill: "currentColor", "aria-hidden": true } as const
+
+export function CogIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 512 512" {...solid} {...props}>
+            <path d="M444.788 291.1l42.616 24.599c4.867 2.809 7.126 8.618 5.459 13.985-11.07 35.642-29.97 67.842-54.689 94.586a12.016 12.016 0 0 1-14.832 2.254l-42.584-24.595a191.577 191.577 0 0 1-60.759 35.13v49.182a12.01 12.01 0 0 1-9.377 11.718c-34.956 7.85-72.499 8.256-109.219.007-5.49-1.233-9.403-6.096-9.403-11.723v-49.184a191.555 191.555 0 0 1-60.759-35.13l-42.584 24.595a12.016 12.016 0 0 1-14.832-2.254c-24.718-26.744-43.619-58.944-54.689-94.586-1.667-5.366.592-11.175 5.459-13.985L67.212 291.1a193.48 193.48 0 0 1 0-70.199l-42.616-24.599c-4.867-2.809-7.126-8.618-5.459-13.985 11.07-35.642 29.97-67.842 54.689-94.586a12.016 12.016 0 0 1 14.832-2.254l42.584 24.595a191.577 191.577 0 0 1 60.759-35.13V25.759a12.01 12.01 0 0 1 9.377-11.718c34.956-7.85 72.499-8.256 109.219-.007 5.49 1.233 9.403 6.096 9.403 11.723v49.184a191.555 191.555 0 0 1 60.759 35.13l42.584-24.595a12.016 12.016 0 0 1 14.832 2.254c24.718 26.744 43.619 58.944 54.689 94.586 1.667 5.366-.592 11.175-5.459 13.985L444.788 220.9a193.485 193.485 0 0 1 0 70.2zM336 256c0-44.112-35.888-80-80-80s-80 35.888-80 80 35.888 80 80 80 80-35.888 80-80z" />
+        </svg>
+    )
+}
+
+export function LeafIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 576 512" {...solid} {...props}>
+            <path d="M546.2 9.7c-5.6-12.5-21.6-13-28.3-1.2C486.9 62.4 431.4 96 368 96h-80C182 96 96 182 96 288c0 7 .8 13.7 1.5 20.5C161.3 262.8 253.4 224 384 224c8.8 0 16 7.2 16 16s-7.2 16-16 16C132.6 256 26 410.1 2.4 468c-6.6 16.3 1.2 34.9 17.5 41.6 16.4 6.8 35-1.1 41.8-17.3 1.5-3.6 20.9-47.9 71.9-90.6 32.4 43.9 94 85.8 174.9 77.2C465.5 467.5 576 326.7 576 154.3c0-50.2-10.8-102.2-29.8-144.6z" />
+        </svg>
+    )
+}
+
+export function MedalIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 512 512" {...solid} {...props}>
+            <path d="M223.75 130.75L154.62 15.54A31.997 31.997 0 0 0 127.18 0H16.03C3.08 0-4.5 14.57 2.92 25.18l111.27 158.96c29.72-27.77 67.52-46.83 109.56-53.39zM495.97 0H384.82c-11.24 0-21.66 5.9-27.44 15.54l-69.13 115.21c42.04 6.56 79.84 25.62 109.56 53.38L509.08 25.18C516.5 14.57 508.92 0 495.97 0zM256 160c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176zm92.52 157.26l-37.93 36.96 8.97 52.22c1.6 9.36-8.26 16.51-16.65 12.09L256 393.88l-46.9 24.65c-8.4 4.45-18.25-2.74-16.65-12.09l8.97-52.22-37.93-36.96c-6.82-6.64-3.05-18.23 6.35-19.59l52.43-7.64 23.43-47.52c2.11-4.28 6.19-6.39 10.28-6.39 4.11 0 8.22 2.14 10.33 6.39l23.43 47.52 52.43 7.64c9.4 1.36 13.17 12.95 6.35 19.59z" />
+        </svg>
+    )
+}
+
+export function MobileIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 320 512" {...solid} {...props}>
+            <path d="M272 0H48C21.5 0 0 21.5 0 48v416c0 26.5 21.5 48 48 48h224c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48zM160 480c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm112-108c0 6.6-5.4 12-12 12H60c-6.6 0-12-5.4-12-12V60c0-6.6 5.4-12 12-12h200c6.6 0 12 5.4 12 12v312z" />
+        </svg>
+    )
+}
+
+export function CalendarIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+    )
+}
+
+export function DollarIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...outline} {...props}>
+            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+    )
+}

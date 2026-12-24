@@ -17,7 +17,6 @@ import paulH from "@/site/assets/reviews/paul-h.png"
 import pauloC from "@/site/assets/reviews/paulo-c.png"
 import ruanL from "@/site/assets/reviews/ruan-l.png"
 import type { AboutData } from "@/site/components/sections/about.astro"
-import type { ContactData } from "@/site/components/sections/contact.astro"
 import type { HeroImageData } from "@/site/components/sections/hero-image.astro"
 import type { ReviewsData } from "@/site/components/sections/reviews.astro"
 import type { SolutionsData } from "@/site/components/sections/solutions.astro"
@@ -28,7 +27,11 @@ export const metadata = { title: "Derivada Serviços Elétricos" }
 
 export const hero: HeroImageData = {
     title: "*SERVIÇOS ELÉTRICOS*\nESPECIALIZADOS",
-    primary: { label: "Solicitar Orçamento", href: "/#contato" },
+    primary: {
+        label: "Solicitar Orçamento",
+        href: "/#contato",
+        icon: "arrowDown",
+    },
     secondary: { label: "Nossas Soluções", href: "/#solucoes" },
     image: { src: heroImage, alt: "", position: "50% 54%" },
 }
@@ -179,32 +182,5 @@ export const reviews: ReviewsData = {
     profile: {
         label: "Ver avaliações no Google",
         href: siteContact.googleProfile.href,
-    },
-}
-
-export const contact: ContactData = {
-    title: "SOLICITE UM ORÇAMENTO",
-    description:
-        "Preencha o formulário abaixo e nossa equipe entrará em contato para apresentar a melhor solução para o seu projeto.",
-    info: {
-        title: "Informações de Contato",
-        description:
-            "Entre em contato conosco através dos canais abaixo ou preencha o formulário ao lado. Estamos prontos para atendê-lo!",
-        channels: [
-            {
-                icon: "phone",
-                label: siteContact.phone.display,
-                href: siteContact.phone.href,
-            },
-            {
-                icon: "email",
-                label: siteContact.email.display,
-                href: siteContact.email.href,
-            },
-        ],
-        hours: {
-            title: "Horário de Atendimento",
-            lines: ["Segunda a Sábado: 08h às 18h", "Domingo: Fechado"],
-        },
     },
 }

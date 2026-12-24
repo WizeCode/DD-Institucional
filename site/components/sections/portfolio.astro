@@ -1,0 +1,43 @@
+---
+import SectionHeading, {
+    type SectionHeadingData,
+} from "@/site/components/sections/section-heading.astro"
+import CoverImage, {
+    type CoverImageData,
+} from "@/site/components/ui/cover-image.astro"
+
+/**
+ * Projetos in white cards, three to a row from tablets up. Made for a dark
+ * section.
+ *
+ * ```astro
+ * <Portfolio {...data.portfolio} />
+ * ```
+ */
+export interface PortfolioData extends SectionHeadingData {
+    items: { title: string; description: string; image: CoverImageData }[]
+}
+
+type Props = PortfolioData
+
+const { title, description, items } = Astro.props
+
+const IMAGE_SIZES = "(min-width: 82.5rem) 403px, (min-width: 48rem) 31vw, 100vw"
+---
+
+<SectionHeading title={title} description={description} />
+<ul class="mt-10 mb-6 grid gap-8 md:grid-cols-3">
+    {
+        items.map(({ title, description, image }) => (
+            <li class="overflow-hidden rounded-2xl bg-background text-foreground">
+                <div class="relative h-44">
+                    <CoverImage image={image} sizes={IMAGE_SIZES} />
+                </div>
+                <div class="space-y-3 px-6 py-4">
+                    <h3 class="text-2xl leading-[1.4] font-bold">{title}</h3>
+                    <p>{description}</p>
+                </div>
+            </li>
+        ))
+    }
+</ul>

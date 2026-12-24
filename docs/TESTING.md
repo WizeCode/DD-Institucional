@@ -40,7 +40,7 @@ e2e/
   tests/pages/         um arquivo por página
   tests/interaction/   um arquivo por parte interativa
   support/             checkPage() e a comparação de texto
-  contract/            o tipo das diferenças declaradas
+  contract/            o tipo das diferenças declaradas e as que vários testes usam
   snapshots/text/      textos de referência
   site/, scripts/      sobem o site, chamam o Playwright e conferem o publicado
 ```
@@ -62,15 +62,15 @@ difere de propósito, declare a diferença; se difere sem querer, corrija o site
 | `/politica-de-privacidade` | `politica-de-privacidade` | sim |
 | cabeçalho e rodapé | `header`, `footer` | sim |
 | `/` | `home` | sim |
-| `/solucoes/climatizacao` | `solucoes-climatizacao` | quando a página existir |
-| `/solucoes/seguranca` | `solucoes-seguranca` | quando a página existir |
-| `/solucoes/automacao` | `solucoes-automacao` | quando a página existir |
-| `/solucoes/energia-solar` | `solucoes-energia-solar` | quando a página existir |
-| `/solucoes/quadro-eletrico` | `solucoes-quadro-eletrico` | quando a página existir |
-| `/solucoes/instalacao-eletrica` | `solucoes-instalacao-eletrica` | quando a página existir |
+| `/solucoes/climatizacao` | `solucoes-climatizacao` | sim |
+| `/solucoes/seguranca` | `solucoes-seguranca` | sim |
+| `/solucoes/automacao` | `solucoes-automacao` | sim |
+| `/solucoes/energia-solar` | `solucoes-energia-solar` | sim |
+| `/solucoes/quadro-eletrico` | `solucoes-quadro-eletrico` | sim |
+| `/solucoes/instalacao-eletrica` | `solucoes-instalacao-eletrica` | sim |
 
-Não há teste pulado nem desativado para as páginas que faltam: elas ainda não têm
-teste. `e2e/tests/pages/` é que diz o que está ligado.
+As seis Soluções saem de uma única estrutura e são conferidas por um único arquivo,
+`solutions.spec.ts`.
 
 ### Como ligar a comparação de uma página
 
@@ -96,7 +96,7 @@ final.
 ## Diferenças propositais
 
 O que o site novo faz diferente é declarado **no teste que o confere**, com o
-motivo, o valor antigo e o novo:
+motivo, o valor antigo e o novo (em `e2e/contract/`, se vários testes a usam):
 
 ```ts
 const contactAnchor: Difference = {
@@ -122,6 +122,8 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 | Na home, as seis Avaliações aparecem de uma vez no celular | o site antigo mostrava três e um botão "Carregue mais" |
 | As Avaliações não mostram há quanto tempo foram escritas ("1 ano atrás") | um script de terceiros calculava; o texto de referência não o tem, e fixo ele envelheceria |
 | Sem JavaScript, as Avaliações longas aparecem inteiras | o site antigo não mostrava nenhuma |
+| Em Climatização, os cartões de Benefícios são 11 px mais estreitos no computador e 32 px no celular, e o fundo do Portfólio tem o degradê das outras | só essa página fugia do padrão das outras cinco, que saem da mesma estrutura (#5) |
+| No menu do celular, o link de uma seção da própria página leva até ela | o foco voltava ao botão do menu e a página subia ao topo |
 | A foto da equipe tem texto alternativo | era um fundo sem descrição |
 | O aviso de cookies tem só Aceitar e Negar, com o mesmo destaque | decidido na spec (#1); o do WordPress destacava Aceitar e tinha categorias |
 | Fontes e imagens vêm do próprio site | nada é pedido a terceiros |

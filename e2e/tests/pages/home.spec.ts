@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
 import { expected, type Difference } from "../../contract/differences"
+import { missingForm } from "../../contract/missing-form"
 import { checkPage } from "../../support/check-page"
 import { baseURL } from "../../support/env"
 import { expect, test } from "../../support/test"
@@ -26,27 +27,6 @@ const reviewsLink: Difference = {
     after: "\nVer avaliações no Google\nSOLICITE UM ORÇAMENTO",
 }
 
-const form: Difference = {
-    reason: "O formulário ainda não existe; o lugar dele está pronto (chega no #7).",
-    before: [
-        "Nome Completo *",
-        "Telefone *",
-        "Brazil +55",
-        "Cidade *",
-        "Serviço de Interesse *",
-        "Climatização",
-        "Segurança",
-        "Automação",
-        "Energia Solar",
-        "Quadro Elétrico",
-        "Instalação Elétrica",
-        "Mensagem",
-        "Sim, eu concordo com a Política de Privacidade.",
-        "Enviar Solicitação\n",
-    ].join("\n"),
-    after: "",
-}
-
 const bareAnchor: Difference = {
     reason: "Na home, o destino é o mesmo com ou sem a barra; o endereço vem da mesma fonte do menu (#4).",
     before: "#contato",
@@ -60,7 +40,7 @@ checkPage({
     description:
         "A Derivada oferece soluções completas em serviços elétricos, energia solar, automação e climatização com uma mão de obra qualificada. Segurança, eficiência e 5 anos de mercado.",
     heading: "SERVIÇOS ELÉTRICOS ESPECIALIZADOS",
-    textDifferences: [...readMore, reviewsLink, form],
+    textDifferences: [...readMore, reviewsLink, missingForm],
 })
 
 const main = (page: Page) => page.getByRole("main")

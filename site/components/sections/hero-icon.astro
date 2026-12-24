@@ -1,0 +1,39 @@
+---
+import type { IconName } from "@/lib/icons"
+import HeroFrame, {
+    type HeroFrameData,
+} from "@/site/components/sections/hero-frame.astro"
+import IconTile from "@/site/components/ui/icon-tile.astro"
+
+/**
+ * Opening of a page with an icon, title, subtitle and description over a
+ * darkened picture. Full width, so it goes straight into the page.
+ *
+ * ```astro
+ * <HeroIcon {...data.hero} />
+ * ```
+ */
+export interface HeroIconData extends HeroFrameData {
+    icon: IconName
+    title: string
+    subtitle: string
+    description: string
+}
+
+type Props = HeroIconData
+
+const { icon, title, subtitle, description, ...frame } = Astro.props
+---
+
+<HeroFrame {...frame}>
+    <div class="mb-4 flex justify-center lg:justify-start">
+        <IconTile icon={icon} size="large" />
+    </div>
+    <h1 class="text-[2rem] leading-[1.4] font-bold">{title}</h1>
+    <p class="text-2xl leading-[1.4] font-bold">{subtitle}</p>
+    <p
+        class="mx-4 mt-4 mb-6 text-base leading-[1.4] md:mx-8 lg:mx-0 lg:max-w-[45vw]"
+    >
+        {description}
+    </p>
+</HeroFrame>

@@ -6,6 +6,7 @@ import HeroImage from "@/site/components/sections/hero-image.astro"
 import Reviews from "@/site/components/sections/reviews.astro"
 import Solutions from "@/site/components/sections/solutions.astro"
 import Stats from "@/site/components/sections/stats.astro"
+import { contact } from "@/site/data/contact.data"
 import * as home from "@/site/data/home.data"
 import BaseLayout from "@/site/layouts/base-layout.astro"
 ---
@@ -21,7 +22,7 @@ import BaseLayout from "@/site/layouts/base-layout.astro"
     <Section id="avaliacoes" aria-label={home.reviews.title}>
         <Reviews {...home.reviews} />
     </Section>
-    <Section id="contato" aria-label={home.contact.title}>
-        <Contact {...home.contact} />
+    <Section id="contato" aria-label={contact.title}>
+        <Contact {...contact} />
     </Section>
 </BaseLayout>
