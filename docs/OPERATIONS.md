@@ -51,10 +51,10 @@ domínio próprio. Quem bloqueia aqui é `site/integrations/edge-rules.ts`.
 
 - **Outra branch:** os builds de prévia valem para todas as branches. A trava fica no
   próprio comando: fora da `development`, ele termina com sucesso sem publicar.
-  O Workers Builds cria sozinho um Preview vazio com o nome da branch, como
-  `development`; ele não publica nada.
   **Não a remova.** Sem ela, `site/integrations/publish-check.ts` ainda interrompe o
   build, mas não segura quem altere esse arquivo na própria branch.
+  O Workers Builds cria sozinho um Preview vazio com o nome da branch, como
+  `development`; ele não publica nada.
 - **Ambiente trocado:** o `cf` recusa publicar um build de Preview em produção, e o
   contrário. O `publish-check.ts` recusa o build de produção na `development` e o de
   Preview na `main`.
