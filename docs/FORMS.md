@@ -146,12 +146,15 @@ verificação real só é exercitada com as chaves de produção (#9).
 ### Local
 
 Copie `.env.example` para `.dev.vars` (fora do Git). `npm run dev` conta como
-Preview. O e-mail não sai: o texto é gravado em `.cloudflare/tmp/email`.
+Preview. O e-mail não sai: o texto e o HTML são gravados em `.cloudflare/tmp/email`.
 
 ## Mudar o formulário
 
 - **Textos:** `site/data/contact-form.data.ts` e, para avisos e erros,
   `site/data/form-feedback.data.ts`.
+- **Visual do e-mail de backup:** `lib/delivery/backup-email-html.ts`. O amarelo é imagem de
+  fundo de propósito: alguns aplicativos invertem as cores no modo escuro, e ele viraria
+  azul. Pelo mesmo motivo, não ponha texto direto sobre ele.
 - **Fornecedor de e-mail:** escreva outro adaptador em `lib/email/adapters/` e mude
   `lib/email/index.ts`.
 - **Widget do Turnstile:** `lib/turnstile/widget.tsx`. Onde o formulário tem menos de

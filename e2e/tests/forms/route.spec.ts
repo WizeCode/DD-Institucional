@@ -2,6 +2,7 @@ import { NO_EMAIL_URL, WRONG_WEBHOOK_URL } from "../../site/ports.mjs"
 import {
     expectBackups,
     deliveries,
+    openBackup,
     requireSubmission,
     setScenario,
 } from "../../support/destinations"
@@ -169,6 +170,51 @@ for (const { name, scenario } of [
         const kept = await expectBackups(data.nome, 1)
         expectDelivered(kept[0].fields, data, "/")
     })
+
+test("o e-mail de backup mostra o Lead e leva à conversa com ele", async ({
+    page,
+    request,
+}) => {
+    const data = lead()
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+    await openBackup(page, data.nome)
+
+    for (const [label, value] of [
+        ["Nome", data.nome],
+        ["Telefone", "34 90000-0000"],
+        ["Cidade", "Cidade de Teste, MG"],
+        ["Serviço de Interesse", "Climatização, Energia Solar"],
+        ["Mensagem", "Mensagem de teste automatizado. Sem interesse real."],
+    ])
+        await expect(
+            page.getByRole("row", { name: `${label} ${value}` })
+        ).toBeVisible()
+    await expect(
+        page.getByRole("link", { name: "Conversar no WhatsApp" })
+    ).toHaveAttribute("href", "https://wa.me/5534900000000")
+    await expect(page.getByRole("link", { name: "Ligar" })).toHaveAttribute(
+        "href",
+        "tel:+5534900000000"
+    )
+})
+
+test("no e-mail de backup, código digitado pelo visitante vira texto", async ({
+    page,
+    request,
+}) => {
+    const link = '<a href="https://example.com">clique & veja</a>'
+    const data = { ...lead(), cidade: link, mensagem: link }
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+    await openBackup(page, data.nome)
+
+    for (const label of ["Cidade", "Mensagem"])
+        await expect(
+            page.getByRole("row", { name: `${label} ${link}` })
+        ).toBeVisible()
+    await expect(page.getByRole("link")).toHaveCount(2)
+})
 
 test("o backup não é usado quando o n8n aceita", async ({ request }) => {
     const data = lead()
