@@ -26,7 +26,10 @@ const { icon, title, description, acceptLabel, refuseLabel } = Astro.props.data
 const button = buttonVariants({ variant: "dark", size: "block" })
 ---
 
-{/* Below the mobile menu (z-50), which blocks everything behind it. */}
+{
+    /* Below the mobile menu (z-50), which blocks everything behind it.
+    `drop-shadow`, because `shadow` would replace the ring of the focus. */
+}
 <section
     data-cookie-notice
     data-nosnippet
@@ -34,7 +37,7 @@ const button = buttonVariants({ variant: "dark", size: "block" })
     aria-describedby="cookie-notice-description"
     tabindex="-1"
     hidden
-    class="fixed inset-x-2.5 bottom-2.5 z-40 max-h-[calc(100dvh-1.25rem)] overflow-y-auto rounded-2xl bg-background p-4.5 text-[0.8125rem] leading-[1.55] shadow-[0_12px_40px_rgb(0_0_0/0.28)] sm:right-5 sm:bottom-5 sm:left-auto sm:w-105 sm:p-6 sm:text-sm"
+    class="fixed inset-x-2.5 bottom-2.5 z-40 max-h-[calc(100dvh-1.25rem)] overflow-y-auto rounded-2xl bg-background p-4.5 text-[0.8125rem] leading-[1.55] drop-shadow-[0_12px_20px_rgb(0_0_0/0.28)] sm:right-5 sm:bottom-5 sm:left-auto sm:max-h-[calc(100dvh-2.5rem)] sm:w-105 sm:p-6 sm:text-sm"
 >
     <div class="flex items-center gap-3.5">
         <IconTile icon={icon} />
