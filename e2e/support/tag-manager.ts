@@ -3,7 +3,7 @@ import { baseURL, stagingURL } from "./env"
 
 /** The address visitors use, the only one where the site loads GTM. */
 export const PRODUCTION = "https://www.derivadaengenharia.com"
-export const STAGING = "https://staging.derivadaengenharia.com"
+export const STAGING = "https://staging.site.derivadaengenharia.com"
 const GTM = "https://www.googletagmanager.com"
 
 /** What reached the data layer, in order; `["page", path]` marks a new page. */
