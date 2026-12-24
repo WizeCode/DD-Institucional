@@ -1,4 +1,4 @@
-import { defineConfig } from "cf/config"
+import { bindings, defineConfig } from "cf/config"
 
 /**
  * One Worker that only serves static files. Staging is its Preview, built by
@@ -9,7 +9,7 @@ import { defineConfig } from "cf/config"
  * deploy replaces an existing DNS record without asking. Production has no
  * public address yet. See docs/OPERATIONS.md.
  */
-export default defineConfig({
+export default defineConfig(({ isPreview, mode }) => ({
     worker: {
         name: "derivada-institucional",
         compatibilityDate: "2026-12-17",
@@ -21,5 +21,19 @@ export default defineConfig({
             htmlHandling: "drop-trailing-slash",
             notFoundHandling: "404-page",
         },
+        env: {
+            // Decides which webhook is acceptable: `astro dev` counts as Preview.
+            SITE_ENVIRONMENT: bindings.text(
+                isPreview || mode === "development" ? "preview" : "production"
+            ),
+            // Backup of the Leads. Its addresses are not here: this repository
+            // is public.
+            EMAIL: bindings.sendEmail(),
+        },
+        // The form logs codes when a delivery fails. Invocation logs stay off:
+        // they keep the address and the headers of every visitor.
+        observability: {
+            logs: { enabled: true, invocationLogs: false },
+        },
     },
-})
+}))

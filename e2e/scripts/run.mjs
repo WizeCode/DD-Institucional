@@ -1,13 +1,13 @@
 // Runs the suite, whole or in parts. See docs/TESTING.md.
 //
-//   node e2e/scripts/run.mjs [pages] [interaction] [-- playwright args]
+//   node e2e/scripts/run.mjs [pages] [forms] [interaction] [-- playwright args]
 import { fork, spawn } from "node:child_process"
 import { openSync } from "node:fs"
 import { mkdir } from "node:fs/promises"
 import { SITE_URL } from "../site/ports.mjs"
 
 const SITE_LOG = "test-results/site.log"
-const GROUPS = ["pages", "interaction"]
+const GROUPS = ["pages", "forms", "interaction"]
 const separator = process.argv.indexOf("--")
 const own = process.argv.slice(2, separator === -1 ? undefined : separator)
 const extra = separator === -1 ? [] : process.argv.slice(separator + 1)

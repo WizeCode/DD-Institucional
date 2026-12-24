@@ -1,0 +1,60 @@
+import { FAKE_WEBHOOK_SECRET, STUB_URL } from "../site/ports.mjs"
+import { baseURL, stagingURL } from "./env"
+import { submissionBlock } from "./submission-guard"
+import { expect, test } from "./test"
+
+interface Delivery {
+    destination: "n8n" | "backup"
+    path?: string
+    secret?: string
+    contentType?: string
+    fields: Record<string, unknown>
+}
+
+/**
+ * Call at the top of every describe that submits the form. Refuses a forbidden
+ * address with a failure; skips, in plain sight, when the destinations are not
+ * the simulated ones.
+ */
+export function requireSubmission() {
+    const block = submissionBlock(baseURL)
+    if (block) throw new Error(block)
+    test.skip(!stagingURL, "sem destinos simulados para conferir")
+}
+
+/** How n8n answers this visitor: with a status, late, or (0) not at all. */
+export async function setScenario(
+    name: string,
+    scenario: { status?: number; delayMs?: number }
+) {
+    const response = await fetch(`${STUB_URL}/control/scenario`, {
+        method: "POST",
+        body: JSON.stringify({ nome: name, ...scenario }),
+    })
+    expect(response.ok).toBe(true)
+}
+
+async function records(name: string): Promise<Delivery[]> {
+    const query = new URLSearchParams({ nome: name })
+    const response = await fetch(`${STUB_URL}/control/records?${query}`)
+    return response.json()
+}
+
+/** What n8n received from this visitor. */
+export async function deliveries(name: string) {
+    const received = (await records(name)).filter(
+        ({ destination }) => destination === "n8n"
+    )
+    for (const { secret, contentType } of received) {
+        expect(secret).toBe(FAKE_WEBHOOK_SECRET)
+        expect(contentType).toContain("application/json")
+    }
+    return received
+}
+
+/** The backup e-mails about this visitor. */
+export async function backups(name: string) {
+    return (await records(name)).filter(
+        ({ destination }) => destination === "backup"
+    )
+}

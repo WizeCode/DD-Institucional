@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 import { expected, type Difference } from "../../contract/differences"
-import { missingForm } from "../../contract/missing-form"
+import { phoneCountry } from "../../contract/phone-country"
 import { checkPage } from "../../support/check-page"
 import { baseURL } from "../../support/env"
 import { expect, test } from "../../support/test"
@@ -40,7 +40,7 @@ checkPage({
     description:
         "A Derivada oferece soluções completas em serviços elétricos, energia solar, automação e climatização com uma mão de obra qualificada. Segurança, eficiência e 5 anos de mercado.",
     heading: "SERVIÇOS ELÉTRICOS ESPECIALIZADOS",
-    textDifferences: [...readMore, reviewsLink, missingForm],
+    textDifferences: [...readMore, reviewsLink, phoneCountry],
 })
 
 const main = (page: Page) => page.getByRole("main")

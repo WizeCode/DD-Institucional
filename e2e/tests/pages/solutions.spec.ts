@@ -1,4 +1,4 @@
-import { missingForm } from "../../contract/missing-form"
+import { phoneCountry } from "../../contract/phone-country"
 import { checkPage } from "../../support/check-page"
 import { baseURL } from "../../support/env"
 import { expect, test } from "../../support/test"
@@ -28,7 +28,7 @@ for (const { name, slug } of solutions) {
         title: `${name} | Derivada Engenharia`,
         description: DESCRIPTION,
         heading: name.toUpperCase(),
-        textDifferences: [missingForm],
+        textDifferences: [phoneCountry],
     })
 
     test(`em ${name}, os botões levam ao WhatsApp e às Soluções`, async ({

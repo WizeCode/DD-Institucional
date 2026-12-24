@@ -11,6 +11,8 @@ const ANSWERS = [
         status: 308,
     },
     { kind: "página 404", path: "/endereco-que-nao-existe", status: 404 },
+    // Made by code, which `_headers` does not reach. A GET sends no form.
+    { kind: "rota do formulário", path: "/api/contato", status: 405 },
 ]
 
 test.skip(

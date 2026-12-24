@@ -1,0 +1,22 @@
+---
+import { ContactForm } from "@/site/components/forms/contact-form"
+import { contactForm } from "@/site/data/contact-form.data"
+import { formError, securityCheck } from "@/site/data/form-feedback.data"
+
+/**
+ * Request for a quote, the same on every page. Goes in the slot of `<Contact>`
+ * or of `<SolutionPage>`. It loads with Turnstile when the visitor gets close
+ * to it.
+ *
+ * ```astro
+ * <Contact {...contact}><ContactForm /></Contact>
+ * ```
+ */
+---
+
+<ContactForm
+    client:visible={{ rootMargin: "600px" }}
+    data={contactForm}
+    securityCheck={securityCheck}
+    formError={formError}
+/>

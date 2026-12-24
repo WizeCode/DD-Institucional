@@ -1,4 +1,5 @@
 ---
+import ContactForm from "@/site/components/forms/contact-form.astro"
 import SolutionPage from "@/site/components/templates/solution-page.astro"
 import { solutionPages } from "@/site/data/solutions.data"
 import BaseLayout from "@/site/layouts/base-layout.astro"
@@ -13,5 +14,5 @@ const { href, metadata, content } = Astro.props
 ---
 
 <BaseLayout title={metadata.title} canonical={href} ownSections={["contato"]}>
-    <SolutionPage data={content} />
+    <SolutionPage data={content}><ContactForm /></SolutionPage>
 </BaseLayout>

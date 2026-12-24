@@ -1,5 +1,6 @@
 ---
 import Section from "@/site/components/layout/section.astro"
+import ContactForm from "@/site/components/forms/contact-form.astro"
 import About from "@/site/components/sections/about.astro"
 import Contact from "@/site/components/sections/contact.astro"
 import HeroImage from "@/site/components/sections/hero-image.astro"
@@ -23,6 +24,6 @@ import BaseLayout from "@/site/layouts/base-layout.astro"
         <Reviews {...home.reviews} />
     </Section>
     <Section id="contato" aria-label={contact.title}>
-        <Contact {...contact} />
+        <Contact {...contact}><ContactForm /></Contact>
     </Section>
 </BaseLayout>
