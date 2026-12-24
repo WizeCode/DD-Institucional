@@ -10,7 +10,9 @@ interface Props
     href: string
 }
 
-const { size, class: className, ...props } = Astro.props
+const { variant, size, class: className, ...props } = Astro.props
 ---
 
-<a class={cn(buttonVariants({ size }), className)} {...props}><slot /></a>
+<a class={cn(buttonVariants({ variant, size }), className)} {...props}
+    ><slot /></a
+>

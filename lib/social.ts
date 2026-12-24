@@ -23,4 +23,11 @@ export const siteContact = {
         display: "@derivada_engenharia",
         href: "https://www.instagram.com/derivada_engenharia/",
     },
+    /**
+     * Where the Avaliações come from. For now a search that finds the company:
+     * the address of the profile itself is still to be given by the client.
+     */
+    googleProfile: {
+        href: "https://www.google.com/maps/search/?api=1&query=Derivada%20Engenharia%20Ituiutaba%20MG",
+    },
 }

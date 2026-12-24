@@ -21,7 +21,7 @@ npm run test:e2e
 | --- | --- |
 | `npm run test:e2e` | tudo |
 | `npm run test:e2e:pages` | rotas, textos, metadados, redirecionamento e 404 |
-| `npm run test:e2e:interaction` | menus, rodapé, teclado, aviso de cookies e a ordem do consentimento |
+| `npm run test:e2e:interaction` | menus, rodapé, teclado, Avaliações, aviso de cookies e a ordem do consentimento |
 | `npm run test:e2e -- -- --headed` | o que vem depois do segundo `--` vai para o Playwright |
 | `npm run e2e:site` | só o site, para repetir testes sem novo build |
 
@@ -61,7 +61,7 @@ difere de propósito, declare a diferença; se difere sem querer, corrija o site
 | --- | --- | --- |
 | `/politica-de-privacidade` | `politica-de-privacidade` | sim |
 | cabeçalho e rodapé | `header`, `footer` | sim |
-| `/` | `home` | quando a página existir |
+| `/` | `home` | sim |
 | `/solucoes/climatizacao` | `solucoes-climatizacao` | quando a página existir |
 | `/solucoes/seguranca` | `solucoes-seguranca` | quando a página existir |
 | `/solucoes/automacao` | `solucoes-automacao` | quando a página existir |
@@ -119,6 +119,10 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 | O foco do teclado é visível | o tema do WordPress o escondia |
 | O logo do rodapé leva ao início e tem texto alternativo | era uma imagem sem link nem descrição |
 | `Esc` fecha o submenu de SOLUÇÕES | não havia como fechá-lo pelo teclado |
+| Na home, as seis Avaliações aparecem de uma vez no celular | o site antigo mostrava três e um botão "Carregue mais" |
+| As Avaliações não mostram há quanto tempo foram escritas ("1 ano atrás") | um script de terceiros calculava; o texto de referência não o tem, e fixo ele envelheceria |
+| Sem JavaScript, as Avaliações longas aparecem inteiras | o site antigo não mostrava nenhuma |
+| A foto da equipe tem texto alternativo | era um fundo sem descrição |
 | O aviso de cookies tem só Aceitar e Negar, com o mesmo destaque | decidido na spec (#1); o do WordPress destacava Aceitar e tinha categorias |
 | Fontes e imagens vêm do próprio site | nada é pedido a terceiros |
 

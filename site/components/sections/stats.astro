@@ -1,0 +1,29 @@
+---
+/**
+ * Numbers of the company in small cards, alternating yellow and black. Two
+ * columns from tablets up; meant for half of the page.
+ *
+ * ```astro
+ * <Stats {...home.stats} />
+ * ```
+ */
+export interface StatsData {
+    items: { value: string; label: string }[]
+}
+
+type Props = StatsData
+
+const { items } = Astro.props
+---
+
+<ul class="grid items-center gap-3 md:grid-cols-2">
+    {
+        items.map(({ value, label }) => (
+            // Yellow on one diagonal of the pairs, black on the other.
+            <li class="rounded-2xl bg-chrome px-4 py-3 text-center leading-normal text-chrome-foreground shadow-[0_0_16px_4px_rgb(0_0_0/0.1)] nth-[4n]:bg-primary nth-[4n]:text-primary-foreground nth-[4n+1]:bg-primary nth-[4n+1]:text-primary-foreground">
+                <p class="font-bold">{value}</p>
+                <p>{label}</p>
+            </li>
+        ))
+    }
+</ul>

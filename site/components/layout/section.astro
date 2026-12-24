@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types"
+import { cn } from "@/lib/utils"
+
+/**
+ * Section wrapper: full-width `<section>` with the content centered. Give it
+ * the `id` the menu points to and its name for screen readers.
+ *
+ * ```astro
+ * <Section id="sobre" aria-label={home.about.title}>
+ *     <About {...home.about} />
+ * </Section>
+ * ```
+ */
+type Props = HTMLAttributes<"section">
+
+const { class: className, ...props } = Astro.props
+---
+
+<section class={cn("px-6 py-12 text-base leading-[1.4]", className)} {...props}>
+    <div class="mx-auto max-w-[79.5rem]"><slot /></div>
+</section>

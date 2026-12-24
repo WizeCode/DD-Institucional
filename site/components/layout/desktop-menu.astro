@@ -9,10 +9,12 @@ import type { MenuItem } from "@/lib/link"
 interface Props {
     label: string
     items: MenuItem[]
+    /** Address of this page, highlighted in the menu. */
+    currentPath?: string
     class?: string
 }
 
-const { label, items, class: className } = Astro.props
+const { label, items, currentPath, class: className } = Astro.props
 const linkClass =
     "block leading-[1.4] transition-colors duration-200 hover:text-muted-foreground"
 ---
@@ -24,7 +26,11 @@ const linkClass =
                 <li class="group relative" data-submenu={submenu && ""}>
                     <a
                         href={href}
-                        class:list={[linkClass, "flex items-center px-4 py-2"]}
+                        aria-current={href === currentPath ? "page" : undefined}
+                        class:list={[
+                            linkClass,
+                            "flex items-center px-4 py-2 aria-[current=page]:text-primary",
+                        ]}
                     >
                         {label}
                         {submenu && (
