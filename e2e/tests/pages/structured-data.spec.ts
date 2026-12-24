@@ -23,7 +23,7 @@ const companyName: Difference = {
 }
 
 const companyTypes: Difference<string[]> = {
-    reason: "Dados estruturados: a organização passa a ser empresa local e eletricista (a categoria do perfil no Google), com contato, cidade e horário que o site já publica (#11).",
+    reason: "Dados estruturados: a organização passa a ser empresa local e eletricista (a categoria do perfil no Google), com contato, endereço e horário que o site já publica (#11).",
     before: ["Organization"],
     after: ["LocalBusiness", "Electrician"],
 }
@@ -55,6 +55,7 @@ for (const { path } of pages)
             email: "derivadaengenharia.br@gmail.com",
             address: {
                 "@type": "PostalAddress",
+                streetAddress: "Rua Segunda, 1088 – Natal",
                 addressLocality: "Ituiutaba",
                 addressRegion: "MG",
                 addressCountry: "BR",
