@@ -71,7 +71,8 @@ criado no #9, com os mesmos passos:
 - **O WhatsApp não muda a resposta.** Com o Lead na planilha, uma falha no aviso só
   gera alerta.
 - **O alerta não sai pelo WhatsApp**, que pode ser justamente o que caiu, e não leva
-  dados do Lead: eles estão na planilha ou no e-mail de backup.
+  dados do Lead. Eles estão na planilha ou no e-mail de backup; se os dois falharem, o
+  visitante vê o erro com o WhatsApp.
 - **As execuções não são guardadas**, porque teriam os dados do Lead e o segredo.
 - **O fluxo guarda só o SHA-256 do segredo.** O valor existe apenas na Cloudflare.
 
@@ -91,16 +92,19 @@ produção fica para o #9.
 
 A homologação e a máquina local usam a chave pública de teste do Turnstile, que pede
 o segredo de teste. O remetente precisa ser de um domínio habilitado no Cloudflare
-Email Sending. A homologação usa o da WizeCode; o da produção é decidido no #9.
+Email Sending. A homologação usa o da WizeCode; o da produção é decidido no #9. Confirme
+com o dono da caixa de destino que o e-mail de teste chegou: a Cloudflare aceitar o envio
+não prova a entrega.
 
 **Falha fechada:** se faltar qualquer item, a rota responde 503, o visitante vê o
 erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhook com
 `staging` no endereço, e a produção recusa um que tenha. Assim, um valor colado no
 ambiente errado não mistura Leads de teste com os reais.
 
-**Os cinco segredos estão declarados**, sem valor, no `cloudflare.config.ts`. O `cf` se
-recusa a publicar se algum não existir no ambiente. Por isso, cadastre os da produção
-**antes** do primeiro deploy da `main`.
+**Os cinco segredos estão declarados**, sem valor, no `cloudflare.config.ts`. Na
+produção, o `cf` se recusa a publicar se algum faltar. Por isso, cadastre os dela
+**antes** do primeiro deploy da `main`. No Preview não há essa checagem: ele publica
+assim mesmo, o formulário responde 503 e o log mostra `config_missing`.
 
 ### Homologação
 
@@ -119,7 +123,9 @@ Enquanto os dois divergirem, os Leads chegam pelo e-mail de backup.
    um aviso no WhatsApp de teste e nenhum e-mail. No navegador, `generate_lead` aparece
    uma vez em `dataLayer`, depois da confirmação.
 3. Envie com o nome `TESTE FALHA WHATSAPP`. Esperado: sucesso, **uma** linha na planilha,
-   nenhum aviso e um alerta por e-mail.
+   nenhum aviso e um alerta por e-mail. Quem provoca a falha é uma condição do passo do
+   WhatsApp, que troca o destino por um inválido quando o nome contém esse texto. Ela só
+   existe no fluxo da homologação: **não a copie para o da produção**.
 4. Despublique o fluxo e envie com o nome `TESTE Backup`. Esperado: sucesso, nenhuma
    linha e um e-mail de "Site Derivada (homologação)" com todos os campos. Publique o
    fluxo de novo.
