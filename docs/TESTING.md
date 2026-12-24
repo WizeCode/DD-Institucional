@@ -40,7 +40,7 @@ e2e/
   tests/pages/         um arquivo por página
   tests/interaction/   um arquivo por parte interativa
   support/             checkPage() e a comparação de texto
-  contract/            o tipo das diferenças declaradas
+  contract/            o tipo das diferenças declaradas e as que vários testes usam
   snapshots/text/      textos de referência
   site/, scripts/      sobem o site, chamam o Playwright e conferem o publicado
 ```
@@ -96,7 +96,7 @@ final.
 ## Diferenças propositais
 
 O que o site novo faz diferente é declarado **no teste que o confere**, com o
-motivo, o valor antigo e o novo:
+motivo, o valor antigo e o novo (em `e2e/contract/`, se vários testes a usam):
 
 ```ts
 const contactAnchor: Difference = {

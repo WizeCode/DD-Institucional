@@ -9,9 +9,9 @@ import Contact, {
 import Portfolio, {
     type PortfolioData,
 } from "@/site/components/sections/portfolio.astro"
-import SolutionHero, {
-    type SolutionHeroData,
-} from "@/site/components/sections/solution-hero.astro"
+import HeroIcon, {
+    type HeroIconData,
+} from "@/site/components/sections/hero-icon.astro"
 import SlantedEdges from "@/site/components/ui/slanted-edges.astro"
 
 /**
@@ -22,7 +22,7 @@ import SlantedEdges from "@/site/components/ui/slanted-edges.astro"
  * ```
  */
 export interface SolutionPageData {
-    hero: SolutionHeroData
+    hero: HeroIconData
     benefits: BenefitsData
     portfolio: PortfolioData
     contact: ContactData
@@ -35,7 +35,7 @@ interface Props {
 const { hero, benefits, portfolio, contact } = Astro.props.data
 ---
 
-<SolutionHero {...hero} />
+<HeroIcon {...hero} />
 <Section aria-label={benefits.title}>
     <Benefits {...benefits} />
 </Section>

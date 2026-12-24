@@ -146,7 +146,7 @@ const contents: Record<
                     "Compatível com sistemas de automação residencial.",
             },
             {
-                icon: "checkMark",
+                icon: "checkThin",
                 title: "Suporte Técnico",
                 description:
                     "Equipe especializada disponível para atendimento.",

@@ -70,7 +70,7 @@ export const icons = {
     calendar: CalendarIcon,
     clock: Clock,
     dollar: DollarIcon,
-    checkMark: Check,
+    checkThin: Check,
     command: Command,
     branch: GitBranch,
     image: Image,

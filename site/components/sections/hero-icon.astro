@@ -6,21 +6,21 @@ import HeroFrame, {
 import IconTile from "@/site/components/ui/icon-tile.astro"
 
 /**
- * Opening of the page of a Solução: icon, name, promise and description over a
+ * Opening of a page with an icon, title, subtitle and description over a
  * darkened picture. Full width, so it goes straight into the page.
  *
  * ```astro
- * <SolutionHero {...data.hero} />
+ * <HeroIcon {...data.hero} />
  * ```
  */
-export interface SolutionHeroData extends HeroFrameData {
+export interface HeroIconData extends HeroFrameData {
     icon: IconName
     title: string
     subtitle: string
     description: string
 }
 
-type Props = SolutionHeroData
+type Props = HeroIconData
 
 const { icon, title, subtitle, description, ...frame } = Astro.props
 ---
