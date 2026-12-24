@@ -44,7 +44,7 @@ const { title, description = siteMetadata.description, canonical } = Astro.props
     <body class="flex min-h-dvh flex-col">
         <SkipLink {...skipLink} />
         <CookieNotice data={cookieNotice} />
-        <Header data={header} />
+        <Header data={header} currentPath={canonical} />
         <main
             id={skipLink.href.slice(1)}
             tabindex="-1"

@@ -1,6 +1,9 @@
 @import "tailwindcss" source("../..");
 @import "tw-animate-css";
 
+/* Only where scripts run: what they open is never cut without them. */
+@custom-variant scripting (@media (scripting: enabled));
+
 @theme inline {
     /* Where the desktop header takes over, as in the WordPress theme.
        Media queries cannot read it: header.astro and mobile-menu.tsx repeat it. */
@@ -16,6 +19,7 @@
     --color-chrome: var(--chrome);
     --color-chrome-foreground: var(--chrome-foreground);
     --color-panel: var(--panel);
+    --color-rating: var(--rating);
 }
 
 :root {
@@ -30,6 +34,8 @@
     --chrome-foreground: #ffffff;
     /* Mobile menu. */
     --panel: #2a2a2a;
+    /* Stars of the Avaliações, as Google paints them. */
+    --rating: #f6bb06;
     --ring: #1159af;
 }
 

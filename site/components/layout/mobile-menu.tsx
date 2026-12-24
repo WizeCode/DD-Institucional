@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils"
 interface MobileMenuProps {
     items: MenuItem[]
     label: string
+    /** Address of this page, highlighted in the menu. */
+    currentPath?: string
     title: string
     openLabel: string
     closeLabel: string
@@ -28,6 +30,7 @@ const linkClass =
 export function MobileMenu({
     items,
     label,
+    currentPath,
     title,
     openLabel,
     closeLabel,
@@ -81,7 +84,18 @@ export function MobileMenu({
                     <ul>
                         {items.map(({ label, href, submenu }) => (
                             <li key={label}>
-                                <a href={href} className={linkClass}>
+                                <a
+                                    href={href}
+                                    aria-current={
+                                        href === currentPath
+                                            ? "page"
+                                            : undefined
+                                    }
+                                    className={cn(
+                                        linkClass,
+                                        "aria-[current=page]:text-primary"
+                                    )}
+                                >
                                     {label}
                                 </a>
                                 {submenu && (
