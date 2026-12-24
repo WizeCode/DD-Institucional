@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test"
+import type { Locator, Page } from "@playwright/test"
 import { submitButton } from "../../support/forms"
 import { expect, test } from "../../support/test"
 import {
@@ -84,3 +84,35 @@ test("mostra o erro informado pelo Turnstile, mesmo com a caixa", async ({
     await expect(page.getByText("300030")).toBeVisible()
     await expect(submitButton(page)).toBeDisabled()
 })
+
+for (const width of [320, 390, 768]) {
+    test(`a caixa cabe no formulário e a página não rola para o lado, em ${width} px`, async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await holdTurnstile(page)
+        await openAtForm(page)
+        const scrollsSideways = () =>
+            page.evaluate(
+                () =>
+                    document.documentElement.scrollWidth >
+                    document.documentElement.clientWidth
+            )
+        expect(await scrollsSideways()).toBe(false)
+        // Pushed by the widget, the form would lose its right margin.
+        const button = (await submitButton(page).boundingBox())!
+        expect(button.x + button.width).toBeLessThanOrEqual(width - button.x)
+
+        await reportTurnstile(page, "before-interactive-callback")
+        const widget = page.getByTestId("caixa-turnstile")
+        await expect(widget).toBeVisible()
+        expect(await scrollsSideways()).toBe(false)
+        const right = async (box: Locator) => {
+            const { x, width } = (await box.boundingBox())!
+            return x + width
+        }
+        expect(await right(widget)).toBeLessThanOrEqual(
+            await right(submitButton(page))
+        )
+    })
+}

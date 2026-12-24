@@ -1,7 +1,7 @@
 import { bindings, defineConfig } from "cf/config"
 
 /**
- * One Worker that only serves static files. Staging is its Preview, built by
+ * One Worker: static files and the route that receives the form. Staging is its Preview, built by
  * `npm run build:preview`. The CLI refuses to deploy a Preview build to
  * production, and the reverse.
  *

@@ -117,6 +117,15 @@ async function compareRedirects(problems) {
     }
 }
 
+/** Made by code, which `_headers` does not reach. A GET sends no form. */
+async function checkFormRoute(problems) {
+    const url = "/api/contato"
+    const response = await get(url)
+    checkIndexing(url, response, problems)
+    if (response.status !== 405)
+        problems.push(`${url}: status ${response.status}`)
+}
+
 async function check() {
     const problems = []
     const queue = await publishedFiles()
@@ -128,6 +137,7 @@ async function check() {
         })
     )
     await compareRedirects(problems)
+    await checkFormRoute(problems)
     return problems.sort()
 }
 

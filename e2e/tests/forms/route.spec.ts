@@ -1,6 +1,6 @@
 import { NO_EMAIL_URL, WRONG_WEBHOOK_URL } from "../../site/ports.mjs"
 import {
-    backups,
+    expectBackups,
     deliveries,
     requireSubmission,
     setScenario,
@@ -141,15 +141,14 @@ for (const { name, scenario } of [
         const response = await post(request, body(data))
         expect(response.status()).toBe(200)
 
-        const kept = await backups(data.nome)
-        expect(kept).toHaveLength(1)
+        const kept = await expectBackups(data.nome, 1)
         expectDelivered(kept[0].fields, data, "/")
     })
 
 test("o backup não é usado quando o n8n aceita", async ({ request }) => {
     const data = lead()
     await post(request, body(data))
-    expect(await backups(data.nome)).toHaveLength(0)
+    await expectBackups(data.nome, 0)
 })
 
 test("avisa quando nem o n8n nem o backup aceitam", async ({ request }) => {
@@ -171,7 +170,7 @@ test("a produção recusa o webhook da homologação, sem entregar", async ({
         reason: "unavailable",
     })
     expect(await deliveries(data.nome)).toHaveLength(0)
-    expect(await backups(data.nome)).toHaveLength(0)
+    await expectBackups(data.nome, 0)
 })
 
 test("a homologação entrega ao webhook dela", async ({ request }) => {

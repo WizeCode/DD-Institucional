@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 import { NO_EMAIL_URL } from "../../site/ports.mjs"
 import {
-    backups,
+    expectBackups,
     deliveries,
     requireSubmission,
     setScenario,
@@ -65,7 +65,7 @@ for (const path of [
         const received = await deliveries(data.nome)
         expect(received).toHaveLength(1)
         expectDelivered(received[0].fields, data, path)
-        expect(await backups(data.nome)).toHaveLength(0)
+        await expectBackups(data.nome, 0)
     })
 
 test("depois da confirmação, o formulário fica limpo", async ({ page }) => {
@@ -97,7 +97,7 @@ test("com o n8n fora do ar, o visitante vê a confirmação", async ({ page }) =
     await fillForm(page, data)
     await submitButton(page).click()
     await expect(status(page)).toHaveText(SUCCESS)
-    expect(await backups(data.nome)).toHaveLength(1)
+    await expectBackups(data.nome, 1)
 })
 
 test("quando tudo falha, avisa, mantém os dados, oferece o WhatsApp e permite reenviar", async ({

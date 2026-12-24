@@ -4,8 +4,9 @@ Há **um só ponto de teste**: o site rodando, visto por HTTP e pelo navegador. 
 há teste unitário. A suíte faz o build de produção e o de homologação, sobe os
 dois no mesmo motor da Cloudflare (`workerd`) e os visita. Os testes usam o de
 produção; só o bloqueio de buscadores (`indexing.spec.ts`) e o GTM desligado na
-homologação (`consent.spec.ts`) usam os dois. Nenhum teste chama terceiros: o
-navegador só alcança o próprio site.
+homologação (`consent.spec.ts`) usam os dois; os do formulário usam também cópias do
+de produção com a configuração errada. Nenhum teste chama terceiros: o navegador só
+alcança o próprio site.
 
 ## Como rodar
 
@@ -21,6 +22,7 @@ npm run test:e2e
 | --- | --- |
 | `npm run test:e2e` | tudo |
 | `npm run test:e2e:pages` | rotas, textos, metadados, redirecionamento e 404 |
+| `npm run test:e2e:forms` | rota, entrega, backup, validação, Turnstile e logs do formulário |
 | `npm run test:e2e:interaction` | menus, rodapé, teclado, Avaliações, aviso de cookies e a ordem do consentimento |
 | `npm run test:e2e -- -- --headed` | o que vem depois do segundo `--` vai para o Playwright |
 | `npm run e2e:site` | só o site, para repetir testes sem novo build |
@@ -38,11 +40,12 @@ suíte: use `npm run check:staging` ([`OPERATIONS.md`](OPERATIONS.md)).
 ```
 e2e/
   tests/pages/         um arquivo por página
+  tests/forms/         o formulário de orçamento
   tests/interaction/   um arquivo por parte interativa
   support/             checkPage() e a comparação de texto
   contract/            o tipo das diferenças declaradas e as que vários testes usam
   snapshots/text/      textos de referência
-  site/, scripts/      sobem o site, chamam o Playwright e conferem o publicado
+  site/, scripts/      sobem o site e os destinos simulados, chamam o Playwright e conferem o publicado
 ```
 
 ## Textos de referência
@@ -133,7 +136,29 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 | No menu do celular, o link de uma seção da própria página leva até ela | o foco voltava ao botão do menu e a página subia ao topo |
 | A foto da equipe tem texto alternativo | era um fundo sem descrição |
 | O aviso de cookies tem só Aceitar e Negar, com o mesmo destaque | decidido na spec (#1); o do WordPress destacava Aceitar e tinha categorias |
-| Fontes e imagens vêm do próprio site | nada é pedido a terceiros |
+| Fontes e imagens vêm do próprio site | o único pedido a terceiros antes do consentimento é o do Turnstile, quando o visitante chega perto do formulário (#7) |
+| O telefone não tem escolha de país | só aceita números brasileiros (#7) |
+| O formulário tem mensagens próprias de confirmação, falha e verificação de segurança | a confirmação do WordPress não aparece na página pública, e as outras situações não existiam (#7) |
+
+## Formulário
+
+Os destinos são **sempre simulados**: um servidor local (`e2e/site/stub.mjs`) faz o
+papel do n8n e da conferência do Turnstile, e o e-mail de backup vira arquivo. O
+widget do Turnstile também é simulado, em `e2e/support/turnstile.ts`. O Turnstile, o
+n8n e o e-mail reais só são conferidos à mão, na homologação ([`FORMS.md`](FORMS.md)).
+
+**Nenhum teste envia à produção.** Todo teste que envia começa por
+`requireSubmission()`, que falha em endereço não liberado. Além disso, o navegador da
+suíte corta qualquer envio a esses endereços. Para liberar um, escreva-o:
+
+```bash
+E2E_BASE_URL=https://exemplo.com E2E_ALLOW_SUBMIT_HOSTS=exemplo.com npm run test:e2e:forms
+```
+
+A produção é recusada mesmo se estiver na lista. Fora do site local, os testes que
+conferem o que chegou aos destinos são pulados, à vista.
+
+Cada teste usa um nome de visitante só dele, e assim eles rodam em paralelo.
 
 ## Consentimento e GTM
 

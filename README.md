@@ -68,6 +68,8 @@ no WordPress. Configuração e volta de versão em
   o fluxo de branches.
 - [`docs/TESTING.md`](docs/TESTING.md): testes, textos de referência, diferenças
   propositais e CI.
+- [`docs/FORMS.md`](docs/FORMS.md): formulário de orçamento, entrega e
+  configuração.
 - [`docs/OPERATIONS.md`](docs/OPERATIONS.md): ambientes, publicação e volta de
   versão.
 - [`CONTEXT.md`](CONTEXT.md): vocabulário do projeto.

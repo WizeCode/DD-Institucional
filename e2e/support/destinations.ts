@@ -52,9 +52,25 @@ export async function deliveries(name: string) {
     return received
 }
 
-/** The backup e-mails about this visitor. */
-export async function backups(name: string) {
-    return (await records(name)).filter(
-        ({ destination }) => destination === "backup"
-    )
+/** Longer than the local runtime takes to write a message to disk. */
+const MAILBOX_DELAY_MS = 1_000
+
+/**
+ * Checks how many backup e-mails there are about this visitor and returns them.
+ * The local runtime writes the message to disk after the route has answered, so
+ * this waits: for the message to arrive or, for none, for long enough.
+ */
+export async function expectBackups(name: string, count: number) {
+    const read = async () =>
+        (await records(name)).filter(
+            ({ destination }) => destination === "backup"
+        )
+    if (count)
+        await expect
+            .poll(async () => (await read()).length)
+            .toBeGreaterThanOrEqual(count)
+    else await new Promise((done) => setTimeout(done, MAILBOX_DELAY_MS))
+    const kept = await read()
+    expect(kept).toHaveLength(count)
+    return kept
 }

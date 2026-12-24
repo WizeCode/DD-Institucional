@@ -20,10 +20,27 @@ async function replaceWidget(target: BrowserContext | Page, onRender: string) {
         return route.fulfill({
             contentType: "text/javascript",
             body: `
+                // The sizes that Cloudflare documents for each option.
+                function draw(target, size) {
+                    const box = document.createElement("div")
+                    box.dataset.testid = "caixa-turnstile"
+                    box.style.cssText =
+                        size === "compact"
+                            ? "width: 150px; height: 140px"
+                            : "width: 100%; min-width: 300px; height: 65px"
+                    const container =
+                        typeof target === "string"
+                            ? document.querySelector(target)
+                            : target
+                    container.append(box)
+                }
                 window.turnstile = {
                     render(container, options) {
-                        window.reportTurnstile = (name, value) =>
+                        window.reportTurnstile = (name, value) => {
                             options[name](value)
+                            if (name === "before-interactive-callback")
+                                draw(container, options.size)
+                        }
                         ${onRender}
                         return "teste"
                     },

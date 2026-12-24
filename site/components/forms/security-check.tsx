@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { TURNSTILE_SITE_KEY } from "astro:env/client"
-import { Turnstile } from "@marsidev/react-turnstile"
 import { Loader2 } from "lucide-react"
+import { SecurityWidget } from "@/lib/turnstile/widget"
 import { cn } from "@/lib/utils"
 
 type Cause = "blocked" | "browser" | "error"
@@ -23,9 +23,7 @@ const TIMEOUT_MS = 15_000
 const INDICATOR_DELAY_MS = 2_500
 
 /**
- * Turnstile widget and its messages. The widget is Managed: most visitors never
- * see it, and the ones Cloudflare suspects get a checkbox. Do not use
- * `size: "invisible"`, which hides the checkbox from them too.
+ * Security check of a form and its messages.
  *
  * Calls `onToken` with the token, and with `null` when it expires or fails. A
  * token works once: change `key` after each submission to get another.
@@ -74,7 +72,7 @@ export function SecurityCheck({
         )
     }
 
-    // `onBeforeInteractive` runs before the checkbox is drawn, so the container
+    // `onAsk` runs before the checkbox is drawn, so the container
     // is already open when it appears.
     const isVisible =
         isInteractive ||
@@ -110,12 +108,11 @@ export function SecurityCheck({
                     )}
                 </div>
             )}
-            <Turnstile
+            <SecurityWidget
                 siteKey={TURNSTILE_SITE_KEY}
-                options={{ appearance: "interaction-only", size: "flexible" }}
-                onBeforeInteractive={askForClick}
-                onAfterInteractive={() => setIsWaitingForClick(false)}
-                onSuccess={(token) => {
+                onAsk={askForClick}
+                onAnswer={() => setIsWaitingForClick(false)}
+                onPass={(token) => {
                     setStatus({ type: "passed" })
                     onToken(token)
                 }}
