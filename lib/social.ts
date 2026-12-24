@@ -24,10 +24,10 @@ export const siteContact = {
         href: "https://www.instagram.com/derivada_engenharia/",
     },
     /**
-     * Where the Avaliações come from. For now a search that finds the company:
-     * the address of the profile itself is still to be given by the client.
+     * Where the Avaliações come from: the company's profile, with the reviews
+     * open. The browser's session parameters are left out on purpose.
      */
     googleProfile: {
-        href: "https://www.google.com/maps/search/?api=1&query=Derivada%20Engenharia%20Ituiutaba%20MG",
+        href: "https://www.google.com/maps/place/Derivada+Engenharia/@-18.9762568,-49.4706493,17z/data=!4m8!3m7!1s0x20413060b0484519:0x4b0e78280be846ea!8m2!3d-18.9762619!4d-49.4680744!9m1!1b1!16s%2Fg%2F11xg55xfqg",
     },
 }
