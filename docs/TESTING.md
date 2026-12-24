@@ -90,8 +90,11 @@ checkPage({
 ```
 
 `checkPage()` cobre a resposta 200, o conteúdo sem JavaScript, o texto palavra por
-palavra, o título, a descrição, o endereço canônico e o redirecionamento da barra
-final.
+palavra, o título, a descrição, o endereço canônico, os dados de compartilhamento, a
+permissão aos buscadores e o redirecionamento da barra final.
+
+Uma página nova também entra em `site/data/sitemap.data.ts` e nas listas de
+`search.spec.ts` (sitemap) e `structured-data.spec.ts` (dados estruturados).
 
 ## Diferenças propositais
 
@@ -114,7 +117,11 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 
 | Diferença | Motivo |
 | --- | --- |
-| Endereço canônico sem barra final | é o endereço novo de cada página |
+| O sitemap é um arquivo só, `/sitemap.xml`, sem datas; os cinco endereços antigos levam a ele | não há mais o plugin que o dividia em dois, e as datas eram do WordPress (#11) |
+| `/energia-solar` e `/quadro-eletrico` levam à Solução de mesmo nome | o WordPress os levava a Segurança e a Instalação Elétrica (#11) |
+| O `robots.txt` cita os robôs de IA e não cita `/wp-admin/` | permissão explícita pedida na spec (#1); o painel não existe mais |
+| Nos dados estruturados, a descrição da página e a da empresa são a do site, o logotipo tem endereço e os itens apontam uns para os outros | o WordPress usava o começo do texto da página, repetia o nome como descrição e deixava o logotipo vazio (#11) |
+| Saem as etiquetas do WordPress: feed, oEmbed, versão e a que desligava a caixa de busca do Google | descrevem recursos que o site novo não tem (#11) |
 | Na Política de Privacidade, o título é `h1` e as seções são `h2` | a página não tinha `h1`; a aparência é a mesma |
 | O foco do teclado é visível | o tema do WordPress o escondia |
 | O logo do rodapé leva ao início e tem texto alternativo | era uma imagem sem link nem descrição |

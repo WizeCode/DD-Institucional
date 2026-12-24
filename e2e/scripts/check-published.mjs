@@ -35,8 +35,6 @@ const NOISE = {
         // Web Analytics, installed by the zone.
         /(?:<!-- Cloudflare Web Analytics -->)?<script[^>]*static\.cloudflareinsights\.com[^>]*><\/script>(?:<!-- End Cloudflare Web Analytics -->)?/g,
     ],
-    // Rules for AI crawlers that the zone puts before ours.
-    ".txt": [/^[\s\S]*# END Cloudflare Managed Content\s*/],
 }
 
 function fingerprint(name, bytes) {

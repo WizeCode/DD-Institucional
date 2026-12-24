@@ -24,7 +24,7 @@ export const contact: ContactData = {
         ],
         hours: {
             title: "Horário de Atendimento",
-            lines: ["Segunda a Sábado: 08h às 18h", "Domingo: Fechado"],
+            lines: siteContact.hours.display,
         },
     },
 }
