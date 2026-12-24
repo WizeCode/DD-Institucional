@@ -1,12 +1,14 @@
 ---
 import "@/site/styles/globals.css"
 import { Font } from "astro:assets"
+import ConsentMode from "@/site/components/layout/consent-mode.astro"
+import CookieNotice from "@/site/components/layout/cookie-notice.astro"
 import Footer from "@/site/components/layout/footer.astro"
 import Header from "@/site/components/layout/header.astro"
 import SkipLink from "@/site/components/layout/skip-link.astro"
 import PageMetadata from "@/site/components/seo/page-metadata.astro"
-import { footer, header, skipLink } from "@/site/data/layout.data"
-import { siteMetadata } from "@/site/data/site.data"
+import { cookieNotice, footer, header, skipLink } from "@/site/data/layout.data"
+import { siteMetadata, tagManager } from "@/site/data/site.data"
 
 /**
  * Document shared by every page: `<head>`, header and footer.
@@ -31,6 +33,7 @@ const { title, description = siteMetadata.description, canonical } = Astro.props
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <ConsentMode data={tagManager} />
         <Font cssVariable="--font-montserrat" preload />
         <PageMetadata
             title={title}
@@ -40,7 +43,8 @@ const { title, description = siteMetadata.description, canonical } = Astro.props
     </head>
     <body class="flex min-h-dvh flex-col">
         <SkipLink {...skipLink} />
-        <Header data={header} />
+        <CookieNotice data={cookieNotice} />
+        <Header data={header} currentPath={canonical} />
         <main
             id={skipLink.href.slice(1)}
             tabindex="-1"

@@ -11,13 +11,16 @@ export interface FooterData {
     /** Titles accept the `*destaque*` marker. */
     sections: { title: string; links: Link[] }[]
     credit: { before: string; link: Link; after: string }
+    /** Always there, so that the choice about cookies can change. */
+    openCookieNoticeLabel: string
 }
 
 interface Props {
     data: FooterData
 }
 
-const { logo, socials, sections, credit } = Astro.props.data
+const { logo, socials, sections, credit, openCookieNoticeLabel } =
+    Astro.props.data
 const newTab = { target: "_blank", rel: "noopener noreferrer" }
 ---
 
@@ -65,11 +68,20 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" }
             ))
         }
     </div>
-    <p class="bg-primary p-4 text-primary-foreground">
-        {credit.before}{" "}<a
-            href={credit.link.href}
-            class="font-bold"
-            {...newTab}>{credit.link.label}</a
-        >{" "}{credit.after}
-    </p>
+    <div class="bg-primary p-4 text-primary-foreground">
+        <p>
+            {credit.before}{" "}<a
+                href={credit.link.href}
+                class="font-bold"
+                {...newTab}>{credit.link.label}</a
+            >{" "}{credit.after}
+        </p>
+        <button
+            type="button"
+            data-open-cookie-notice
+            class="mt-1 py-1 underline"
+        >
+            {openCookieNoticeLabel}
+        </button>
+    </div>
 </footer>

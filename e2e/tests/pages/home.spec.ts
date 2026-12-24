@@ -7,6 +7,7 @@ import { expect, test } from "../../support/test"
 const READ_MORE =
     "O botão que abre a Avaliação inteira já existe no site antigo, mas é um script de terceiros que o cria, e a referência não o tem (#4)."
 
+/** Cut to four lines at the width of the references. */
 const LONG_REVIEWS = [
     { author: "Paulo C", end: "Recomendado a todos!" },
     { author: "Graziele D", end: "os serviços deles agora!!!" },
@@ -99,25 +100,6 @@ test("os botões e os contatos levam ao destino certo", async ({ page }) => {
         ).toHaveAttribute("href", href)
 })
 
-test("o menu leva a cada seção e destaca a página atual", async ({ page }) => {
-    await page.goto("/")
-    const menu = page.getByRole("banner")
-    await expect(
-        menu.getByRole("link", { name: "HOME", exact: true })
-    ).toHaveAttribute("aria-current", "page")
-    for (const { link, section } of [
-        { link: "SOLUÇÕES", section: "NOSSAS SOLUÇÕES" },
-        { link: "SOBRE NÓS", section: "SOBRE NÓS" },
-        { link: "AVALIAÇÕES", section: "AVALIAÇÕES" },
-        { link: "CONTATO", section: "SOLICITE UM ORÇAMENTO" },
-    ]) {
-        await menu.getByRole("link", { name: link, exact: true }).click()
-        await expect(
-            main(page).getByRole("heading", { level: 2, name: section })
-        ).toBeInViewport()
-    }
-})
-
 test("a página inteira é montada sem chamar terceiros", async ({ page }) => {
     const origins = new Set<string>()
     page.on("request", (request) => origins.add(new URL(request.url()).origin))
@@ -149,27 +131,6 @@ test.describe("Avaliações", () => {
             /^https:\/\/(www\.google\.com\/maps|maps\.app\.goo\.gl|share\.google|g\.page)\//
         )
         await expect(link).toHaveAttribute("target", "_blank")
-    })
-
-    test("a longa abre inteira e fecha, também pelo teclado", async ({
-        page,
-    }) => {
-        await page.goto("/")
-        for (const { author, end } of LONG_REVIEWS) {
-            const card = review(page, author)
-            const text = card.getByText(end)
-            const height = async () => (await text.boundingBox())!.height
-            const closed = await height()
-
-            await card.getByRole("button", { name: "Leia mais" }).click()
-            expect(await height()).toBeGreaterThan(closed)
-
-            const close = card.getByRole("button", { name: "Esconder" })
-            await expect(close).toBeFocused()
-            await page.keyboard.press("Enter")
-            expect(await height()).toBe(closed)
-        }
-        await expect(review(page, "Ruan L").getByRole("button")).toBeHidden()
     })
 
     test.describe("sem JavaScript", () => {

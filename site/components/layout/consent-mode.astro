@@ -1,0 +1,103 @@
+---
+import { CONSENT_COOKIE } from "@/lib/consent/config"
+
+/**
+ * Google's Consent Mode and GTM, for the `<head>` of every page. One block, so
+ * that nothing changes the order: everything denied, the saved choice, GTM, and
+ * the events that fire the tags of who accepted.
+ *
+ * GTM also loads for who refused, with everything denied. There is no version
+ * without JavaScript because consent could not be applied to it.
+ */
+export interface TagManagerData {
+    id: string
+    /** Only these hosts load GTM; the consent commands run on all of them. */
+    hosts: string[]
+}
+
+interface Props {
+    data: TagManagerData
+}
+
+const { id, hosts } = Astro.props.data
+---
+
+{/* `data-cfasync` keeps Cloudflare Rocket Loader from deferring it. */}
+<script
+    is:inline
+    data-cfasync="false"
+    define:vars={{ id, hosts, cookieName: CONSENT_COOKIE }}
+>
+    window.dataLayer = window.dataLayer || []
+    // Google only reads a command from an `arguments` object.
+    function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments)
+    }
+
+    function signals(accepted) {
+        const stateOf = (category) =>
+            accepted.includes(category) ? "granted" : "denied"
+        return {
+            ad_storage: stateOf("marketing"),
+            ad_user_data: stateOf("marketing"),
+            ad_personalization: stateOf("marketing"),
+            analytics_storage: stateOf("statistics"),
+            personalization_storage: stateOf("preferences"),
+            functionality_storage: "granted",
+            security_storage: "granted",
+        }
+    }
+
+    /**
+     * Accepted categories, or null before the first choice. Reads the format of
+     * vanilla-cookieconsent, which has not loaded yet: change both together.
+     */
+    function savedChoice() {
+        try {
+            const cookie = document.cookie
+                .split("; ")
+                .find((item) => item.startsWith(cookieName + "="))
+            const value = cookie.slice(cookieName.length + 1)
+            const { categories } = JSON.parse(decodeURIComponent(value))
+            return Array.isArray(categories) ? categories : null
+        } catch {
+            return null
+        }
+    }
+
+    // The names the WordPress site used: the client's tags depend on them.
+    function announce(accepted) {
+        for (const category of ["marketing", "statistics"])
+            if (accepted.includes(category))
+                window.dataLayer.push({ event: "cmplz_event_" + category })
+    }
+
+    let applied = savedChoice()
+    gtag("consent", "default", signals([]))
+    if (applied) gtag("consent", "update", signals(applied))
+
+    if (hosts.includes(location.hostname)) {
+        window.dataLayer.push({
+            "gtm.start": new Date().getTime(),
+            event: "gtm.js",
+        })
+        const script = document.createElement("script")
+        script.async = true
+        script.src = "https://www.googletagmanager.com/gtm.js?id=" + id
+        document.head.append(script)
+    }
+    if (applied) announce(applied)
+
+    window.applyConsent = (accepted) => {
+        applied = accepted
+        gtag("consent", "update", signals(accepted))
+        announce(accepted)
+    }
+
+    // The back button can bring back a page from before the choice changed.
+    addEventListener("pageshow", ({ persisted }) => {
+        if (persisted && String(savedChoice()) !== String(applied))
+            location.reload()
+    })
+</script>

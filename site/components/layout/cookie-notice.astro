@@ -1,0 +1,87 @@
+---
+import { buttonVariants } from "@/components/ui/button"
+
+/**
+ * Cookie notice, shown until the visitor chooses. Any
+ * `<button data-open-cookie-notice>` on the page opens it again.
+ *
+ * It does not take the focus when the page opens nor block the page, so it goes
+ * near the top of `<body>`, where the keyboard and screen readers find it first.
+ */
+export interface CookieNoticeData {
+    title: string
+    description: string
+    acceptLabel: string
+    refuseLabel: string
+}
+
+interface Props {
+    data: CookieNoticeData
+}
+
+const { title, description, acceptLabel, refuseLabel } = Astro.props.data
+const button = buttonVariants({ size: "block" })
+---
+
+{/* Below the mobile menu (z-50), which blocks everything behind it. */}
+<section
+    data-cookie-notice
+    data-nosnippet
+    aria-labelledby="cookie-notice-title"
+    aria-describedby="cookie-notice-description"
+    tabindex="-1"
+    hidden
+    class="fixed inset-x-2.5 bottom-2.5 z-40 max-h-[calc(100dvh-1.25rem)] overflow-y-auto rounded-lg border border-chrome-foreground/25 bg-chrome p-5 text-sm leading-[1.5] text-chrome-foreground sm:left-auto sm:w-[31.5rem]"
+>
+    <h2 id="cookie-notice-title" class="text-[0.9375rem] font-bold">
+        {title}
+    </h2>
+    <p id="cookie-notice-description" class="mt-3">{description}</p>
+    <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" data-choice="accept" class={button}>
+            {acceptLabel}
+        </button>
+        <button type="button" data-choice="refuse" class={button}>
+            {refuseLabel}
+        </button>
+    </div>
+</section>
+
+<script>
+    import { startConsent } from "@/lib/consent"
+
+    const notice = document.querySelector<HTMLElement>("[data-cookie-notice]")!
+    let opener: HTMLElement | null = null
+
+    function close() {
+        notice.hidden = true
+        opener?.focus()
+        opener = null
+    }
+
+    startConsent().then((consent) => {
+        notice.hidden = consent.hasChoice()
+
+        for (const answer of ["accept", "refuse"] as const)
+            notice
+                .querySelector(`[data-choice=${answer}]`)!
+                .addEventListener("click", () => {
+                    consent.choose(answer)
+                    close()
+                })
+
+        for (const button of document.querySelectorAll<HTMLElement>(
+            "[data-open-cookie-notice]"
+        ))
+            button.addEventListener("click", () => {
+                opener = button
+                notice.hidden = false
+                notice.focus()
+            })
+
+        // Leaves the choice as it was; without one, the notice stays.
+        notice.addEventListener("keydown", ({ key }) => {
+            if (key === "Escape" && consent.hasChoice()) close()
+        })
+    })
+</script>
