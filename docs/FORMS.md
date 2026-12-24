@@ -62,6 +62,10 @@ criado no #9, com os mesmos passos:
 - **A resposta sai depois da gravação.** Se a planilha falhar, o site recebe o 502 e o
   Lead vai para o e-mail de backup. No site da WizeCode a resposta sai antes, e uma
   falha da planilha não chega ao backup.
+- **As colunas são as da planilha do cliente**, mais `Página` no fim. A data vai como
+  data, não como texto, e o resto em modo `RAW`: uma mensagem que comece com `=` não
+  vira fórmula. Mantenha a opção *Use Append* ligada; sem ela, dois Leads simultâneos
+  podem ocupar a mesma linha.
 - **Sem nova tentativa na planilha:** repetir uma gravação que foi feita, mas cuja
   resposta se perdeu, duplicaria a linha.
 - **O WhatsApp não muda a resposta.** Com o Lead na planilha, uma falha no aviso só
@@ -87,7 +91,7 @@ produção fica para o #9.
 
 A homologação e a máquina local usam a chave pública de teste do Turnstile, que pede
 o segredo de teste. O remetente precisa ser de um domínio habilitado no Cloudflare
-Email Sending.
+Email Sending. A homologação usa o da WizeCode; o da produção é decidido no #9.
 
 **Falha fechada:** se faltar qualquer item, a rota responde 503, o visitante vê o
 erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhook com
