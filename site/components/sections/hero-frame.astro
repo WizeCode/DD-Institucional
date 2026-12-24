@@ -26,7 +26,10 @@ const PrimaryIcon = icons[primary.icon]
 ---
 
 {/* Narrow screens show the picture by its height, wider than the screen. */}
-<section class="relative isolate flex min-h-148 items-center overflow-hidden">
+<section
+    data-position="abertura"
+    class="relative isolate flex min-h-148 items-center overflow-hidden"
+>
     <CoverImage image={image} sizes="max(100vw, 28rem)" priority />
     <div
         class="absolute inset-0 bg-linear-to-b/srgb from-black from-5% to-white mix-blend-multiply lg:bg-linear-to-r/srgb lg:from-15%"

@@ -7,6 +7,7 @@ import CookieNotice from "@/site/components/layout/cookie-notice.astro"
 import Footer from "@/site/components/layout/footer.astro"
 import Header from "@/site/components/layout/header.astro"
 import SkipLink from "@/site/components/layout/skip-link.astro"
+import WhatsappClicks from "@/site/components/layout/whatsapp-clicks.astro"
 import JsonLd from "@/site/components/seo/json-ld.astro"
 import PageMetadata from "@/site/components/seo/page-metadata.astro"
 import { cookieNotice, footer, header, skipLink } from "@/site/data/layout.data"
@@ -87,5 +88,6 @@ const schema =
             <slot />
         </main>
         <Footer data={footer} />
+        <WhatsappClicks />
     </body>
 </html>

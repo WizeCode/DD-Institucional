@@ -12,6 +12,7 @@ import {
     type FieldProblem,
 } from "@/lib/contact/schema"
 import type { Link } from "@/lib/link"
+import { trackLead } from "@/lib/measurement"
 import { solutions } from "@/lib/solutions"
 import { cn } from "@/lib/utils"
 import {
@@ -96,16 +97,20 @@ export function ContactForm({
 
     async function onSubmit(values: ContactSubmission) {
         setOutcome(undefined)
+        const page = location.pathname
         const result = await postForm("/api/contato", {
             ...values,
-            pagina: location.pathname,
+            pagina: page,
             token,
         })
         // Accepted or not, the server used the token.
         setToken(null)
         setCheckKey((key) => key + 1)
         setOutcome(result.success ? "delivered" : result.reason)
-        if (result.success) reset(EMPTY)
+        if (result.success) {
+            trackLead(page, values.servicos)
+            reset(EMPTY)
+        }
     }
 
     return (

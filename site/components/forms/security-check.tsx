@@ -100,6 +100,7 @@ export function SecurityCheck({
             {status.type === "failed" && (
                 <div
                     role="alert"
+                    data-position="falha_na_verificacao"
                     className="space-y-1 rounded-md border border-destructive/50 bg-destructive/5 p-3 text-sm text-destructive"
                 >
                     <p className="font-medium">

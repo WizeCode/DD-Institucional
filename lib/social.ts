@@ -2,9 +2,12 @@
 
 const WHATSAPP_NUMBER = "5534996325270"
 
+/** How every link to WhatsApp starts. */
+export const WHATSAPP_ORIGIN = "https://wa.me"
+
 /** WhatsApp link with the message already filled in. */
 export function whatsappUrl(message: string): string {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    return `${WHATSAPP_ORIGIN}/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
 export const siteContact = {
