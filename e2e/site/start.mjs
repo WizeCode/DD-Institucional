@@ -1,12 +1,16 @@
-// Builds the site and serves it in the Workers runtime, as Cloudflare does.
+// Builds production and staging and serves both in the Workers runtime, as
+// Cloudflare does.
 //
 //   npm run e2e:site                  build and serve
-//   npm run e2e:site -- --skip-build  reuse the last build
+//   npm run e2e:site -- --skip-build  reuse the last builds made by this script
 import { spawn } from "node:child_process"
-import { access } from "node:fs/promises"
-import { SITE_URL } from "./ports.mjs"
+import { access, mkdir, rename, rm } from "node:fs/promises"
+import { SITE_URL, STAGING_URL } from "./ports.mjs"
 
-const BUILD_OUTPUT = ".cloudflare/output/v1/config.json"
+const BUILD_OUTPUT = ".cloudflare/output"
+/** Every build writes to the same place, so the suite moves its own here. */
+const PRODUCTION_ROOT = ".cloudflare/e2e/production"
+const STAGING_ROOT = ".cloudflare/e2e/staging"
 const env = { ...process.env, NODE_ENV: "production" }
 const skipBuild =
     process.argv.includes("--skip-build") || !!process.env.E2E_SKIP_BUILD
@@ -37,15 +41,31 @@ async function waitFor(url) {
     throw new Error(`${url} não respondeu`)
 }
 
-if (skipBuild) await access(BUILD_OUTPUT)
-else {
-    const build = run(["node_modules/astro/bin/astro.mjs", "build"])
-    if ((await new Promise((done) => build.on("exit", done))) !== 0) stop(1)
+async function build(root, ...args) {
+    const child = run(["node_modules/astro/bin/astro.mjs", "build", ...args])
+    if ((await new Promise((done) => child.on("exit", done))) !== 0) stop(1)
+    await rm(root, { recursive: true, force: true })
+    await mkdir(`${root}/.cloudflare`, { recursive: true })
+    await rename(BUILD_OUTPUT, `${root}/${BUILD_OUTPUT}`)
 }
-run(["e2e/site/preview.mjs", SITE_URL]).on("exit", () => {
-    console.error(`[e2e] o site em ${SITE_URL} parou`)
-    stop(1)
-})
-await waitFor(SITE_URL)
-console.log(`[e2e] pronto: ${SITE_URL}`)
+
+async function serve(url, root) {
+    run(["e2e/site/preview.mjs", url, root]).on("exit", () => {
+        console.error(`[e2e] o site em ${url} parou`)
+        stop(1)
+    })
+    await waitFor(url)
+}
+
+if (skipBuild) {
+    await access(`${PRODUCTION_ROOT}/${BUILD_OUTPUT}`)
+    await access(`${STAGING_ROOT}/${BUILD_OUTPUT}`)
+} else {
+    await build(STAGING_ROOT, "--mode", "staging")
+    await build(PRODUCTION_ROOT)
+}
+await serve(STAGING_URL, STAGING_ROOT)
+// Last: `run.mjs` takes this address answering as everything being ready.
+await serve(SITE_URL, PRODUCTION_ROOT)
+console.log(`[e2e] pronto: produção ${SITE_URL}, homologação ${STAGING_URL}`)
 process.send?.("ready")

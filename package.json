@@ -6,11 +6,13 @@
     "scripts": {
         "dev": "astro dev",
         "build": "astro build",
+        "build:staging": "astro build --mode staging",
         "preview": "astro preview",
         "lint": "eslint",
         "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
         "format:check": "prettier --check \"**/*.{ts,tsx,astro}\"",
         "typecheck": "astro check --tsconfig site/tsconfig.json && tsc --noEmit",
+        "check:staging": "npm run build:staging && node e2e/scripts/check-published.mjs https://staging.derivadaengenharia.com",
         "e2e:site": "node e2e/site/start.mjs",
         "test:e2e": "node e2e/scripts/run.mjs",
         "test:e2e:pages": "node e2e/scripts/run.mjs pages",
