@@ -1,0 +1,31 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+
+/** Logo linked to the start page. `width` is the size shown, in pixels. */
+export interface LogoData {
+    image: ImageMetadata
+    alt: string
+    href: string
+}
+
+interface Props {
+    data: LogoData
+    width: number
+    class?: string
+    loading?: "eager" | "lazy"
+}
+
+const { data, width, class: className, loading = "lazy" } = Astro.props
+const { image, alt, href } = data
+---
+
+<a href={href} class={className}>
+    <Image
+        src={image}
+        alt={alt}
+        width={width}
+        densities={[1, 2, 3]}
+        loading={loading}
+    />
+</a>

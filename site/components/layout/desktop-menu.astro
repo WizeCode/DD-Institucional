@@ -1,0 +1,72 @@
+---
+import { ChevronDown } from "lucide-react"
+import type { MenuItem } from "@/lib/link"
+
+/**
+ * Menu links in a row. A submenu opens with the mouse or when the focus enters
+ * its entry, without JavaScript; the script only lets Escape close it.
+ */
+interface Props {
+    label: string
+    items: MenuItem[]
+    class?: string
+}
+
+const { label, items, class: className } = Astro.props
+const linkClass =
+    "block leading-[1.4] transition-colors duration-200 hover:text-muted-foreground"
+---
+
+<nav aria-label={label} class={className}>
+    <ul class="flex">
+        {
+            items.map(({ label, href, submenu }) => (
+                <li class="group relative" data-submenu={submenu && ""}>
+                    <a
+                        href={href}
+                        class:list={[linkClass, "flex items-center px-4 py-2"]}
+                    >
+                        {label}
+                        {submenu && (
+                            <ChevronDown
+                                className="relative top-0.5 ml-0.5 size-[0.9em]"
+                                aria-hidden="true"
+                            />
+                        )}
+                    </a>
+                    {submenu && (
+                        <ul class="invisible absolute top-full left-0 z-40 w-60 bg-chrome opacity-0 shadow-[0_2px_13px_rgb(0_0_0/0.1)] transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 group-data-dismissed:invisible group-data-dismissed:opacity-0">
+                            {submenu.map((item) => (
+                                <li>
+                                    <a
+                                        href={item.href}
+                                        class:list={[linkClass, "px-4 py-3"]}
+                                    >
+                                        {item.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </li>
+            ))
+        }
+    </ul>
+</nav>
+
+<script>
+    for (const entry of document.querySelectorAll<HTMLElement>(
+        "[data-submenu]"
+    )) {
+        const reopen = () => delete entry.dataset.dismissed
+        entry.addEventListener("keydown", ({ key }) => {
+            if (key !== "Escape") return
+            entry.querySelector("a")?.focus()
+            entry.dataset.dismissed = ""
+        })
+        entry.addEventListener("mouseleave", reopen)
+        entry.addEventListener("focusout", ({ relatedTarget }) => {
+            if (!entry.contains(relatedTarget as Node | null)) reopen()
+        })
+    }
+</script>

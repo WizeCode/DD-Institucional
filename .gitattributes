@@ -1,0 +1,12 @@
+# LF in the repository and on disk, on every system. Wins over each machine's
+# `core.autocrlf`; without it, Git on Windows writes CRLF and Prettier
+# (`endOfLine: "lf"`) rewrites every file.
+* text=auto eol=lf
+
+# Never converted.
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

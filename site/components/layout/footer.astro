@@ -1,0 +1,75 @@
+---
+import { icons, type IconName } from "@/lib/icons"
+import type { Link } from "@/lib/link"
+import Logo, { type LogoData } from "@/site/components/ui/logo.astro"
+import RichText from "@/site/components/ui/rich-text.astro"
+
+/** Footer of every page. Social links and the credit open in a new tab. */
+export interface FooterData {
+    logo: LogoData
+    socials: (Link & { icon: IconName })[]
+    /** Titles accept the `*destaque*` marker. */
+    sections: { title: string; links: Link[] }[]
+    credit: { before: string; link: Link; after: string }
+}
+
+interface Props {
+    data: FooterData
+}
+
+const { logo, socials, sections, credit } = Astro.props.data
+const newTab = { target: "_blank", rel: "noopener noreferrer" }
+---
+
+<footer
+    class="bg-chrome text-center text-sm leading-[1.4] text-chrome-foreground"
+>
+    <div class="mx-auto grid max-w-[82.5rem] gap-12 px-4 py-10 md:grid-cols-3">
+        <div class="flex flex-col items-center justify-center gap-8">
+            <Logo data={logo} width={128} />
+            <ul class="flex gap-3 text-primary">
+                {
+                    socials.map(({ icon, label, href }) => {
+                        const Icon = icons[icon]
+                        return (
+                            <li class="transition-transform duration-100 hover:scale-110">
+                                <a href={href} class="block" {...newTab}>
+                                    <Icon className="size-6" />
+                                    <span class="sr-only">{label}</span>
+                                </a>
+                            </li>
+                        )
+                    })
+                }
+            </ul>
+        </div>
+        {
+            sections.map(({ title, links }) => (
+                <div class="lg:text-left">
+                    <p class="mb-5 text-base leading-6 font-bold">
+                        <RichText text={title} />
+                    </p>
+                    <ul class="space-y-2 leading-[1.5]">
+                        {links.map(({ label, href }) => (
+                            <li>
+                                <a
+                                    href={href}
+                                    class="transition-colors hover:text-muted-foreground"
+                                >
+                                    {label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))
+        }
+    </div>
+    <p class="bg-primary p-4 text-primary-foreground">
+        {credit.before}{" "}<a
+            href={credit.link.href}
+            class="font-bold"
+            {...newTab}>{credit.link.label}</a
+        >{" "}{credit.after}
+    </p>
+</footer>
