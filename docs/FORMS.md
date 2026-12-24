@@ -47,10 +47,44 @@ porque guardam o endereço e os cabeçalhos de cada visitante.
 Qualquer resposta 2xx conta como entrega. Um redirecionamento conta como falha: o
 site não o segue, para não levar o Lead a outro endereço.
 
+## O fluxo no n8n
+
+A homologação e a produção têm fluxos separados. O de homologação, "Derivada
+Institucional (staging)", só conhece a planilha e o WhatsApp de teste. O de produção é
+criado no #9, com os mesmos passos:
+
+| Passo | Se der certo | Se falhar |
+| --- | --- | --- |
+| Conferir o segredo | segue | responde 403 e para |
+| Gravar na planilha, uma tentativa só | responde 200 | responde 502 e manda um alerta por e-mail |
+| Avisar no WhatsApp, depois da resposta | termina | manda um alerta por e-mail |
+
+- **A resposta sai depois da gravação.** Se a planilha falhar, o site recebe o 502 e o
+  Lead vai para o e-mail de backup. No site da WizeCode a resposta sai antes, e uma
+  falha da planilha não chega ao backup.
+- **As colunas são as da planilha do cliente**, mais `Página` no fim. A data vai como
+  data, não como texto, e o resto em modo `RAW`: uma mensagem que comece com `=` não
+  vira fórmula. Mantenha a opção *Use Append* ligada; sem ela, dois Leads simultâneos
+  podem ocupar a mesma linha.
+- **Sem nova tentativa na planilha:** repetir uma gravação que foi feita, mas cuja
+  resposta se perdeu, duplicaria a linha.
+- **O WhatsApp não muda a resposta.** Com o Lead na planilha, uma falha no aviso só
+  gera alerta.
+- **O aviso leva um link `wa.me`**, que abre a conversa com o Lead. Não troque por
+  mensagem com botão: a Evolution API responde sucesso, mas ela não chega (testado em
+  24/12/2026).
+- **O alerta não sai pelo WhatsApp**, que pode ser justamente o que caiu, e não leva
+  dados do Lead. Eles estão na planilha ou no e-mail de backup; se os dois falharem, o
+  visitante vê o erro com o WhatsApp.
+- **O alerta sai pelo Cloudflare Email Sending**, por HTTP, com um token que só tem a
+  permissão *Email Sending: Edit*. O token fica numa credencial do n8n.
+- **As execuções não são guardadas**, porque teriam os dados do Lead e o segredo.
+- **O fluxo guarda só o SHA-256 do segredo.** O valor existe apenas na Cloudflare.
+
 ## Configuração
 
-Nada disto está no repositório, que é público. **Ainda não foi cadastrado em nenhum
-ambiente** (#8 e #9): até lá o formulário aparece e recusa o envio.
+Nenhum valor está no repositório, que é público. A homologação está cadastrada; a
+produção fica para o #9.
 
 | Nome | Tipo | Onde fica |
 | --- | --- | --- |
@@ -63,17 +97,51 @@ ambiente** (#8 e #9): até lá o formulário aparece e recusa o envio.
 
 A homologação e a máquina local usam a chave pública de teste do Turnstile, que pede
 o segredo de teste. O remetente precisa ser de um domínio habilitado no Cloudflare
-Email Sending.
+Email Sending. A homologação usa o da WizeCode; o da produção é decidido no #9. Confirme
+com o dono da caixa de destino que o e-mail de teste chegou: a Cloudflare aceitar o envio
+não prova a entrega.
 
 **Falha fechada:** se faltar qualquer item, a rota responde 503, o visitante vê o
 erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhook com
 `staging` no endereço, e a produção recusa um que tenha. Assim, um valor colado no
 ambiente errado não mistura Leads de teste com os reais.
 
-**Os segredos não estão declarados** no `cloudflare.config.ts` de propósito. Com
-`bindings.secret()`, o `cf` se recusa a publicar enquanto o valor não existir, o que
-pararia a homologação até o #8. Depois de cadastrá-los, declare-os: a publicação
-passa a acusar se algum sumir.
+**Os cinco segredos estão declarados**, sem valor, no `cloudflare.config.ts`. Na
+produção, o `cf` se recusa a publicar se algum faltar. Por isso, cadastre os dela
+**antes** do primeiro deploy da `main`. No Preview não há essa checagem: ele publica
+assim mesmo, o formulário responde 503 e o log mostra `config_missing`.
+
+### Homologação
+
+Os segredos ficam no Preview `staging`, e cada publicação herda os da anterior. Apagar o
+Preview apaga os segredos.
+
+**Trocar o segredo do webhook:** gere um valor (`openssl rand -hex 32`), salve em
+`N8N_WEBHOOK_SECRET` no Preview e o SHA-256 dele no passo "Segredo confere?" do fluxo.
+Enquanto os dois divergirem, os Leads chegam pelo e-mail de backup.
+
+**Roteiro depois de mudar o fluxo ou a configuração**, sempre com dados fictícios e em
+`staging.site.derivadaengenharia.com`:
+
+O aviso no WhatsApp da homologação fica **desligado** no n8n. O endereço é público e o
+Turnstile de teste aprova qualquer um, então quem enviasse o formulário mandaria mensagem
+para o número de teste. Ligue o passo antes do roteiro e desligue no fim.
+
+1. Rode `npm run check:staging`.
+2. Envie com o nome `TESTE Staging`. Esperado: sucesso, uma linha na planilha de teste,
+   um aviso no WhatsApp de teste e nenhum e-mail. No navegador, `generate_lead` aparece
+   uma vez em `dataLayer`, depois da confirmação.
+3. Envie com o nome `TESTE FALHA WHATSAPP`. Esperado: sucesso, **uma** linha na planilha,
+   nenhum aviso e um alerta por e-mail. Quem provoca a falha é uma condição do passo do
+   WhatsApp, que troca o destino por um inválido quando o nome contém esse texto. Ela só
+   existe no fluxo da homologação: **não a copie para o da produção**.
+4. Despublique o fluxo e envie com o nome `TESTE Backup`. Esperado: sucesso, nenhuma
+   linha e um e-mail de "Site Derivada (homologação)" com todos os campos. Publique o
+   fluxo de novo.
+5. Chame o webhook com um segredo errado. Esperado: 403 e nenhuma linha.
+
+A homologação usa as chaves de teste do Turnstile, que aprovam qualquer um. A
+verificação real só é exercitada com as chaves de produção (#9).
 
 ### Local
 
