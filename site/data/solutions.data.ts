@@ -459,13 +459,13 @@ const contents: Record<
 /** One page for each Solução, with what they all share. */
 export const solutionPages: {
     href: string
-    metadata: { title: string }
+    metadata: { title: string; name: string }
     content: SolutionPageData
 }[] = solutions.map(({ name, href }) => {
     const { benefits, projects, ...opening } = contents[name]
     return {
         href,
-        metadata: { title: `${name} | Derivada Engenharia` },
+        metadata: { title: `${name} | Derivada Engenharia`, name },
         content: {
             hero: {
                 ...opening,

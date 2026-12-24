@@ -1,4 +1,5 @@
-import type { Difference } from "../contract/differences"
+import type { Page } from "@playwright/test"
+import { expected, type Difference } from "../contract/differences"
 import { baseURL } from "./env"
 import { expect, test } from "./test"
 import { expectReferenceText } from "./text"
@@ -6,6 +7,19 @@ import { expectReferenceText } from "./text"
 /** Address the site declares to search engines, whatever host serves it. */
 const CANONICAL_ORIGIN = "https://www.derivadaengenharia.com"
 const PERMANENT = [301, 308]
+
+const slashInAddress = (path: string): Difference => ({
+    reason: "O endereço canônico e o de compartilhamento perdem a barra final, como o endereço novo de cada página (#1).",
+    before: `${CANONICAL_ORIGIN}${path}/`,
+    after: `${CANONICAL_ORIGIN}${path}`,
+})
+
+/** The home page is only a slash: nothing changes there. */
+const address = (path: string) =>
+    path === "/" ? `${CANONICAL_ORIGIN}/` : expected(slashInAddress(path))
+
+const meta = (page: Page, name: string) =>
+    page.locator(`meta[name="${name}"], meta[property="${name}"]`)
 
 interface PageContract {
     path: string
@@ -59,8 +73,48 @@ export function checkPage(contract: PageContract) {
         )
         await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
             "href",
-            new URL(path, CANONICAL_ORIGIN).href
+            address(path)
         )
+    })
+
+    test(`${path} permite prévias completas nos buscadores`, async ({
+        page,
+    }) => {
+        await page.goto(path)
+        const content = await meta(page, "robots").getAttribute("content")
+        // A set: order and spacing mean nothing to a crawler.
+        expect(
+            content
+                ?.split(",")
+                .map((item) => item.trim())
+                .sort()
+        ).toEqual([
+            "follow",
+            "index",
+            "max-image-preview:large",
+            "max-snippet:-1",
+            "max-video-preview:-1",
+        ])
+    })
+
+    test(`${path} tem os dados de compartilhamento`, async ({ page }) => {
+        await page.goto(path)
+        for (const [name, content] of Object.entries({
+            "og:url": address(path),
+            "og:site_name": "Derivada Engenharia",
+            "og:locale": "pt_BR",
+            "og:type": path === "/" ? "website" : "article",
+            "og:title": title,
+            "og:description": description,
+            "twitter:card": "summary",
+            "twitter:locale": "pt_BR",
+            "twitter:title": title,
+            "twitter:description": description,
+            "twitter:url": address(path),
+        }))
+            await expect
+                .soft(meta(page, name), name)
+                .toHaveAttribute("content", content)
     })
 
     if (path === "/") return

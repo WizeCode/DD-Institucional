@@ -113,6 +113,9 @@ barra é redirecionado de forma permanente (308). A Cloudflare responderia 307, 
 é temporário, então `site/integrations/edge-rules.ts` gera no build uma regra para
 cada página. Página nova não precisa de nada: a regra dela sai sozinha.
 
+Endereço do WordPress que não existe mais entra em `site/data/redirects.data.ts`, com
+destino direto na página final.
+
 ## 8. Idioma e comentários
 
 Se um dev lê, é inglês (arquivos, props, variáveis, comentários); se um visitante

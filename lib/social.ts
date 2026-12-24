@@ -13,7 +13,11 @@ export const siteContact = {
             "Olá, Derivada Engenharia! Gostaria de solicitar um orçamento para seus serviços elétricos."
         ),
     },
-    phone: { display: "(34) 9.9632-5270", href: "tel:34996325270" },
+    phone: {
+        display: "(34) 9.9632-5270",
+        href: "tel:34996325270",
+        international: `+${WHATSAPP_NUMBER}`,
+    },
     // The address is shown without its domain, as in the WordPress site.
     email: {
         display: "derivadaengenharia.br",

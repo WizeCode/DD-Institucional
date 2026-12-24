@@ -96,6 +96,50 @@ O domínio fica fora do `cloudflare.config.ts` de propósito: com ele no arquivo
 deploy automático substituiria, sem perguntar, um registro de DNS que já existisse.
 O deploy não remove o domínio cadastrado no painel.
 
+## Domínio sem `www`: regra para a virada
+
+**Ainda não foi aplicada.** Hoje quem leva `derivadaengenharia.com` ao `www` é o
+WordPress. A regra abaixo assume esse papel e precisa estar ativa **antes** de o
+WordPress ser desligado. Ela pode entrar antes da virada: o resultado é o mesmo de
+hoje.
+
+No painel da zona, em **Rules** → **Redirect Rules**, crie uma *Single Redirect*:
+
+| Campo | Valor |
+| --- | --- |
+| Nome | `Raiz para www` |
+| Condição | *Wildcard pattern* |
+| Request URL | `http*://derivadaengenharia.com/*` |
+| Target URL | `https://www.derivadaengenharia.com/${2}` |
+| Status code | `301` |
+| Preserve query string | ligado |
+
+O `${2}` é o caminho: o `${1}` é o `*` de `http*`. O registro de DNS da raiz precisa
+continuar existindo, com o proxy ligado, senão a regra não é executada.
+
+Também é o WordPress que leva `http://www` para `https://`. Na virada, confira se
+**Always Use HTTPS** está ligado na zona; sem ele, o Worker responderia em `http`.
+
+Para conferir, os dois primeiros devem responder 301 para
+`https://www.derivadaengenharia.com/solucoes/automacao?origem=teste`, e o terceiro,
+um redirecionamento permanente para o mesmo endereço:
+
+```bash
+curl -sI "https://derivadaengenharia.com/solucoes/automacao?origem=teste"
+curl -sI "http://derivadaengenharia.com/solucoes/automacao?origem=teste"
+curl -sI "http://www.derivadaengenharia.com/solucoes/automacao?origem=teste"
+```
+
+Enquanto o `www` estiver no WordPress, ele ainda acrescenta a barra final depois.
+
+## Robôs de IA
+
+O `robots.txt` permite todos, de busca e de treinamento; a lista está em
+`site/data/robots.data.ts`. Duas opções da zona podem contrariá-lo, em **Security** →
+**Settings** → **AI Crawler and Agent access policies**: bloquear os robôs, ou inserir
+regras próprias antes das nossas (*Bot Preference Sync*). As três políticas precisam
+ficar em **Allow**. O `check:staging` acusa se a Cloudflare alterar o arquivo.
+
 ## Conferir depois de publicar
 
 No commit que foi publicado:

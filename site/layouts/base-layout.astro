@@ -1,11 +1,13 @@
 ---
 import "@/site/styles/globals.css"
+import { companySchema, pageSchemas } from "@/lib/structured-data"
 import { Font } from "astro:assets"
 import ConsentMode from "@/site/components/layout/consent-mode.astro"
 import CookieNotice from "@/site/components/layout/cookie-notice.astro"
 import Footer from "@/site/components/layout/footer.astro"
 import Header from "@/site/components/layout/header.astro"
 import SkipLink from "@/site/components/layout/skip-link.astro"
+import JsonLd from "@/site/components/seo/json-ld.astro"
 import PageMetadata from "@/site/components/seo/page-metadata.astro"
 import { cookieNotice, footer, header, skipLink } from "@/site/data/layout.data"
 import { siteMetadata, tagManager } from "@/site/data/site.data"
@@ -14,7 +16,7 @@ import { siteMetadata, tagManager } from "@/site/data/site.data"
  * Document shared by every page: `<head>`, header and footer.
  *
  * ```astro
- * <BaseLayout title={metadata.title} canonical="/politica-de-privacidade">
+ * <BaseLayout {...metadata} canonical="/politica-de-privacidade">
  * ```
  */
 interface Props {
@@ -23,6 +25,8 @@ interface Props {
     description?: string
     /** Path of the page; absent when it has no address of its own (404). */
     canonical?: string
+    /** Short name of the page for search engines; goes with `canonical`. */
+    name?: string
     /** Sections of the menu that this page has too: their links stay on it. */
     ownSections?: string[]
 }
@@ -31,8 +35,21 @@ const {
     title,
     description = siteMetadata.description,
     canonical,
+    name,
     ownSections,
 } = Astro.props
+
+const schema =
+    canonical && name
+        ? [
+              companySchema(siteMetadata),
+              ...pageSchemas(siteMetadata.name, {
+                  name,
+                  description,
+                  path: canonical,
+              }),
+          ]
+        : undefined
 ---
 
 <!doctype html>
@@ -47,6 +64,7 @@ const {
             description={description}
             canonical={canonical}
         />
+        {schema && <JsonLd schema={schema} />}
     </head>
     <body class="flex min-h-dvh flex-col">
         <SkipLink {...skipLink} />

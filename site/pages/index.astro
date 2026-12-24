@@ -11,7 +11,7 @@ import * as home from "@/site/data/home.data"
 import BaseLayout from "@/site/layouts/base-layout.astro"
 ---
 
-<BaseLayout title={home.metadata.title} canonical="/">
+<BaseLayout {...home.metadata} canonical="/">
     <HeroImage {...home.hero} />
     <Section id="solucoes" aria-label={home.solutions.title}>
         <Solutions {...home.solutions} />
