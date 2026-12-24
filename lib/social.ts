@@ -23,4 +23,8 @@ export const siteContact = {
         display: "@derivada_engenharia",
         href: "https://www.instagram.com/derivada_engenharia/",
     },
+    /** Company profile on Google, where the Avaliações come from. */
+    googleProfile: {
+        href: "https://www.google.com/maps/search/?api=1&query=Derivada%20Engenharia%20Ituiutaba%20MG",
+    },
 }

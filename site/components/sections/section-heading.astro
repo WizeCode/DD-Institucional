@@ -1,0 +1,16 @@
+---
+/** Centered title and description that open a section. */
+export interface SectionHeadingData {
+    title: string
+    description: string
+}
+
+type Props = SectionHeadingData
+
+const { title, description } = Astro.props
+---
+
+<div class="space-y-4 text-center">
+    <h2 class="text-[2rem] leading-[1.4] font-bold">{title}</h2>
+    <p>{description}</p>
+</div>

@@ -1,0 +1,123 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+import { RatingStarIcon } from "@/lib/custom-icons"
+import type { Link } from "@/lib/link"
+import SectionHeading, {
+    type SectionHeadingData,
+} from "@/site/components/sections/section-heading.astro"
+
+/**
+ * Avaliações of the clients, with a link to where they were published. They are
+ * fixed content: nothing is asked of Google. The script only opens and closes
+ * the long ones, which are shown whole without it.
+ *
+ * ```astro
+ * <Reviews {...home.reviews} />
+ * ```
+ */
+export interface ReviewsData extends SectionHeadingData {
+    items: {
+        author: string
+        photo: ImageMetadata
+        /** Stars given, from 1 to 5. */
+        rating: number
+        /** The stars in words, for screen readers. */
+        ratingLabel: string
+        text: string
+    }[]
+    expandLabel: string
+    collapseLabel: string
+    /** Opens in a new tab. */
+    profile: Link
+}
+
+type Props = ReviewsData
+
+const { title, description, items, expandLabel, collapseLabel, profile } =
+    Astro.props
+---
+
+<SectionHeading title={title} description={description} />
+<ul
+    class="mt-7 grid grid-cols-[repeat(auto-fill,minmax(min(100%,17.75rem),1fr))] gap-4 md:mx-2"
+>
+    {
+        items.map(({ author, photo, rating, ratingLabel, text }) => (
+            <li
+                data-review
+                class="group rounded-xl bg-background p-5 text-[0.9375rem] shadow-[1px_4px_10px_0_rgb(0_0_0/0.1),0_0_2px_0_rgb(0_0_0/0.05)]"
+            >
+                <div class="flex items-center gap-[0.9375rem]">
+                    <Image
+                        src={photo}
+                        alt=""
+                        width={40}
+                        height={40}
+                        densities={[1, 2, 3]}
+                        class="size-10 rounded-full"
+                    />
+                    <p class="font-bold">{author}</p>
+                </div>
+                <div
+                    role="img"
+                    aria-label={ratingLabel}
+                    class="my-[0.6875rem] flex gap-px text-rating"
+                >
+                    {Array.from({ length: rating }, () => (
+                        <RatingStarIcon className="size-[1.0625rem]" />
+                    ))}
+                </div>
+                <p
+                    data-review-text
+                    class="min-h-[5.4375rem] leading-[1.45] wrap-break-word group-data-expanded:line-clamp-none scripting:line-clamp-4"
+                >
+                    {text}
+                </p>
+                <div class="h-7 pt-2">
+                    <button
+                        type="button"
+                        hidden
+                        data-review-toggle
+                        data-expand={expandLabel}
+                        data-collapse={collapseLabel}
+                        aria-expanded="false"
+                        class="relative block text-[0.84375rem] text-black/60 after:absolute after:-inset-2 hover:text-foreground hover:underline"
+                    >
+                        {expandLabel}
+                    </button>
+                </div>
+            </li>
+        ))
+    }
+</ul>
+<p class="mt-8 text-center">
+    <a
+        href={profile.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline">{profile.label}</a
+    >
+</p>
+
+<script>
+    for (const review of document.querySelectorAll<HTMLElement>(
+        "[data-review]"
+    )) {
+        const text = review.querySelector<HTMLElement>("[data-review-text]")!
+        const toggle = review.querySelector<HTMLButtonElement>(
+            "[data-review-toggle]"
+        )!
+        // Which ones are cut depends on the width of the card.
+        new ResizeObserver(() => {
+            if ("expanded" in review.dataset) return
+            toggle.hidden = text.scrollHeight <= text.clientHeight + 1
+        }).observe(text)
+        toggle.addEventListener("click", () => {
+            const expanded = review.toggleAttribute("data-expanded")
+            const { expand, collapse } = toggle.dataset
+            toggle.textContent = (expanded ? collapse : expand) ?? ""
+            toggle.setAttribute("aria-expanded", String(expanded))
+        })
+    }
+</script>

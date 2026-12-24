@@ -30,6 +30,9 @@ interface Props {
 }
 
 const { logo, menuLabel, menu, quote, mobileMenu } = Astro.props.data
+// The build names the start page `/index.html`; the visitor sees `/`.
+const currentPath =
+    Astro.url.pathname.replace(/\/index(\.html)?$|\.html$/, "") || "/"
 ---
 
 <header
@@ -38,7 +41,12 @@ const { logo, menuLabel, menu, quote, mobileMenu } = Astro.props.data
     <div class="lg:flex-1">
         <Logo data={logo} width={176} loading="eager" class="block w-fit" />
     </div>
-    <DesktopMenu label={menuLabel} items={menu} class="hidden lg:block" />
+    <DesktopMenu
+        label={menuLabel}
+        items={menu}
+        currentPath={currentPath}
+        class="hidden lg:block"
+    />
     <div class="hidden flex-1 justify-end lg:flex">
         <ButtonLink href={quote.href}>{quote.label}</ButtonLink>
     </div>
@@ -47,6 +55,7 @@ const { logo, menuLabel, menu, quote, mobileMenu } = Astro.props.data
             client:media="(width < 64.0625rem)"
             items={menu}
             label={menuLabel}
+            currentPath={currentPath}
             {...mobileMenu}
         />
     </div>

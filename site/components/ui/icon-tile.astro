@@ -1,0 +1,30 @@
+---
+import { cva, type VariantProps } from "class-variance-authority"
+import { icons, type IconName } from "@/lib/icons"
+
+/** Icon on a yellow square with rounded corners. */
+const tileVariants = cva(
+    "flex shrink-0 items-center justify-center rounded-[24%] bg-primary text-primary-foreground",
+    {
+        variants: {
+            size: {
+                default: "size-12 [&_svg]:size-6",
+                large: "size-14 [&_svg]:size-8",
+                /** Large only where the desktop layout is on. */
+                responsive:
+                    "size-12 lg:size-14 [&_svg]:size-6 lg:[&_svg]:size-8",
+            },
+        },
+        defaultVariants: { size: "default" },
+    }
+)
+
+interface Props extends VariantProps<typeof tileVariants> {
+    icon: IconName
+}
+
+const { icon, size } = Astro.props
+const Icon = icons[icon]
+---
+
+<span class={tileVariants({ size })}><Icon aria-hidden="true" /></span>
