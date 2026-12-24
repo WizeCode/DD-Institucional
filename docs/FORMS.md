@@ -70,6 +70,9 @@ criado no #9, com os mesmos passos:
   resposta se perdeu, duplicaria a linha.
 - **O WhatsApp não muda a resposta.** Com o Lead na planilha, uma falha no aviso só
   gera alerta.
+- **O aviso leva um link `wa.me`**, que abre a conversa com o Lead. Não troque por
+  mensagem com botão: a Evolution API responde sucesso, mas ela não chega (testado em
+  24/12/2026).
 - **O alerta não sai pelo WhatsApp**, que pode ser justamente o que caiu, e não leva
   dados do Lead. Eles estão na planilha ou no e-mail de backup; se os dois falharem, o
   visitante vê o erro com o WhatsApp.
