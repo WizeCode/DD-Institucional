@@ -136,8 +136,8 @@ Ninguém ordena classe na mão: `prettier-plugin-tailwindcss` faz isso em
 O molde é `lib/<dominio>/types.ts` (contrato), `adapters/` (um por fornecedor) e
 `index.ts` (escolhe qual). **Não construa a abstração antes de ter um uso real.** Em
 componentes, layouts, páginas e dados, o ESLint recusa `cloudflare:*`,
-`@cloudflare/*` e `lib/*/adapters/*`. Fornecedor novo ganha a sua entrada nessa
-regra.
+`@cloudflare/*`, `vanilla-cookieconsent` e `lib/*/adapters/*`. Fornecedor novo
+ganha a sua entrada nessa regra.
 
 ## 11. Fluxo de Git
 

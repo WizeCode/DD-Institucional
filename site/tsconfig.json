@@ -9,6 +9,7 @@
     },
     "include": [
         "./**/*",
+        "../lib/**/*.d.ts",
         "../.astro/types.d.ts",
         "../.cloudflare/types",
         "../astro.config.ts",
