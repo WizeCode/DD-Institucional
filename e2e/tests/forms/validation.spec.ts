@@ -55,6 +55,13 @@ for (const { name, label, value, message } of [
         message: INVALID_PHONE,
     },
     {
+        // Cut to eleven digits, it would pass as another number, of area 55.
+        name: "telefone incompleto com o código do país",
+        label: "Telefone",
+        value: "559190000000",
+        message: INVALID_PHONE,
+    },
+    {
         name: "nome longo demais",
         label: "Nome Completo",
         value: "a".repeat(101),
@@ -91,6 +98,11 @@ for (const { typed, shown } of [
     { typed: "(34) 3200 0000", shown: "34 3200-0000" },
     { typed: "349000", shown: "34 9000" },
     { typed: "349000000001234", shown: "34 90000-0000" },
+    { typed: "+5534900000000", shown: "34 90000-0000" },
+    { typed: "+55 (91) 90000-0000", shown: "91 90000-0000" },
+    { typed: "5591900000000", shown: "91 90000-0000" },
+    { typed: "55900000000", shown: "55 90000-0000" },
+    { typed: "+12125550100", shown: "+12125550100" },
 ])
     test(`digitar ${typed} no telefone mostra ${shown}`, async ({ page }) => {
         await openForm(page, "/")

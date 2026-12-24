@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { brasiliaTime } from "@/lib/brasilia-time"
-import { contatoSchema } from "@/lib/contato/schema"
+import { contactSchema } from "@/lib/contact/schema"
 import { solutions } from "@/lib/solutions"
 import { formEndpoint } from "@/site/lib/server/form-endpoint"
 
@@ -11,7 +11,7 @@ const pages = ["/", ...solutions.map(({ href }) => href)]
 
 export const ALL = formEndpoint({
     form: "contato",
-    schema: contatoSchema.extend({ pagina: z.enum(pages) }),
+    schema: contactSchema.extend({ pagina: z.enum(pages) }),
     toFields: ({ servicos, consentimento: _, ...data }) => ({
         ...data,
         servicos: servicos.join(", "),

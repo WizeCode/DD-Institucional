@@ -80,6 +80,18 @@ test("depois da confirmação, o formulário fica limpo", async ({ page }) => {
     ).toHaveCount(0)
 })
 
+test("a confirmação sai quando o visitante tenta enviar de novo, sem preencher", async ({
+    page,
+}) => {
+    await openForm(page, "/")
+    await fillForm(page, lead())
+    await submitButton(page).click()
+    await expect(status(page)).toHaveText(SUCCESS)
+    await submitButton(page).click()
+    await expect(form(page).getByText("Este campo é requerido.")).toHaveCount(4)
+    await expect(status(page)).toBeEmpty()
+})
+
 test("a mensagem é opcional", async ({ page }) => {
     const data = { ...lead(), mensagem: "" }
     await openForm(page, "/")
@@ -142,6 +154,9 @@ test("quando o servidor recusa a verificação de segurança, avisa e mantém os
     await expect(alert(page)).toContainText(
         "Falha na verificação de segurança."
     )
+    await expect(
+        alert(page).getByRole("link", { name: /WhatsApp/ })
+    ).toBeVisible()
     await expectKept(page, data)
     expect(await deliveries(data.nome)).toHaveLength(0)
 })

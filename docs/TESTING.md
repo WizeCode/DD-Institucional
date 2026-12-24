@@ -1,11 +1,12 @@
 # Testes e CI
 
 Há **um só ponto de teste**: o site rodando, visto por HTTP e pelo navegador. Não
-há teste unitário. A suíte faz o build de produção e o de homologação, sobe os
+há teste unitário do site; a exceção é a trava de envio, que é da própria suíte
+(`guard.spec.ts`). A suíte faz o build de produção e o de homologação, sobe os
 dois no mesmo motor da Cloudflare (`workerd`) e os visita. Os testes usam o de
 produção; só o bloqueio de buscadores (`indexing.spec.ts`) e o GTM desligado na
-homologação (`consent.spec.ts`) usam os dois; os do formulário usam também cópias do
-de produção com a configuração errada. Nenhum teste chama terceiros: o navegador só
+homologação (`consent.spec.ts`) usam os dois; os do formulário (`route.spec.ts`)
+usam os dois e cópias do de produção com a configuração errada. Nenhum teste chama terceiros: o navegador só
 alcança o próprio site.
 
 ## Como rodar
@@ -149,14 +150,11 @@ n8n e o e-mail reais só são conferidos à mão, na homologação ([`FORMS.md`]
 
 **Nenhum teste envia à produção.** Todo teste que envia começa por
 `requireSubmission()`, que falha em endereço não liberado. Além disso, o navegador da
-suíte corta qualquer envio a esses endereços. Para liberar um, escreva-o:
+suíte corta qualquer envio a esses endereços. Só o site local é aceito. Outro endereço
+precisa ser escrito em `E2E_ALLOW_SUBMIT_HOSTS`, e a produção é recusada mesmo assim.
 
-```bash
-E2E_BASE_URL=https://exemplo.com E2E_ALLOW_SUBMIT_HOSTS=exemplo.com npm run test:e2e:forms
-```
-
-A produção é recusada mesmo se estiver na lista. Fora do site local, os testes que
-conferem o que chegou aos destinos são pulados, à vista.
+Os testes que enviam conferem o que chegou aos destinos simulados. Em um endereço
+liberado eles são pulados, à vista, porque lá não há o que conferir.
 
 Cada teste usa um nome de visitante só dele, e assim eles rodam em paralelo.
 

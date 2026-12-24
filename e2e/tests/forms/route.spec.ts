@@ -6,7 +6,7 @@ import {
     setScenario,
 } from "../../support/destinations"
 import { stagingURL } from "../../support/env"
-import { body, expectDelivered, lead, post } from "../../support/forms"
+import { body, expectDelivered, lead, post, send } from "../../support/forms"
 import { expect, test } from "../../support/test"
 
 test.beforeEach(requireSubmission)
@@ -32,6 +32,7 @@ for (const { name, change } of [
     { name: "sem telefone", change: { telefone: "" } },
     { name: "com telefone sem DDD", change: { telefone: "90000-0000" } },
     { name: "com DDD inexistente", change: { telefone: "04 90000-0000" } },
+    { name: "com DDD não usado", change: { telefone: "23 90000-0000" } },
     { name: "com celular sem o 9", change: { telefone: "34 80000-0000" } },
     {
         name: "com telefone de outro país",
@@ -114,6 +115,30 @@ for (const { name, token } of [
         })
         expect(await deliveries(data.nome)).toHaveLength(0)
     })
+
+test("quando a conferência do Turnstile está fora do ar, não culpa o visitante", async ({
+    request,
+}) => {
+    const data = body({ token: "down" })
+    const response = await post(request, data)
+    expect(response.status()).toBe(503)
+    expect(await response.json()).toEqual({
+        success: false,
+        reason: "unavailable",
+    })
+    expect(await deliveries(data.nome)).toHaveLength(0)
+})
+
+test("se o visitante sai durante a espera do n8n, o backup ainda recebe", async () => {
+    const data = lead()
+    await setScenario(data.nome, { status: 500, delayMs: 2_000 })
+    const leave = new AbortController()
+    const sent = send(body(data), { signal: leave.signal })
+    await expect.poll(async () => (await deliveries(data.nome)).length).toBe(1)
+    leave.abort()
+    await expect(sent).rejects.toThrow("aborted")
+    await expectBackups(data.nome, 1)
+})
 
 test("o mesmo pedido enviado duas vezes gera um só Lead", async ({
     request,

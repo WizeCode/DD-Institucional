@@ -3,6 +3,11 @@ export interface EmailMessage {
     text: string
 }
 
+export interface EmailAddresses {
+    from: { email: string; name: string }
+    to: string
+}
+
 /**
  * Contract every e-mail vendor implements. Sender and recipient belong to the
  * adapter: whoever sends a message cannot choose where it goes.

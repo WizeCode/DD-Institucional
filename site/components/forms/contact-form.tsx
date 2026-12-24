@@ -6,11 +6,11 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import {
-    contatoSchema,
-    type ContatoFormData,
-    type ContatoSubmission,
+    contactSchema,
+    type ContactValues,
+    type ContactSubmission,
     type FieldProblem,
-} from "@/lib/contato/schema"
+} from "@/lib/contact/schema"
 import type { Link } from "@/lib/link"
 import { solutions } from "@/lib/solutions"
 import { cn } from "@/lib/utils"
@@ -59,7 +59,7 @@ interface ContactFormProps {
     formError: FormErrorData
 }
 
-const EMPTY: ContatoFormData = {
+const EMPTY: ContactValues = {
     nome: "",
     telefone: "",
     cidade: "",
@@ -84,17 +84,18 @@ export function ContactForm({
         handleSubmit,
         reset,
         formState: { errors, isSubmitting },
-    } = useForm<ContatoFormData, unknown, ContatoSubmission>({
-        resolver: zodResolver(contatoSchema),
+    } = useForm<ContactValues, unknown, ContactSubmission>({
+        resolver: zodResolver(contactSchema),
         defaultValues: EMPTY,
     })
 
-    const errorOf = (name: keyof ContatoFormData) => {
+    const errorOf = (name: keyof ContactValues) => {
         const problem = errors[name]?.message as FieldProblem | undefined
         return problem && texts[problem]
     }
 
-    async function onSubmit(values: ContatoSubmission) {
+    async function onSubmit(values: ContactSubmission) {
+        setOutcome(undefined)
         const result = await postForm("/api/contato", {
             ...values,
             pagina: location.pathname,
@@ -110,7 +111,7 @@ export function ContactForm({
     return (
         <form
             noValidate
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(onSubmit, () => setOutcome(undefined))}
             className="space-y-6 text-base leading-[1.4]"
         >
             <Field

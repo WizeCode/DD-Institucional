@@ -128,11 +128,9 @@ const STAGING_WEBHOOK = `${STUB_URL}/webhook/staging`
 await startStub(STUB_URL)
 for (const root of [NO_EMAIL_ROOT, WRONG_WEBHOOK_ROOT]) {
     await rm(root, { recursive: true, force: true })
-    await cp(
-        `${PRODUCTION_ROOT}/${BUILD_OUTPUT}`,
-        `${root}/${BUILD_OUTPUT}`,
-        { recursive: true }
-    )
+    await cp(`${PRODUCTION_ROOT}/${BUILD_OUTPUT}`, `${root}/${BUILD_OUTPUT}`, {
+        recursive: true,
+    })
 }
 await configure(STAGING_ROOT, { webhook: STAGING_WEBHOOK })
 await configure(PRODUCTION_ROOT, { webhook: PRODUCTION_WEBHOOK })

@@ -1,12 +1,15 @@
-import type { Link } from "@/lib/link"
+import {
+    WhatsappHint,
+    type WhatsappHintData,
+} from "@/site/components/forms/whatsapp-hint"
 import type { FormFailure } from "@/site/lib/forms"
 
 export interface FormErrorData {
     messages: Record<FormFailure, string>
-    whatsapp: { before: string; link: Link; after: string }
+    whatsapp: WhatsappHintData
 }
 
-/** Why the form was not sent and, when it is not up to the visitor, WhatsApp. */
+/** Why the form was not sent and, unless the data can be corrected, WhatsApp. */
 export function FormError({
     data: { messages, whatsapp },
     reason,
@@ -14,24 +17,10 @@ export function FormError({
     data: FormErrorData
     reason: FormFailure
 }) {
-    const notUpToVisitor = reason === "failed" || reason === "unavailable"
     return (
         <div role="alert" className="mt-4 space-y-1 text-destructive">
             <p>{messages[reason]}</p>
-            {notUpToVisitor && (
-                <p>
-                    {whatsapp.before}
-                    <a
-                        href={whatsapp.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-bold underline"
-                    >
-                        {whatsapp.link.label}
-                    </a>
-                    {whatsapp.after}
-                </p>
-            )}
+            {reason !== "invalid" && <WhatsappHint {...whatsapp} />}
         </div>
     )
 }

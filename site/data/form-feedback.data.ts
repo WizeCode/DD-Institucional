@@ -1,8 +1,18 @@
 import { siteContact } from "@/lib/social"
 import type { FormErrorData } from "@/site/components/forms/form-error"
 import type { SecurityCheckData } from "@/site/components/forms/security-check"
+import type { WhatsappHintData } from "@/site/components/forms/whatsapp-hint"
 
 const TURNSTILE_DOMAIN = "challenges.cloudflare.com"
+
+const whatsapp: WhatsappHintData = {
+    before: "Se preferir, ",
+    link: {
+        label: "fale com a gente pelo WhatsApp",
+        href: siteContact.whatsapp.href,
+    },
+    after: ".",
+}
 
 export const securityCheck: SecurityCheckData = {
     checking: "Verificando segurança...",
@@ -22,6 +32,7 @@ export const securityCheck: SecurityCheckData = {
             howToFix: `Recarregue a página e tente novamente. Se o erro continuar, libere o domínio ${TURNSTILE_DOMAIN} nas suas extensões de bloqueio ou use outro navegador.`,
         },
     },
+    whatsapp,
 }
 
 export const formError: FormErrorData = {
@@ -33,12 +44,5 @@ export const formError: FormErrorData = {
             "Não foi possível enviar agora. Seus dados foram mantidos.",
         failed: "Não foi possível enviar. Seus dados foram mantidos: tente novamente.",
     },
-    whatsapp: {
-        before: "Se preferir, ",
-        link: {
-            label: "fale com a gente pelo WhatsApp",
-            href: siteContact.whatsapp.href,
-        },
-        after: ".",
-    },
+    whatsapp,
 }

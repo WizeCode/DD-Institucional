@@ -2,8 +2,7 @@
 // what goes through the e-mail binding: it writes each message to these files.
 import { glob, readFile } from "node:fs/promises"
 
-const TEXTS = 
-    ".cloudflare/e2e/*/.cloudflare/tmp/email/*/email-text/*.txt"
+const TEXTS = ".cloudflare/e2e/*/.cloudflare/tmp/email/*/email-text/*.txt"
 
 /** `name: value` lines; the next lines of a long value are indented. */
 function parseFields(text) {

@@ -3,6 +3,10 @@ import { TURNSTILE_SITE_KEY } from "astro:env/client"
 import { Loader2 } from "lucide-react"
 import { SecurityWidget } from "@/lib/turnstile/widget"
 import { cn } from "@/lib/utils"
+import {
+    WhatsappHint,
+    type WhatsappHintData,
+} from "@/site/components/forms/whatsapp-hint"
 
 type Cause = "blocked" | "browser" | "error"
 
@@ -10,6 +14,7 @@ export interface SecurityCheckData {
     checking: string
     errorCode: string
     failures: Record<Cause, { title: string; howToFix: string }>
+    whatsapp: WhatsappHintData
 }
 
 type Status =
@@ -101,6 +106,7 @@ export function SecurityCheck({
                         {data.failures[status.cause].title}
                     </p>
                     <p>{data.failures[status.cause].howToFix}</p>
+                    <WhatsappHint {...data.whatsapp} />
                     {status.code && (
                         <p className="text-xs opacity-80">
                             {data.errorCode} {status.code}

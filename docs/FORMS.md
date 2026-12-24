@@ -10,13 +10,16 @@ mesmo formulário está na home e nas seis Soluções.
 2. O navegador envia para `/api/contato`, a única rota do site com código
    (`site/pages/api/contato.ts`, criada com `formEndpoint()`).
 3. A rota confere método, origem, tipo e tamanho do pedido, valida os dados de novo
-   com o mesmo schema do navegador (`lib/contato/schema.ts`) e só então confere o
+   com o mesmo schema do navegador (`lib/contact/schema.ts`) e só então confere o
    Turnstile.
 4. `deliver()`, em `lib/delivery/`, manda ao n8n e espera até 8 segundos.
 5. Se o n8n recusar, demorar ou estiver fora, o Lead vai inteiro para o e-mail de
    backup. Para o visitante, é sucesso.
 6. Se o e-mail também falhar, ele vê o erro com o link do WhatsApp, e o que digitou
-   continua no formulário.
+   continua no formulário. O link também aparece quando a verificação de segurança
+   falha.
+
+Se o visitante fechar a página durante a espera, a entrega continua até o backup.
 
 **Repetição:** o botão trava durante o envio e o token do Turnstile só vale uma vez,
 então um clique duplo gera um só Lead. Resta um caso: se o n8n receber e demorar a

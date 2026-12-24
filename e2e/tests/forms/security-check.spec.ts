@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test"
-import { submitButton } from "../../support/forms"
+import { form, submitButton } from "../../support/forms"
 import { expect, test } from "../../support/test"
 import {
     blockTurnstile,
@@ -55,6 +55,10 @@ test("explica o que fazer quando o script é bloqueado", async ({ page }) => {
     await page.clock.runFor(TOO_LONG_MS)
     await expect(blocked(page)).toBeVisible()
     await expect(submitButton(page)).toBeDisabled()
+    // Without the button, it is the only way left to ask for a quote.
+    await expect(
+        form(page).getByRole("link", { name: /WhatsApp/ })
+    ).toBeVisible()
 })
 
 test("avisa quando o widget para de responder depois de expirar", async ({

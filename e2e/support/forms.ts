@@ -19,23 +19,31 @@ export const validToken = () => `valid-${randomUUID()}`
 
 const ROUTE = "/api/contato"
 
+function requestTo(site: string, body: object) {
+    // The request goes out without the browser, where the isolation is.
+    const block = submissionBlock(site)
+    if (block) throw new Error(block)
+    return {
+        url: site + ROUTE,
+        headers: { Origin: site, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+    }
+}
+
+/** Like `post()`, for a visitor who may leave before the answer. */
+export async function send(body: object, { signal }: { signal: AbortSignal }) {
+    const { url, ...init } = requestTo(baseURL, body)
+    return fetch(url, { method: "POST", signal, ...init })
+}
+
 /** Sends a request to the route of the form, without the page. */
 export async function post(
     request: APIRequestContext,
     body: object,
     { site = baseURL, headers = {} } = {}
 ) {
-    // The request goes out without the browser, where the isolation is.
-    const block = submissionBlock(site)
-    if (block) throw new Error(block)
-    return request.post(site + ROUTE, {
-        headers: {
-            Origin: site,
-            "Content-Type": "application/json",
-            ...headers,
-        },
-        data: JSON.stringify(body),
-    })
+    const { url, body: data, ...sent } = requestTo(site, body)
+    return request.post(url, { data, headers: { ...sent.headers, ...headers } })
 }
 
 /** What the page sends for a valid Lead. */

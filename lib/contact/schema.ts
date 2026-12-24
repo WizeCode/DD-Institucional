@@ -9,7 +9,7 @@ const problem = (code: FieldProblem) => code
 const text = (max: number) => z.string().trim().max(max, problem("tooLong"))
 
 /** The same rules in the browser and in the server. */
-export const contatoSchema = z.object({
+export const contactSchema = z.object({
     nome: text(100).min(1, problem("required")),
     telefone: text(30)
         .min(1, problem("required"))
@@ -24,6 +24,6 @@ export const contatoSchema = z.object({
 })
 
 /** What the visitor fills in. */
-export type ContatoFormData = z.input<typeof contatoSchema>
+export type ContactValues = z.input<typeof contactSchema>
 /** The same data checked and in its final format. */
-export type ContatoSubmission = z.output<typeof contatoSchema>
+export type ContactSubmission = z.output<typeof contactSchema>

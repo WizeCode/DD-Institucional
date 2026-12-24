@@ -2,11 +2,14 @@ export const SITEVERIFY =
     "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 const TIMEOUT_MS = 5_000
 
+/** Cloudflare gave no verdict: the visitor has nothing to correct. */
+export const UNAVAILABLE = "siteverify-unavailable"
+
 /**
  * Resolves with why the token was refused, or `null` when it is valid. A token
  * is valid once, so the same request sent twice is only delivered once.
  */
-export async function refuseToken(
+export async function tokenRefusal(
     token: string,
     { url, secret }: { url: string; secret: string }
 ): Promise<string | null> {
@@ -22,8 +25,9 @@ export async function refuseToken(
             "error-codes"?: string[]
         }
         if (result.success === true) return null
-        return result["error-codes"]?.join(",") || "refused"
+        const codes = result["error-codes"]?.join(",")
+        return !codes || codes === "internal-error" ? UNAVAILABLE : codes
     } catch {
-        return "siteverify-unavailable"
+        return UNAVAILABLE
     }
 }

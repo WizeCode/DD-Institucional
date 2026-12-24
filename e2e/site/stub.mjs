@@ -20,6 +20,9 @@ function reply(response, status, data = {}) {
     response.end(JSON.stringify(data))
 }
 
+/** A token that makes the check itself fail, as in an outage. */
+const DOWN_TOKEN = "down"
+
 /** Like the real one: refuses a wrong secret, and a token seen before. */
 function verifyToken(body) {
     const form = new URLSearchParams(body)
@@ -54,8 +57,11 @@ async function handle(request, response) {
         return reply(response, 200)
     }
 
-    if (pathname === "/siteverify")
+    if (pathname === "/siteverify") {
+        if (new URLSearchParams(body).get("response") === DOWN_TOKEN)
+            return reply(response, 500)
         return reply(response, 200, verifyToken(body))
+    }
 
     if (pathname.startsWith("/webhook/")) {
         const fields = JSON.parse(body)

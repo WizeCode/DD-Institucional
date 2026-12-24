@@ -1,7 +1,8 @@
+import { waitUntil } from "cloudflare:workers"
 import type { APIRoute } from "astro"
 import type { z } from "zod"
 import { deliver, type Submission } from "@/lib/delivery"
-import { refuseToken } from "@/lib/turnstile/verify"
+import { tokenRefusal, UNAVAILABLE } from "@/lib/turnstile/verify"
 import type { FormFailure, FormResult } from "@/site/lib/forms"
 import { isPreview, log, readFormsConfig } from "./config"
 
@@ -92,19 +93,22 @@ export function formEndpoint<Schema extends z.ZodType>({
         const config = readFormsConfig()
         if (!config) return refuse("unavailable")
 
-        const refusal = await refuseToken(
+        const refusal = await tokenRefusal(
             typeof token === "string" ? token : "",
             config.turnstile
         )
         if (refusal) {
             log("turnstile_refused", { form, reason: refusal })
-            return refuse("security")
+            return refuse(refusal === UNAVAILABLE ? "unavailable" : "security")
         }
 
-        const delivered = await deliver(
+        const delivery = deliver(
             { form, fields: toFields(data) },
             config.destinations
         )
+        // Goes on to the backup even if the visitor leaves while n8n is slow.
+        waitUntil(delivery)
+        const delivered = await delivery
         return delivered ? answer({ success: true }, 200) : refuse("failed")
     }
 
