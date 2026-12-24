@@ -21,10 +21,10 @@ const YELLOW =
 const escapeHtml = (value: string) =>
     value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
 
-const row = (name: string, value: string) => `
+const row = (name: string, content: string) => `
 <tr>
 <th scope="row" width="130" align="left" valign="top" style="padding:10px 16px 10px 0;border-bottom:1px solid #eeeeee;font-size:14px;font-weight:normal;color:#666666">${LABELS[name] ?? name}</th>
-<td valign="top" style="padding:10px 0;border-bottom:1px solid #eeeeee;font-size:15px;color:#000000">${escapeHtml(value).replace(/\r?\n/g, "<br>")}</td>
+<td valign="top" style="padding:10px 0;border-bottom:1px solid #eeeeee;font-size:15px;color:#000000;word-break:break-word;overflow-wrap:anywhere">${content}</td>
 </tr>`
 
 const button = (label: string, href: string) => `
@@ -41,7 +41,16 @@ export function backupEmailHtml(
     fields: Record<string, string>
 ) {
     const phone = `55${fields.telefone.replace(/\D/g, "")}`
-    const rows = Object.entries(fields).map(([name, value]) => row(name, value))
+    const rows = Object.entries(fields).map(([name, value]) => {
+        const content = escapeHtml(value).replace(/\r?\n/g, "<br>")
+        // Mail apps turn a loose phone number into a blue link of their own.
+        return name === "telefone"
+            ? row(
+                  name,
+                  `<a href="tel:+${phone}" style="color:#000000;text-decoration:none">${content}</a>`
+              )
+            : row(name, content)
+    })
     return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -49,6 +58,7 @@ export function backupEmailHtml(
 <meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light only">
+<meta name="format-detection" content="telephone=no,date=no,address=no">
 <title>${title}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f4f4f4">

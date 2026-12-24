@@ -213,7 +213,22 @@ test("no e-mail de backup, código digitado pelo visitante vira texto", async ({
         await expect(
             page.getByRole("row", { name: `${label} ${link}` })
         ).toBeVisible()
-    await expect(page.getByRole("link")).toHaveCount(2)
+    await expect(page.locator('a[href*="example.com"]')).toHaveCount(0)
+})
+
+test("no celular, uma palavra enorme não alarga o e-mail de backup", async ({
+    page,
+    request,
+}) => {
+    const data = { ...lead(), mensagem: "x".repeat(300) }
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+    await page.setViewportSize({ width: 375, height: 800 })
+    await openBackup(page, data.nome)
+
+    expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(375)
 })
 
 test("o backup não é usado quando o n8n aceita", async ({ request }) => {
