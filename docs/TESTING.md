@@ -23,7 +23,7 @@ npm run test:e2e
 | --- | --- |
 | `npm run test:e2e` | tudo |
 | `npm run test:e2e:pages` | rotas, textos, metadados, redirecionamento e 404 |
-| `npm run test:e2e:forms` | rota, entrega, backup, validação, Turnstile, logs e o evento de Lead do formulário |
+| `npm run test:e2e:forms` | rota, entrega, backup, validação, Turnstile, logs, o evento de Lead e as medidas do formulário |
 | `npm run test:e2e:interaction` | menus, rodapé, teclado, Avaliações, aviso de cookies, a ordem do consentimento e os cliques no WhatsApp |
 | `npm run test:e2e -- -- --headed` | o que vem depois do segundo `--` vai para o Playwright |
 | `npm run e2e:site` | só o site, para repetir testes sem novo build |

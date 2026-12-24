@@ -39,6 +39,30 @@ test("o menu destaca a Solução atual", async ({ page }) => {
     await expect(link("SEGURANÇA")).not.toHaveAttribute("aria-current")
 })
 
+test("o ícone de Compatibilidade Universal é o do site antigo", async ({
+    page,
+}) => {
+    await page.goto("/solucoes/automacao")
+    const icon = page
+        .getByRole("listitem")
+        .filter({ hasText: "Compatibilidade Universal" })
+        .locator("svg")
+    // The branch leaves the top circle, on the right, and curves down to the
+    // bottom one. The current Lucide drawing curves the other way.
+    const passesBy = (x: number, y: number) =>
+        icon.evaluate(
+            (svg, point) =>
+                [
+                    ...svg.querySelectorAll<SVGGeometryElement>(
+                        "path, line, circle"
+                    ),
+                ].some((shape) => shape.isPointInStroke(point)),
+            { x, y }
+        )
+    expect(await passesBy(15.4, 15.4)).toBe(true)
+    expect(await passesBy(8.6, 8.6)).toBe(false)
+})
+
 test.describe("menu no celular", () => {
     test.use({
         viewport: { width: 390, height: 844 },
