@@ -16,13 +16,25 @@ function parseFields(text) {
     return fields
 }
 
+/** The other version of the same message: same file name, in the folder next to it. */
+async function readHtml(textFile) {
+    const file = textFile
+        .replace("/email-text/", "/email-html/")
+        .replace(/\.txt$/, ".html")
+    return readFile(file, "utf8").catch(() => undefined)
+}
+
 /** Backup e-mails about this visitor. */
 export async function readMailbox(name) {
     const messages = []
     for await (const file of glob(TEXTS)) {
         const fields = parseFields(await readFile(file, "utf8"))
-        if (fields.nome === name)
-            messages.push({ destination: "backup", fields })
+        if (fields.nome !== name) continue
+        messages.push({
+            destination: "backup",
+            fields,
+            html: await readHtml(file),
+        })
     }
     return messages
 }

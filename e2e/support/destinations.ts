@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises"
+import type { Page } from "@playwright/test"
 import { FAKE_WEBHOOK_SECRET, SITE_LOG, STUB_URL } from "../site/ports.mjs"
 import { baseURL, stagingURL } from "./env"
 import { submissionBlock } from "./submission-guard"
@@ -10,6 +11,8 @@ interface Delivery {
     secret?: string
     contentType?: string
     fields: Record<string, unknown>
+    /** Only in the backup: what the client sees in the e-mail. */
+    html?: string
 }
 
 /**
@@ -51,6 +54,15 @@ export async function deliveries(name: string) {
         expect(contentType).toContain("application/json")
     }
     return received
+}
+
+/** Opens the backup e-mail about this visitor, as the client sees it. */
+export async function openBackup(page: Page, name: string) {
+    // Written after the text version, so it may take a little longer.
+    await expect
+        .poll(async () => (await expectBackups(name, 1))[0].html)
+        .toBeTruthy()
+    await page.setContent((await expectBackups(name, 1))[0].html!)
 }
 
 /** Longer than the local runtime takes to write a message to disk. */

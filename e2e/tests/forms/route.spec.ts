@@ -3,6 +3,7 @@ import {
     backupRecipients,
     expectBackups,
     deliveries,
+    openBackup,
     requireSubmission,
     setScenario,
 } from "../../support/destinations"
@@ -170,6 +171,66 @@ for (const { name, scenario } of [
         const kept = await expectBackups(data.nome, 1)
         expectDelivered(kept[0].fields, data, "/")
     })
+
+test("o e-mail de backup mostra o Lead e leva à conversa com ele", async ({
+    page,
+    request,
+}) => {
+    const data = lead()
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+    await openBackup(page, data.nome)
+
+    for (const [label, value] of [
+        ["Nome", data.nome],
+        ["Telefone", "34 90000-0000"],
+        ["Cidade", "Cidade de Teste, MG"],
+        ["Serviço de Interesse", "Climatização, Energia Solar"],
+        ["Mensagem", "Mensagem de teste automatizado. Sem interesse real."],
+    ])
+        await expect(
+            page.getByRole("row", { name: `${label} ${value}` })
+        ).toBeVisible()
+    await expect(
+        page.getByRole("link", { name: "Conversar no WhatsApp" })
+    ).toHaveAttribute("href", "https://wa.me/5534900000000")
+    await expect(page.getByRole("link", { name: "Ligar" })).toHaveAttribute(
+        "href",
+        "tel:+5534900000000"
+    )
+})
+
+test("no e-mail de backup, código digitado pelo visitante vira texto", async ({
+    page,
+    request,
+}) => {
+    const link = '<a href="https://example.com">clique & veja</a>'
+    const data = { ...lead(), cidade: link, mensagem: link }
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+    await openBackup(page, data.nome)
+
+    for (const label of ["Cidade", "Mensagem"])
+        await expect(
+            page.getByRole("row", { name: `${label} ${link}` })
+        ).toBeVisible()
+    await expect(page.locator('a[href*="example.com"]')).toHaveCount(0)
+})
+
+test("no celular, uma palavra enorme não alarga o e-mail de backup", async ({
+    page,
+    request,
+}) => {
+    const data = { ...lead(), mensagem: "x".repeat(300) }
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+    await page.setViewportSize({ width: 375, height: 800 })
+    await openBackup(page, data.nome)
+
+    expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(375)
+})
 
 test("o e-mail de backup vai para cada endereço configurado", async ({
     request,
