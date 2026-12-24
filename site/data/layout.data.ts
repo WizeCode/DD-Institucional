@@ -1,3 +1,4 @@
+import type { CookieNoticeData } from "@/site/components/layout/cookie-notice.astro"
 import type { FooterData } from "@/site/components/layout/footer.astro"
 import type { HeaderData } from "@/site/components/layout/header.astro"
 import { siteContact } from "@/lib/social"
@@ -13,6 +14,14 @@ const solutionLinks = solutions.map(({ name, href }) => ({
 export const skipLink = {
     label: "Pular para o Conteúdo",
     href: "#conteudo",
+}
+
+export const cookieNotice: CookieNoticeData = {
+    title: "Valorizamos sua Privacidade",
+    description:
+        "Utilizamos cookies para aprimorar sua experiência de navegação, exibir anúncios ou conteúdo personalizado e analisar nosso tráfego. Ao clicar em Aceitar, você concorda com nosso uso de cookies.",
+    acceptLabel: "Aceitar",
+    refuseLabel: "Negar",
 }
 
 export const header: HeaderData = {
@@ -77,4 +86,5 @@ export const footer: FooterData = {
         },
         after: "© 2026. Derivada Engenharia. Todos os direitos reservados.",
     },
+    openCookieNoticeLabel: "Gerenciar Cookies",
 }

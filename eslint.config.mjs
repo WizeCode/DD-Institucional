@@ -37,6 +37,8 @@ const eslintConfig = defineConfig([
                             group: [
                                 "cloudflare:*",
                                 "@cloudflare/*",
+                                "vanilla-cookieconsent",
+                                "vanilla-cookieconsent/*",
                                 "**/lib/*/adapters/*",
                             ],
                             message: VENDOR_MESSAGE,

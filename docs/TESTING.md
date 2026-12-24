@@ -19,7 +19,7 @@ npm run test:e2e
 | --- | --- |
 | `npm run test:e2e` | tudo |
 | `npm run test:e2e:pages` | rotas, textos, metadados, redirecionamento e 404 |
-| `npm run test:e2e:interaction` | menus, rodapé e teclado |
+| `npm run test:e2e:interaction` | menus, rodapé, teclado, aviso de cookies e a ordem do consentimento |
 | `npm run test:e2e -- -- --headed` | o que vem depois do segundo `--` vai para o Playwright |
 | `npm run e2e:site` | só o site, para repetir testes sem novo build |
 
@@ -115,7 +115,23 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 | O foco do teclado é visível | o tema do WordPress o escondia |
 | O logo do rodapé leva ao início e tem texto alternativo | era uma imagem sem link nem descrição |
 | `Esc` fecha o submenu de SOLUÇÕES | não havia como fechá-lo pelo teclado |
+| O aviso de cookies tem só Aceitar e Negar, com o mesmo destaque | decidido na spec (#1); o do WordPress destacava Aceitar e tinha categorias |
 | Fontes e imagens vêm do próprio site | nada é pedido a terceiros |
+
+## Consentimento e GTM
+
+O GTM só carrega em `www.derivadaengenharia.com`. Em qualquer outro endereço
+(homologação, prévias, máquina local e a própria suíte) ele fica desligado, sem
+depender de configuração. Os comandos de consentimento e o aviso funcionam em todos.
+
+Para ligá-lo na homologação, acrescente o endereço dela a `tagManager.hosts`, em
+`site/data/site.data.ts`. As visitas de teste passam então a contar para o cliente:
+retire o endereço quando terminar.
+
+Os testes de `e2e/tests/interaction/consent.spec.ts` precisam do GTM ligado. Eles
+usam `visitAsProduction()`, que abre o site **em teste** como se estivesse no
+endereço de produção: o Playwright responde por esse endereço e pelo do GTM, então
+nada chega ao WordPress nem ao contêiner real.
 
 ## CI
 

@@ -22,6 +22,12 @@ const contactAnchor: Difference = {
     after: "/#contato",
 }
 
+const manageCookies: Difference = {
+    reason: "O rodapé ganhou o botão Gerenciar Cookies, para rever a escolha a qualquer momento (#6).",
+    before: "Todos os direitos reservados.",
+    after: "Todos os direitos reservados.\nGerenciar Cookies",
+}
+
 const solutions = [
     { name: "CLIMATIZAÇÃO", href: "/solucoes/climatizacao" },
     { name: "SEGURANÇA", href: "/solucoes/seguranca" },
@@ -213,7 +219,7 @@ test.describe("menu no celular", () => {
 test.describe("rodapé", () => {
     test("mantém os textos e os destinos", async ({ page }) => {
         await page.goto(PAGE)
-        await expectReferenceText(footer(page), "footer")
+        await expectReferenceText(footer(page), "footer", [manageCookies])
         for (const { name, href } of [
             { name: "HOME", href: "/" },
             ...solutions,
