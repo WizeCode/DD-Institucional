@@ -22,8 +22,12 @@ import type { ReviewsData } from "@/site/components/sections/reviews.astro"
 import type { SolutionsData } from "@/site/components/sections/solutions.astro"
 import type { StatsData } from "@/site/components/sections/stats.astro"
 import type { CoverImageData } from "@/site/components/ui/cover-image.astro"
+import { siteMetadata } from "@/site/data/site.data"
 
-export const metadata = { title: "Derivada Serviços Elétricos", name: "Home" }
+export const metadata = {
+    title: "Derivada Serviços Elétricos",
+    name: siteMetadata.homeName,
+}
 
 export const hero: HeroImageData = {
     title: "*SERVIÇOS ELÉTRICOS*\nESPECIALIZADOS",

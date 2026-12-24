@@ -19,17 +19,22 @@ import { siteMetadata, tagManager } from "@/site/data/site.data"
  * <BaseLayout {...metadata} canonical="/politica-de-privacidade">
  * ```
  */
-interface Props {
+type Props = {
     title: string
     /** Site description when the page has none of its own. */
     description?: string
-    /** Path of the page; absent when it has no address of its own (404). */
-    canonical?: string
-    /** Short name of the page for search engines; goes with `canonical`. */
-    name?: string
     /** Sections of the menu that this page has too: their links stay on it. */
     ownSections?: string[]
-}
+} & (
+    | {
+          /** Path of the page. */
+          canonical: string
+          /** Short name of the page for search engines. */
+          name: string
+      }
+    // A page without an address of its own (404).
+    | { canonical?: undefined; name?: undefined }
+)
 
 const {
     title,
@@ -43,7 +48,7 @@ const schema =
     canonical && name
         ? [
               companySchema(siteMetadata),
-              ...pageSchemas(siteMetadata.name, {
+              ...pageSchemas(siteMetadata, {
                   name,
                   description,
                   path: canonical,

@@ -3,54 +3,51 @@ import { siteContact } from "./social"
 const BASE_URL = "https://www.derivadaengenharia.com"
 const COMPANY_ID = `${BASE_URL}/#Organization`
 const WEBSITE_ID = `${BASE_URL}/#website`
-const HOME = { name: "Home", path: "/" }
 const LOGO = `${BASE_URL}/ico/favicon-192x192.png`
 
 /**
  * The company, on every page. Only what the site already publishes goes here.
  *
+ * `Electrician` is the category of the company's Google profile.
+ *
  * The street is missing on purpose: the Google profile and the privacy policy
  * publish different ones. The city is the same in both (#11).
  */
-export const companySchema = (company: {
+export const companySchema = ({
+    name,
+    description,
+}: {
     name: string
     description: string
 }) => ({
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "Electrician"],
     "@id": COMPANY_ID,
-    ...company,
+    name,
+    description,
     url: `${BASE_URL}/`,
     logo: LOGO,
     image: LOGO,
     telephone: siteContact.phone.international,
-    email: siteContact.email.href.replace("mailto:", ""),
+    email: siteContact.email.address,
     address: {
         "@type": "PostalAddress",
         addressLocality: "Ituiutaba",
         addressRegion: "MG",
         addressCountry: "BR",
     },
-    // The same hours as in site/data/contact.data.ts.
     openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-        ],
-        opens: "08:00",
-        closes: "18:00",
+        dayOfWeek: siteContact.hours.days,
+        opens: siteContact.hours.opens,
+        closes: siteContact.hours.closes,
     },
     sameAs: [siteContact.instagram.href],
 })
 
 /** The site, the page and, outside the home page, the trail that leads to it. */
 export const pageSchemas = (
-    siteName: string,
+    site: { name: string; homeName: string },
     page: { name: string; description: string; path: string }
 ) => {
     const url = `${BASE_URL}${page.path}`
@@ -64,7 +61,7 @@ export const pageSchemas = (
             ...shared,
             "@type": "WebSite",
             "@id": WEBSITE_ID,
-            name: siteName,
+            name: site.name,
             url: `${BASE_URL}/`,
         },
         {
@@ -76,21 +73,22 @@ export const pageSchemas = (
             description: page.description,
             isPartOf: { "@id": WEBSITE_ID },
         },
-        ...(page.path === HOME.path
+        ...(page.path === "/"
             ? []
             : [
                   {
                       "@context": "https://schema.org",
                       "@type": "BreadcrumbList",
                       "@id": `${url}#breadcrumblist`,
-                      itemListElement: [HOME, page].map(
-                          ({ name, path }, index) => ({
-                              "@type": "ListItem",
-                              position: index + 1,
-                              name,
-                              item: `${BASE_URL}${path}`,
-                          })
-                      ),
+                      itemListElement: [
+                          { name: site.homeName, path: "/" },
+                          page,
+                      ].map(({ name, path }, index) => ({
+                          "@type": "ListItem",
+                          position: index + 1,
+                          name,
+                          item: `${BASE_URL}${path}`,
+                      })),
                   },
               ]),
     ]

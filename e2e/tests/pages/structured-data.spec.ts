@@ -23,7 +23,7 @@ const companyName: Difference = {
 }
 
 const companyTypes: Difference<string[]> = {
-    reason: "Dados estruturados: a organização passa a ser empresa local, com contato, cidade e horário que o site já publica (#11).",
+    reason: "Dados estruturados: a organização passa a ser empresa local e eletricista (a categoria do perfil no Google), com contato, cidade e horário que o site já publica (#11).",
     before: ["Organization"],
     after: ["LocalBusiness", "Electrician"],
 }
@@ -86,6 +86,7 @@ test("o logotipo dos dados estruturados existe", async ({ page, request }) => {
 
 const publisher: Difference = {
     reason: "Dados estruturados: quem publica a página era um usuário do WordPress; agora é a empresa (#11).",
+    // Not the name itself: it is a person's, and this repository is public.
     before: "nome de um usuário do WordPress",
     after: COMPANY_ID,
 }
