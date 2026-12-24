@@ -97,10 +97,10 @@ export function ContactForm({
 
     async function onSubmit(values: ContactSubmission) {
         setOutcome(undefined)
-        const pagina = location.pathname
+        const page = location.pathname
         const result = await postForm("/api/contato", {
             ...values,
-            pagina,
+            pagina: page,
             token,
         })
         // Accepted or not, the server used the token.
@@ -108,7 +108,7 @@ export function ContactForm({
         setCheckKey((key) => key + 1)
         setOutcome(result.success ? "delivered" : result.reason)
         if (result.success) {
-            trackLead(pagina, values.servicos)
+            trackLead(page, values.servicos)
             reset(EMPTY)
         }
     }

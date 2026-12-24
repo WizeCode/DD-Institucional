@@ -53,13 +53,16 @@ depende da tag:
 
 ## GA4
 
-1. Tag do Google com o ID da métrica (`G-...`) e o acionador **Initialization - All
-   Pages**.
+1. Tag do Google com o ID da métrica (`G-...`) e o acionador **Inicialização: todas
+   as páginas** (Initialization - All Pages).
 2. Tag **Evento do GA4** com o nome `generate_lead`, os parâmetros `pagina_origem` e
    `solucoes` e o acionador `generate_lead`.
 3. Outra igual para `whatsapp_click`, com o parâmetro `posicao`.
 4. No GA4, marque só `generate_lead` como evento principal de Lead. Para ver os
    parâmetros nos relatórios, crie uma dimensão personalizada para cada um.
+
+Deixe desligada a coleta automática de **dados fornecidos pelo usuário**, no GA4 e no
+Google Ads: ela procura e-mail, telefone e nome nas páginas.
 
 A medição otimizada do GA4 pode registrar `form_submit` e `click` por conta própria.
 Eles não são os eventos do site: não os use para contar Leads.
@@ -83,7 +86,7 @@ O Pixel não segue o consentimento sozinho.
 3. **WhatsApp**, se quiser medir: igual, com `fbq("track", "Contact")` e o acionador
    `whatsapp_click`.
 4. **Nas três tags:** Configurações avançadas → Configurações de consentimento →
-   **Exigir consentimento adicional para que a tag seja disparada** → `ad_storage`.
+   **Exigir consentimento adicional para disparar a tag** → `ad_storage`.
    É isto que impede o Lead de quem negou os cookies de ir para a Meta.
 
 No Gerenciador de Eventos da Meta, deixe desligada a **correspondência avançada
@@ -102,26 +105,24 @@ ligá-lo por um tempo.
 > **Enviar o formulário do site no ar cria um pedido de verdade**, na planilha e no
 > WhatsApp da equipe. Combine antes e escreva "TESTE" no nome.
 
+A visualização usa tags de verdade: o que disparar nela também chega ao GA4 e à Meta,
+inclusive um Lead de teste.
+
 1. No GTM, clique em **Visualizar**, informe `https://www.derivadaengenharia.com` e
    clique em **Conectar**. O site abre em outra janela.
-2. **Antes de responder ao aviso de cookies**, confira na lista de eventos que nenhuma
-   tag da Meta disparou.
-3. Clique em **Negar** e depois no WhatsApp do rodapé. `whatsapp_click` aparece na
-   lista, e a tag da Meta fica em "não disparadas".
-4. No rodapé, clique em **Gerenciar Cookies** e em **Aceitar**. Aparece
-   `cmplz_event_marketing`, e o código base do Pixel dispara.
-5. Clique de novo no WhatsApp: agora a tag da Meta dispara.
-6. Se for testar o Lead, envie o formulário. `generate_lead` aparece uma vez, depois
-   da mensagem de confirmação. Confira `pagina_origem` e `solucoes` na camada de dados
-   do evento.
-7. Tudo certo: **Enviar → Publicar**. Sem publicar, as tags só funcionam para você.
+2. No rodapé do site, clique em **Gerenciar Cookies** e em **Negar**. Depois recarregue
+   a página: nenhuma tag da Meta pode disparar.
+3. Clique no WhatsApp do rodapé. `whatsapp_click` aparece na lista de eventos, com
+   `posicao` igual a `rodape`. Se você criou a tag da Meta para o WhatsApp, ela fica
+   entre as não disparadas.
+4. Clique em **Gerenciar Cookies** e em **Aceitar**. Aparece `cmplz_event_marketing`, e
+   o código base do Pixel dispara.
+5. Clique de novo no WhatsApp. Agora a tag da Meta para o WhatsApp, se existir, dispara.
+6. Para testar o Lead, envie o formulário. `generate_lead` aparece uma vez, depois da
+   mensagem de confirmação, com `pagina_origem` e `solucoes`, e a tag de Lead dispara.
+7. Tudo certo: **Enviar → Publicar**. Sem publicar, as tags não funcionam para os
+   visitantes.
 
 Se algo não aparecer: confira se o nome do evento está escrito igual, com letras
 minúsculas e `_`; e, na aba de consentimento do evento, se `ad_storage` está
 concedido.
-
-## Para quem mexe no site
-
-Os nomes dos eventos ficam em `lib/measurement.ts`, e as tags do cliente dependem
-deles. Mudar um nome, ou criar uma posição nova, exige mudar este guia e avisar quem
-administra o GTM.
