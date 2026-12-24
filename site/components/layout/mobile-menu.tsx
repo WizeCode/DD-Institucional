@@ -1,5 +1,5 @@
 import { XIcon } from "lucide-react"
-import { useEffect, useState, type MouseEvent } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { buttonVariants } from "@/components/ui/button"
 import {
     Sheet,
@@ -37,6 +37,7 @@ export function MobileMenu({
     quote,
 }: MobileMenuProps) {
     const [isOpen, setIsOpen] = useState(false)
+    const hasNavigated = useRef(false)
 
     useEffect(() => {
         // Same width as the `lg` breakpoint, where the desktop menu takes over.
@@ -48,7 +49,9 @@ export function MobileMenu({
 
     // Going back, or to a section of this page, must not leave the menu open.
     const closeOnNavigate = (event: MouseEvent) => {
-        if ((event.target as Element).closest("a")) setIsOpen(false)
+        if (!(event.target as Element).closest("a")) return
+        hasNavigated.current = true
+        setIsOpen(false)
     }
 
     return (
@@ -65,6 +68,12 @@ export function MobileMenu({
                 className="w-[85%] bg-panel px-6 pb-6 text-base font-bold text-chrome-foreground outline-none md:w-1/2"
                 aria-describedby={undefined}
                 onClick={closeOnNavigate}
+                // Back to the button, except after a link to a section of this
+                // page: the focus would scroll the page back to the top.
+                onCloseAutoFocus={(event) => {
+                    if (hasNavigated.current) event.preventDefault()
+                    hasNavigated.current = false
+                }}
                 // Focus goes to the panel: Tab works from there and nothing
                 // opens highlighted.
                 onOpenAutoFocus={(event) => {
@@ -104,7 +113,16 @@ export function MobileMenu({
                                             <li key={item.label}>
                                                 <a
                                                     href={item.href}
-                                                    className={linkClass}
+                                                    aria-current={
+                                                        item.href ===
+                                                        currentPath
+                                                            ? "page"
+                                                            : undefined
+                                                    }
+                                                    className={cn(
+                                                        linkClass,
+                                                        "aria-[current=page]:text-primary"
+                                                    )}
                                                 >
                                                     {item.label}
                                                 </a>

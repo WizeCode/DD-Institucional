@@ -46,7 +46,15 @@ const linkClass =
                                 <li>
                                     <a
                                         href={item.href}
-                                        class:list={[linkClass, "px-4 py-3"]}
+                                        aria-current={
+                                            item.href === currentPath
+                                                ? "page"
+                                                : undefined
+                                        }
+                                        class:list={[
+                                            linkClass,
+                                            "px-4 py-3 aria-[current=page]:text-primary",
+                                        ]}
                                     >
                                         {item.label}
                                     </a>

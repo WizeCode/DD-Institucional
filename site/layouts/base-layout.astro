@@ -23,9 +23,16 @@ interface Props {
     description?: string
     /** Path of the page; absent when it has no address of its own (404). */
     canonical?: string
+    /** Sections of the menu that this page has too: their links stay on it. */
+    ownSections?: string[]
 }
 
-const { title, description = siteMetadata.description, canonical } = Astro.props
+const {
+    title,
+    description = siteMetadata.description,
+    canonical,
+    ownSections,
+} = Astro.props
 ---
 
 <!doctype html>
@@ -44,7 +51,11 @@ const { title, description = siteMetadata.description, canonical } = Astro.props
     <body class="flex min-h-dvh flex-col">
         <SkipLink {...skipLink} />
         <CookieNotice data={cookieNotice} />
-        <Header data={header} currentPath={canonical} />
+        <Header
+            data={header}
+            currentPath={canonical}
+            ownSections={ownSections}
+        />
         <main
             id={skipLink.href.slice(1)}
             tabindex="-1"

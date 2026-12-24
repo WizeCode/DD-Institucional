@@ -1,5 +1,5 @@
 ---
-import type { Link, MenuItem } from "@/lib/link"
+import { toOwnSection, type Link, type MenuItem } from "@/lib/link"
 import DesktopMenu from "@/site/components/layout/desktop-menu.astro"
 import { MobileMenu } from "@/site/components/layout/mobile-menu"
 import ButtonLink from "@/site/components/ui/button-link.astro"
@@ -29,10 +29,14 @@ interface Props {
     data: HeaderData
     /** Address of this page, highlighted in the menu. */
     currentPath?: string
+    /** Sections of the menu that this page has too: their links stay on it. */
+    ownSections?: string[]
 }
 
-const { logo, menuLabel, menu, quote, mobileMenu } = Astro.props.data
-const { currentPath } = Astro.props
+const { data, currentPath, ownSections = [] } = Astro.props
+const { logo, menuLabel, mobileMenu } = data
+const menu = data.menu.map((item) => toOwnSection(item, ownSections))
+const quote = toOwnSection(data.quote, ownSections)
 ---
 
 <header

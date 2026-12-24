@@ -4,8 +4,7 @@ import { baseURL } from "../../support/env"
 import { expect, test } from "../../support/test"
 import { expectReferenceText } from "../../support/text"
 
-// The same header and footer are on every page. An address the site does not
-// have yet answers with the 404 page, and the link must still point to it.
+// The same header and footer are on every page.
 
 const PAGE = "/politica-de-privacidade"
 
