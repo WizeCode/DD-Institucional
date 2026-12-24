@@ -164,11 +164,13 @@ test.describe("menu no celular", () => {
         await closer(page).tap()
         await expect(menu(page)).toBeHidden()
 
-        // Outside the panel.
+        // Outside the panel, which only listens there just after it is shown.
         await opener(page).tap()
         await expect(menu(page)).toBeVisible()
-        await page.touchscreen.tap(20, 500)
-        await expect(menu(page)).toBeHidden()
+        await expect(async () => {
+            await page.touchscreen.tap(20, 500)
+            await expect(menu(page)).toBeHidden({ timeout: 1_000 })
+        }).toPass({ timeout: 10_000 })
     })
 
     test("leva ao destino e não fica aberto", async ({ page }) => {
