@@ -1,26 +1,26 @@
 import type { AstroIntegration } from "astro"
 
-/** The only branch that publishes each environment. */
-const BRANCHES = { staging: "development", production: "main" }
-
 /**
- * Stops a build in Workers Builds from any other branch, or of the wrong
- * environment: a production build on staging would let search engines in.
- * The deploy only runs after a build that succeeds.
+ * Stops a build in Workers Builds unless it is the Preview of `development` or
+ * the production build of `main`. The Preview command there already skips other
+ * branches; without it, any of them would replace staging.
  */
 export function publishCheck(): AstroIntegration {
     return {
         name: "publish-check",
         hooks: {
-            "astro:build:setup": ({ vite }) => {
-                // Set by Workers Builds; absent on a computer and in the CI.
-                const branch = process.env.WORKERS_CI_BRANCH
-                if (branch === undefined) return
-                const environment =
-                    vite.mode === "staging" ? "staging" : "production"
-                if (branch !== BRANCHES[environment])
+            "astro:build:start": () => {
+                // The branch is absent on a computer and in the CI.
+                const { CLOUDFLARE_PREVIEW_BUILD, WORKERS_CI_BRANCH } =
+                    process.env
+                if (WORKERS_CI_BRANCH === undefined) return
+                const [environment, branch] =
+                    CLOUDFLARE_PREVIEW_BUILD === "true"
+                        ? ["homologação", "development"]
+                        : ["produção", "main"]
+                if (WORKERS_CI_BRANCH !== branch)
                     throw new Error(
-                        `A branch "${branch}" não publica o ambiente "${environment}". Ver docs/OPERATIONS.md.`
+                        `A branch "${WORKERS_CI_BRANCH}" não publica a ${environment}. Ver docs/OPERATIONS.md.`
                     )
             },
         },

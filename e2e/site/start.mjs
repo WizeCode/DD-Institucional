@@ -23,9 +23,9 @@ function stop(code) {
 process.on("SIGINT", () => stop(0))
 process.on("SIGTERM", () => stop(0))
 
-function run(args) {
+function run(args, extraEnv = {}) {
     const child = spawn(process.execPath, args, {
-        env,
+        env: { ...env, ...extraEnv },
         stdio: ["ignore", "inherit", "inherit"],
     })
     children.push(child)
@@ -41,8 +41,10 @@ async function waitFor(url) {
     throw new Error(`${url} não respondeu`)
 }
 
-async function build(root, ...args) {
-    const child = run(["node_modules/astro/bin/astro.mjs", "build", ...args])
+async function build(root, isPreview) {
+    const child = run(["node_modules/astro/bin/astro.mjs", "build"], {
+        CLOUDFLARE_PREVIEW_BUILD: String(isPreview),
+    })
     if ((await new Promise((done) => child.on("exit", done))) !== 0) stop(1)
     await rm(root, { recursive: true, force: true })
     await mkdir(`${root}/.cloudflare`, { recursive: true })
@@ -61,8 +63,8 @@ if (skipBuild) {
     await access(`${PRODUCTION_ROOT}/${BUILD_OUTPUT}`)
     await access(`${STAGING_ROOT}/${BUILD_OUTPUT}`)
 } else {
-    await build(STAGING_ROOT, "--mode", "staging")
-    await build(PRODUCTION_ROOT)
+    await build(STAGING_ROOT, true)
+    await build(PRODUCTION_ROOT, false)
 }
 await serve(STAGING_URL, STAGING_ROOT)
 // Last: `run.mjs` takes this address answering as everything being ready.

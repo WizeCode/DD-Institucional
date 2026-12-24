@@ -10,17 +10,17 @@ import type { AstroIntegration } from "astro"
  * demand must set `X-Robots-Tag` itself.
  */
 export function edgeRules(): AstroIntegration {
-    let isStaging = false
+    // Set by `build:preview`; the CLI reads the same variable to decide whether
+    // the build may go to production.
+    const isPreview = process.env.CLOUDFLARE_PREVIEW_BUILD === "true"
 
     return {
         name: "edge-rules",
         hooks: {
-            "astro:build:setup": ({ vite }) => {
-                isStaging = vite.mode === "staging"
-            },
             "astro:build:done": async ({ dir, pages }) => {
-                // Only production may be indexed.
-                if (isStaging)
+                // Only production may be indexed, and Cloudflare does not
+                // block Previews that answer on our own domain.
+                if (isPreview)
                     await appendFile(
                         new URL("_headers", dir),
                         "\n/*\n  X-Robots-Tag: noindex, nofollow\n"

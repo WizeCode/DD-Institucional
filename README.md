@@ -46,7 +46,7 @@ npm run test:e2e
 | --- | --- |
 | `npm run dev` | servidor de desenvolvimento |
 | `npm run build` | build de produção |
-| `npm run build:staging` | build da homologação, fora dos buscadores |
+| `npm run build:preview` | build da homologação, fora dos buscadores |
 | `npm run check:staging` | confere se a homologação está com o build deste commit |
 | `npm run preview` | serve o último build no mesmo motor da Cloudflare |
 | `npm run typecheck` | tipos do site, da suíte e de `lib/` |
@@ -56,8 +56,8 @@ npm run test:e2e
 
 ## Publicação
 
-Cada merge na `development` publica `https://staging.derivadaengenharia.com` pelo
-Workers Builds, da Cloudflare. A produção ainda não tem endereço: o `www` continua
+Cada merge na `development` publica `https://staging.site.derivadaengenharia.com`, um
+Preview do Worker, pelo Workers Builds, da Cloudflare. A produção ainda não tem endereço: o `www` continua
 no WordPress. Configuração e volta de versão em
 [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
