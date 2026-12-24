@@ -46,11 +46,20 @@ npm run test:e2e
 | --- | --- |
 | `npm run dev` | servidor de desenvolvimento |
 | `npm run build` | build de produção |
+| `npm run build:staging` | build da homologação, fora dos buscadores |
+| `npm run check:staging` | confere se a homologação está com o build deste commit |
 | `npm run preview` | serve o último build no mesmo motor da Cloudflare |
 | `npm run typecheck` | tipos do site, da suíte e de `lib/` |
 | `npm run lint` | ESLint, inclusive em `.astro` |
 | `npm run format` | Prettier (`format:check` só confere) |
 | `npm run test:e2e` | suíte Playwright ([`docs/TESTING.md`](docs/TESTING.md)) |
+
+## Publicação
+
+Cada merge na `development` publica `https://staging.derivadaengenharia.com` pelo
+Workers Builds, da Cloudflare. A produção ainda não tem endereço: o `www` continua
+no WordPress. Configuração e volta de versão em
+[`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 ## Documentação
 
@@ -59,6 +68,8 @@ npm run test:e2e
   o fluxo de branches.
 - [`docs/TESTING.md`](docs/TESTING.md): testes, textos de referência, diferenças
   propositais e CI.
+- [`docs/OPERATIONS.md`](docs/OPERATIONS.md): ambientes, publicação e volta de
+  versão.
 - [`CONTEXT.md`](CONTEXT.md): vocabulário do projeto.
 - [`docs/adr/`](docs/adr): decisões de arquitetura.
 
