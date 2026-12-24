@@ -112,7 +112,8 @@ Enquanto os dois divergirem, os Leads chegam pelo e-mail de backup.
 
 1. Rode `npm run check:staging`.
 2. Envie com o nome `TESTE Staging`. Esperado: sucesso, uma linha na planilha de teste,
-   um aviso no WhatsApp de teste e nenhum e-mail.
+   um aviso no WhatsApp de teste e nenhum e-mail. No navegador, `generate_lead` aparece
+   uma vez em `dataLayer`, depois da confirmação.
 3. Envie com o nome `TESTE FALHA WHATSAPP`. Esperado: sucesso, **uma** linha na planilha,
    nenhum aviso e um alerta por e-mail.
 4. Despublique o fluxo e envie com o nome `TESTE Backup`. Esperado: sucesso, nenhuma
