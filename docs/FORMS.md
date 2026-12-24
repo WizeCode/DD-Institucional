@@ -51,7 +51,8 @@ site não o segue, para não levar o Lead a outro endereço.
 
 A homologação e a produção têm fluxos separados. O de homologação, "Derivada
 Institucional (staging)", só conhece a planilha e o WhatsApp de teste. O de produção,
-"Derivada Institucional", usa os do cliente, com os mesmos passos:
+"Derivada Institucional", usa os do cliente, com os mesmos passos. Ele só é publicado no
+teste com o grupo do cliente (#9): antes da virada, confira que está ativo.
 
 | Passo | Se der certo | Se falhar |
 | --- | --- | --- |
@@ -98,12 +99,12 @@ cadastradas, com segredos diferentes.
 A homologação e a máquina local usam a chave pública de teste do Turnstile, que pede
 o segredo de teste. O remetente precisa ser de um domínio habilitado no Cloudflare
 Email Sending. Os dois ambientes usam o da WizeCode, sem mexer no DNS da Derivada.
-Confirme com o dono da caixa de destino que o e-mail de teste chegou: a Cloudflare
-aceitar o envio não prova a entrega.
+Confirme em cada caixa de destino que o e-mail de teste chegou: a Cloudflare aceitar o
+envio não prova a entrega.
 
 `BACKUP_EMAIL_TO` aceita mais de um endereço, separados por vírgula, e quem recebe vê os
 outros. Na produção, inclua a WizeCode: com o n8n fora do ar, nenhum alerta sai, e o
-backup é o único sinal de que algo quebrou.
+backup é o único aviso que chega a alguém.
 
 **Falha fechada:** se faltar qualquer item, a rota responde 503, o visitante vê o
 erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhook com
