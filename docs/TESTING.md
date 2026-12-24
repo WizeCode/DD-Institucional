@@ -173,6 +173,10 @@ usam `visitByAddress()`, que abre o site **em teste** como se estivesse no
 endereço de produção ou no de homologação: o Playwright responde por eles e pelo do
 GTM, então nada chega ao WordPress nem ao contêiner real.
 
+Os eventos `generate_lead` (`forms/measurement.spec.ts`) e `whatsapp_click`
+(`interaction/whatsapp-clicks.spec.ts`) são lidos direto da camada de dados, com
+`recordDataLayer()`, sem GTM. O que cada um significa está em [`GTM.md`](GTM.md).
+
 ## CI
 
 O workflow [`site.yml`](../.github/workflows/site.yml) roda em **todo PR** e em cada

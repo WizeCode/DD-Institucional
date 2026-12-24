@@ -6,14 +6,54 @@ export const PRODUCTION = "https://www.derivadaengenharia.com"
 export const STAGING = "https://staging.site.derivadaengenharia.com"
 const GTM = "https://www.googletagmanager.com"
 
-/** What reached the data layer, in order; `["page", path]` marks a new page. */
+/**
+ * What reached the data layer, in order; `["page", path]` marks a new page. An
+ * event that carries data has it in the third place.
+ */
 export type DataLayerEntry = unknown[]
+
+/** Records everything the pages of this browser put in the data layer. */
+export async function recordDataLayer(context: BrowserContext) {
+    const dataLayer: DataLayerEntry[] = []
+
+    // Recorded outside the page, so that the entries survive a reload.
+    await context.exposeFunction("recordEntry", (entry: DataLayerEntry) => {
+        dataLayer.push(entry)
+    })
+    await context.addInitScript(() => {
+        const record = (entry: unknown[]) =>
+            (
+                window as unknown as { recordEntry(entry: unknown[]): void }
+            ).recordEntry(entry)
+        const describe = (item: Record<string, unknown>) => {
+            // The time in GTM's own entry changes on every visit.
+            const { event, "gtm.start": _, ...data } = item
+            return Object.keys(data).length
+                ? ["event", event, data]
+                : ["event", event]
+        }
+        const queue: unknown[] = []
+        queue.push = (...items) => {
+            for (const item of items)
+                // GTM only reads a consent command from an `arguments` object.
+                record(
+                    Object.prototype.toString.call(item) ===
+                        "[object Arguments]"
+                        ? [...(item as unknown[])]
+                        : describe(item as Record<string, unknown>)
+                )
+            return Array.prototype.push.apply(queue, items)
+        }
+        Object.assign(window, { dataLayer: queue })
+        record(["page", location.pathname])
+    })
+    return dataLayer
+}
 
 /**
  * Shows each build at its own address, production and staging, with a fake GTM. All of them are answered here, so no request leaves the machine.
  */
 export async function visitByAddress(context: BrowserContext) {
-    const dataLayer: DataLayerEntry[] = []
     const gtmRequests: string[] = []
 
     for (const [address, build] of [
@@ -33,29 +73,6 @@ export async function visitByAddress(context: BrowserContext) {
         return route.fulfill({ contentType: "text/javascript", body: "" })
     })
 
-    // Recorded outside the page, so that the entries survive a reload.
-    await context.exposeFunction("recordEntry", (entry: DataLayerEntry) => {
-        dataLayer.push(entry)
-    })
-    await context.addInitScript(() => {
-        const record = (entry: unknown[]) =>
-            (
-                window as unknown as { recordEntry(entry: unknown[]): void }
-            ).recordEntry(entry)
-        const queue: unknown[] = []
-        queue.push = (...items) => {
-            for (const item of items)
-                // GTM only reads a consent command from an `arguments` object.
-                record(
-                    Object.prototype.toString.call(item) ===
-                        "[object Arguments]"
-                        ? [...(item as unknown[])]
-                        : ["event", (item as { event?: string }).event]
-                )
-            return Array.prototype.push.apply(queue, items)
-        }
-        Object.assign(window, { dataLayer: queue })
-        record(["page", location.pathname])
-    })
+    const dataLayer = await recordDataLayer(context)
     return { dataLayer, gtmRequests }
 }

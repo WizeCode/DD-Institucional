@@ -18,7 +18,11 @@ export function FormError({
     reason: FormFailure
 }) {
     return (
-        <div role="alert" className="mt-4 space-y-1 text-destructive">
+        <div
+            role="alert"
+            data-position="falha_no_envio"
+            className="mt-4 space-y-1 text-destructive"
+        >
             <p>{messages[reason]}</p>
             {reason !== "invalid" && <WhatsappHint {...whatsapp} />}
         </div>
