@@ -47,10 +47,34 @@ porque guardam o endereço e os cabeçalhos de cada visitante.
 Qualquer resposta 2xx conta como entrega. Um redirecionamento conta como falha: o
 site não o segue, para não levar o Lead a outro endereço.
 
+## O fluxo no n8n
+
+A homologação e a produção têm fluxos separados. O de homologação, "Derivada
+Institucional (staging)", só conhece a planilha e o WhatsApp de teste. O de produção é
+criado no #9, com os mesmos passos:
+
+| Passo | Se der certo | Se falhar |
+| --- | --- | --- |
+| Conferir o segredo | segue | responde 403 e para |
+| Gravar na planilha, uma tentativa só | responde 200 | responde 502 e manda um alerta por e-mail |
+| Avisar no WhatsApp, depois da resposta | termina | manda um alerta por e-mail |
+
+- **A resposta sai depois da gravação.** Se a planilha falhar, o site recebe o 502 e o
+  Lead vai para o e-mail de backup. No site da WizeCode a resposta sai antes, e uma
+  falha da planilha não chega ao backup.
+- **Sem nova tentativa na planilha:** repetir uma gravação que foi feita, mas cuja
+  resposta se perdeu, duplicaria a linha.
+- **O WhatsApp não muda a resposta.** Com o Lead na planilha, uma falha no aviso só
+  gera alerta.
+- **O alerta não sai pelo WhatsApp**, que pode ser justamente o que caiu, e não leva
+  dados do Lead: eles estão na planilha ou no e-mail de backup.
+- **As execuções não são guardadas**, porque teriam os dados do Lead e o segredo.
+- **O fluxo guarda só o SHA-256 do segredo.** O valor existe apenas na Cloudflare.
+
 ## Configuração
 
-Nada disto está no repositório, que é público. **Ainda não foi cadastrado em nenhum
-ambiente** (#8 e #9): até lá o formulário aparece e recusa o envio.
+Nenhum valor está no repositório, que é público. A homologação está cadastrada; a
+produção fica para o #9.
 
 | Nome | Tipo | Onde fica |
 | --- | --- | --- |
@@ -70,10 +94,34 @@ erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhoo
 `staging` no endereço, e a produção recusa um que tenha. Assim, um valor colado no
 ambiente errado não mistura Leads de teste com os reais.
 
-**Os segredos não estão declarados** no `cloudflare.config.ts` de propósito. Com
-`bindings.secret()`, o `cf` se recusa a publicar enquanto o valor não existir, o que
-pararia a homologação até o #8. Depois de cadastrá-los, declare-os: a publicação
-passa a acusar se algum sumir.
+**Os cinco segredos estão declarados**, sem valor, no `cloudflare.config.ts`. O `cf` se
+recusa a publicar se algum não existir no ambiente. Por isso, cadastre os da produção
+**antes** do primeiro deploy da `main`.
+
+### Homologação
+
+Os segredos ficam no Preview `staging`, e cada publicação herda os da anterior. Apagar o
+Preview apaga os segredos.
+
+**Trocar o segredo do webhook:** gere um valor (`openssl rand -hex 32`), salve em
+`N8N_WEBHOOK_SECRET` no Preview e o SHA-256 dele no passo "Segredo confere?" do fluxo.
+Enquanto os dois divergirem, os Leads chegam pelo e-mail de backup.
+
+**Roteiro depois de mudar o fluxo ou a configuração**, sempre com dados fictícios e em
+`staging.site.derivadaengenharia.com`:
+
+1. Rode `npm run check:staging`.
+2. Envie com o nome `TESTE Staging`. Esperado: sucesso, uma linha na planilha de teste,
+   um aviso no WhatsApp de teste e nenhum e-mail.
+3. Envie com o nome `TESTE FALHA WHATSAPP`. Esperado: sucesso, **uma** linha na planilha,
+   nenhum aviso e um alerta por e-mail.
+4. Despublique o fluxo e envie com o nome `TESTE Backup`. Esperado: sucesso, nenhuma
+   linha e um e-mail de "Site Derivada (homologação)" com todos os campos. Publique o
+   fluxo de novo.
+5. Chame o webhook com um segredo errado. Esperado: 403 e nenhuma linha.
+
+A homologação usa as chaves de teste do Turnstile, que aprovam qualquer um. A
+verificação real só é exercitada com as chaves de produção (#9).
 
 ### Local
 

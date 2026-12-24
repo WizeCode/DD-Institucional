@@ -26,8 +26,14 @@ export default defineConfig(({ isPreview, mode }) => ({
             SITE_ENVIRONMENT: bindings.text(
                 isPreview || mode === "development" ? "preview" : "production"
             ),
-            // Backup of the Leads. Its addresses are not here: this repository
-            // is public.
+            // Declared without a value: this repository is public. The deploy
+            // stops if any is missing. A Preview never inherits production's.
+            N8N_WEBHOOK_URL: bindings.secret(),
+            N8N_WEBHOOK_SECRET: bindings.secret(),
+            TURNSTILE_SECRET_KEY: bindings.secret(),
+            BACKUP_EMAIL_FROM: bindings.secret(),
+            BACKUP_EMAIL_TO: bindings.secret(),
+            // Backup of the Leads.
             EMAIL: bindings.sendEmail(),
         },
         // The form logs codes when a delivery fails. Invocation logs stay off:
