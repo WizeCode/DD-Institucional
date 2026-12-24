@@ -1,24 +1,20 @@
 import { defineConfig } from "cf/config"
 
 /**
- * One Worker per environment, both serving only static files. Staging is the
- * build with `--mode staging`; any other mode is production.
- *
- * Staging is not a Preview of the production Worker: a Preview answers at
- * `<name>.<domain>`, so `staging.derivadaengenharia.com` would need a wildcard
- * record on the domain where the WordPress site lives.
+ * One Worker that only serves static files. Staging is its Preview, built by
+ * `npm run build:preview`. The CLI refuses to deploy a Preview build to
+ * production, and the reverse.
  *
  * Domains stay out of this file on purpose. With them here, every automatic
  * deploy replaces an existing DNS record without asking. Production has no
  * public address yet. See docs/OPERATIONS.md.
  */
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
     worker: {
-        name:
-            mode === "staging"
-                ? "derivada-institucional-staging"
-                : "derivada-institucional",
+        name: "derivada-institucional",
         compatibilityDate: "2026-12-17",
+        // No public copies in workers.dev. Previews answer in subdomains of
+        // `site.derivadaengenharia.com`, connected outside this file.
         workersDev: false,
         previewUrls: false,
         assets: {
@@ -26,4 +22,4 @@ export default defineConfig(({ mode }) => ({
             notFoundHandling: "404-page",
         },
     },
-}))
+})

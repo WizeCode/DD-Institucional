@@ -151,7 +151,7 @@ checks, que rodam em paralelo:
 | Nome exato do check | O que confere |
 | --- | --- |
 | `Tipos e lint` | `typecheck`, `lint` sem avisos e `format:check` |
-| `Build e testes` | build e publicação simulada de cada ambiente, a trava de branch e a suíte inteira |
+| `Build e testes` | build dos dois ambientes, publicação simulada da produção, as travas de publicação e a suíte inteira |
 
 Para que nenhum PR entre sem eles, os dois nomes precisam ser marcados como
 obrigatórios nas regras da `development` **e** da `main` (GitHub → Settings →
