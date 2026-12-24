@@ -1,9 +1,26 @@
-import type { Locator } from "@playwright/test"
+import type { Locator, Page } from "@playwright/test"
 import { field, openForm, option, submitButton } from "../../support/forms"
 import { expect, test } from "../../support/test"
 
 // The sizes and positions are the ones measured on the WordPress site in
 // December 2026, in pixels.
+
+/** Distances from the first field, down the page. */
+async function expectDistances(
+    page: Page,
+    [solutions, message, consent, submit]: number[]
+) {
+    const top = async (item: Locator) => (await item.boundingBox())!.y
+    const start = await top(field(page, "Nome Completo"))
+    for (const [item, distance] of [
+        [option(page, "Climatização"), solutions],
+        [field(page, "Mensagem"), message],
+        [option(page, "Sim, eu concordo"), consent],
+        [submitButton(page), submit],
+    ] as const)
+        // Less than what the eye sees.
+        expect(Math.abs((await top(item)) - start - distance)).toBeLessThan(2)
+}
 
 test("no computador, os campos têm a largura do site antigo", async ({
     page,
@@ -17,16 +34,7 @@ test("no computador, o formulário tem os espaços do site antigo", async ({
     page,
 }) => {
     await openForm(page, "/solucoes/automacao")
-    const top = async (item: Locator) => (await item.boundingBox())!.y
-    const start = await top(field(page, "Nome Completo"))
-    for (const [item, distance] of [
-        [option(page, "Climatização"), 290],
-        [field(page, "Mensagem"), 395],
-        [option(page, "Sim, eu concordo"), 507],
-        [submitButton(page), 557],
-    ] as const)
-        // Less than what the eye sees.
-        expect(Math.abs((await top(item)) - start - distance)).toBeLessThan(2)
+    await expectDistances(page, [290, 395, 507, 557])
 })
 
 test("o botão de enviar é o do site antigo: mais claro até passar o mouse", async ({
@@ -43,7 +51,8 @@ test("o botão de enviar é o do site antigo: mais claro até passar o mouse", a
             context.fillRect(0, 0, 1, 1)
             return context.getImageData(0, 0, 1, 1).data[3] / 255
         })
-    expect(await opacity()).toBeCloseTo(0.85, 2)
+    // The colour fades in when the button is enabled.
+    await expect.poll(opacity).toBeCloseTo(0.85, 2)
     await button.hover()
     await expect.poll(opacity).toBe(1)
     await expect(button).toHaveCSS("scale", "none")
@@ -75,5 +84,10 @@ test.describe("no celular", () => {
             ["Quadro Elétrico"],
             ["Instalação Elétrica"],
         ])
+    })
+
+    test("o formulário tem os espaços do site antigo", async ({ page }) => {
+        await openForm(page, "/solucoes/automacao")
+        await expectDistances(page, [290, 479, 594, 647])
     })
 })

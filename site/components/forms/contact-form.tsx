@@ -172,7 +172,8 @@ export function ContactForm({
                         requiredMark={requiredMark}
                     />
                 </legend>
-                {/* A margin, not a gap: it counts at the end of the line too, and the lines break where they did on the WordPress site. */}
+                {/* A margin, not a gap: it also counts at the end of a line,
+                    so lines break where they did on the WordPress site. */}
                 <div className="flex flex-wrap gap-y-2 pt-1.5 pb-1">
                     {solutions.map(({ name }) => (
                         <label
@@ -204,7 +205,7 @@ export function ContactForm({
                 />
             </Field>
 
-            <div className="pt-1.5">
+            <div className="min-[783px]:pt-1.5">
                 <div className="flex items-center gap-4">
                     <Checkbox
                         id="consentimento"
@@ -235,7 +236,7 @@ export function ContactForm({
             </div>
 
             {/* Together: on its own, the closed widget would add one more gap. */}
-            <div className="pt-1.75">
+            <div className="min-[783px]:pt-1.75">
                 <SecurityCheck
                     key={checkKey}
                     data={securityCheck}
@@ -245,10 +246,8 @@ export function ContactForm({
                     type="submit"
                     disabled={isSubmitting || !token}
                     className={cn(
-                        buttonVariants(),
-                        // Paler than the other buttons, as on the WordPress site.
-                        "w-full bg-primary/85 hover:scale-none hover:bg-primary",
-                        "disabled:pointer-events-none disabled:opacity-60"
+                        buttonVariants({ variant: "pale" }),
+                        "w-full disabled:pointer-events-none disabled:bg-primary disabled:opacity-60"
                     )}
                 >
                     {isSubmitting ? submit.sending : submit.idle}
