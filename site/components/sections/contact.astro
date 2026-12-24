@@ -31,7 +31,9 @@ const { title, description, info } = Astro.props
 <SectionHeading title={title} description={description} />
 <div class="mt-10 mb-6 grid gap-8 md:grid-cols-2">
     {/* The frame of the form. */}
-    <div class="rounded-2xl border border-muted-foreground px-8 py-6">
+    <div
+        class="rounded-2xl border border-muted-foreground px-8 py-6 min-[783px]:px-5"
+    >
         <slot />
     </div>
     <div class="self-center text-center lg:text-left">
