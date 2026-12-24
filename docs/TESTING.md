@@ -1,9 +1,10 @@
 # Testes e CI
 
 Há **um só ponto de teste**: o site rodando, visto por HTTP e pelo navegador. Não
-há teste unitário. A suíte faz o build, sobe o site no mesmo motor da Cloudflare
-(`workerd`) e o visita. Nenhum teste chama terceiros: o navegador só alcança o
-próprio site.
+há teste unitário. A suíte faz o build de produção e o de homologação, sobe os
+dois no mesmo motor da Cloudflare (`workerd`) e os visita. Os testes usam o de
+produção; só o bloqueio de buscadores (`indexing.spec.ts`) compara os dois. Nenhum
+teste chama terceiros: o navegador só alcança o próprio site.
 
 ## Como rodar
 
@@ -27,7 +28,7 @@ Com o `e2e:site` aberto, a suíte o reaproveita **sem refazer o build**. Depois 
 mudar o código, reinicie-o.
 
 `E2E_BASE_URL` aponta a suíte para outro endereço, `E2E_WORKERS` muda o paralelismo
-e `E2E_SKIP_BUILD=1` usa o último build. O relatório fica em `playwright-report/`.
+e `E2E_SKIP_BUILD=1` usa os últimos builds feitos pela suíte. O relatório fica em `playwright-report/`.
 
 ## Onde fica cada coisa
 
@@ -120,13 +121,14 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 ## CI
 
 O workflow [`site.yml`](../.github/workflows/site.yml) roda em **todo PR** e em cada
-push na `development`. Não usa segredos e não publica nada. São dois checks, que
+push na `development`. Não usa segredos e não publica nada: quem publica é o
+Workers Builds, sem esperar o CI ([`OPERATIONS.md`](OPERATIONS.md)). São dois checks, que
 rodam em paralelo:
 
 | Nome exato do check | O que confere |
 | --- | --- |
 | `Tipos e lint` | `typecheck`, `lint` sem avisos e `format:check` |
-| `Build e testes` | build de produção e a suíte inteira |
+| `Build e testes` | build e publicação simulada de cada ambiente, a trava de branch e a suíte inteira |
 
 Para que nenhum PR entre sem eles, os dois nomes precisam ser marcados como
 obrigatórios nas regras da `development` **e** da `main` (GitHub → Settings →
