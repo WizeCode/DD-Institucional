@@ -45,7 +45,8 @@ Um Preview responde em `<nome>.<domínio ligado aos Previews>`. O domínio é
 `*.site.derivadaengenharia.com`, que não alcança o `www` nem a raiz.
 
 A Cloudflare bloqueia buscadores nos Previews do `workers.dev`, mas **não** nos de
-domínio próprio. Quem bloqueia aqui é `site/integrations/edge-rules.ts`.
+domínio próprio. Quem bloqueia aqui é `site/integrations/edge-rules.ts` e, na rota do
+formulário, que é gerada por código, `site/lib/server/form-endpoint.ts`.
 
 ### O que impede publicar errado
 
@@ -75,7 +76,8 @@ estar na **mesma conta**.
 
 1. Crie o Worker `derivada-institucional` e ligue-o a este repositório, com `main`
    como branch de produção, os builds de prévia **ligados** e os comandos acima.
-   O Node vem do `.nvmrc`. Não há variável nem segredo.
+   O Node vem do `.nvmrc`. A configuração do formulário está em
+   [`FORMS.md`](FORMS.md); sem ela o site publica, mas não aceita envios.
    Enquanto a `main` não tiver o site, o build dela **falha, e é o esperado**: a
    homologação não depende dele.
 2. Desligue o `workers.dev` nas duas chaves, a de produção e a de Preview. O
@@ -151,7 +153,8 @@ npm run check:staging
 Ele faz o build e compara com o endereço real: cada página e arquivo, os
 redirecionamentos e o bloqueio de buscadores em cada uma dessas respostas. Os
 arquivos de `/_astro/` ficam de fora: o nome deles muda com o conteúdo, e as páginas
-que os citam são comparadas. Só lê. Atrás de um proxy, rode com
+que os citam são comparadas. Só lê: da rota do formulário, confere que ela responde e
+não é indexada, sem enviar nada. Atrás de um proxy, rode com
 `NODE_USE_ENV_PROXY=1`.
 
 O `www` precisa continuar no WordPress. Este comando deve imprimir um número maior

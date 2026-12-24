@@ -21,6 +21,8 @@
     --color-chrome-highlight: var(--chrome-highlight);
     --color-panel: var(--panel);
     --color-rating: var(--rating);
+    --color-required: var(--required);
+    --color-destructive: var(--destructive);
 }
 
 :root {
@@ -39,6 +41,9 @@
     --panel: #2a2a2a;
     /* Stars of the Avaliações, as Google paints them. */
     --rating: #f6bb06;
+    /* Mark of the required fields, and the errors, darker to be read. */
+    --required: #ff0000;
+    --destructive: #c70000;
     --ring: #1159af;
 }
 

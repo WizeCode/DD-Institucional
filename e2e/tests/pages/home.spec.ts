@@ -1,9 +1,10 @@
 import type { Page } from "@playwright/test"
 import { expected, type Difference } from "../../contract/differences"
-import { missingForm } from "../../contract/missing-form"
+import { phoneCountry } from "../../contract/phone-country"
 import { checkPage } from "../../support/check-page"
 import { baseURL } from "../../support/env"
 import { expect, test } from "../../support/test"
+import { TURNSTILE } from "../../support/turnstile"
 
 const READ_MORE =
     "O botão que abre a Avaliação inteira já existe no site antigo, mas é um script de terceiros que o cria, e a referência não o tem (#4)."
@@ -40,7 +41,7 @@ checkPage({
     description:
         "A Derivada oferece soluções completas em serviços elétricos, energia solar, automação e climatização com uma mão de obra qualificada. Segurança, eficiência e 5 anos de mercado.",
     heading: "SERVIÇOS ELÉTRICOS ESPECIALIZADOS",
-    textDifferences: [...readMore, reviewsLink, missingForm],
+    textDifferences: [...readMore, reviewsLink, phoneCountry],
 })
 
 const main = (page: Page) => page.getByRole("main")
@@ -80,7 +81,9 @@ test("os botões e os contatos levam ao destino certo", async ({ page }) => {
         ).toHaveAttribute("href", href)
 })
 
-test("a página inteira é montada sem chamar terceiros", async ({ page }) => {
+test("a página inteira é montada sem terceiros, fora o Turnstile do formulário", async ({
+    page,
+}) => {
     const origins = new Set<string>()
     page.on("request", (request) => origins.add(new URL(request.url()).origin))
     await page.goto("/")
@@ -93,6 +96,8 @@ test("a página inteira é montada sem chamar terceiros", async ({ page }) => {
             )
             .toBeGreaterThan(0)
     }
+    // The form asks for Turnstile when the visitor gets close to it.
+    origins.delete(TURNSTILE)
     expect([...origins]).toEqual([new URL(baseURL).origin])
 })
 

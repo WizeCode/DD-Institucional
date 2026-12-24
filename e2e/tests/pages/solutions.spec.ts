@@ -1,7 +1,8 @@
-import { missingForm } from "../../contract/missing-form"
+import { phoneCountry } from "../../contract/phone-country"
 import { checkPage } from "../../support/check-page"
 import { baseURL } from "../../support/env"
 import { expect, test } from "../../support/test"
+import { TURNSTILE } from "../../support/turnstile"
 
 const DESCRIPTION =
     "A Derivada oferece soluções completas em serviços elétricos, energia solar, automação e climatização com uma mão de obra qualificada. Segurança, eficiência e 5 anos de mercado."
@@ -28,7 +29,7 @@ for (const { name, slug } of solutions) {
         title: `${name} | Derivada Engenharia`,
         description: DESCRIPTION,
         heading: name.toUpperCase(),
-        textDifferences: [missingForm],
+        textDifferences: [phoneCountry],
     })
 
     test(`em ${name}, os botões levam ao WhatsApp e às Soluções`, async ({
@@ -64,6 +65,8 @@ for (const { name, slug } of solutions) {
                 )
                 .toBeGreaterThan(0)
         }
+        // The form asks for Turnstile when the visitor gets close to it.
+        origins.delete(TURNSTILE)
         expect([...origins]).toEqual([new URL(baseURL).origin])
     })
 }

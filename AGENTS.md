@@ -34,7 +34,7 @@ TypeScript · Tailwind v4 · shadcn/ui · Prettier · ESLint. Suíte Playwright
 ## Astro ou React
 
 `.astro` por padrão: sai HTML, sem JavaScript no navegador. React (`.tsx`) só
-onde há estado de verdade (hoje, o menu do celular), como ilha (`client:*`).
+onde há estado de verdade (hoje, o menu do celular e o formulário), como ilha (`client:*`).
 Interação pequena vira HTML nativo, CSS ou um `<script>` no próprio `.astro`.
 
 ## Variante ou componente novo
@@ -57,6 +57,7 @@ Use `cva()` + `VariantProps` e componha com `cn()`. **Nunca use `!important`.**
 | `site/components/forms/` | formulários |
 | `site/components/ui/` | primitivos do site em Astro |
 | `site/components/seo/` | metadados |
+| `site/lib/` | o que liga os formulários às rotas; em `server/`, só o que roda no Worker |
 | `site/integrations/` | o que roda no build |
 | `site/assets/` | imagens e fontes processadas no build |
 | `components/ui/` | primitivos React do shadcn |
