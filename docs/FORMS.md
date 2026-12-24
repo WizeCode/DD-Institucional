@@ -73,6 +73,8 @@ criado no #9, com os mesmos passos:
 - **O alerta não sai pelo WhatsApp**, que pode ser justamente o que caiu, e não leva
   dados do Lead. Eles estão na planilha ou no e-mail de backup; se os dois falharem, o
   visitante vê o erro com o WhatsApp.
+- **O alerta sai pelo Cloudflare Email Sending**, por HTTP, com um token que só tem a
+  permissão *Email Sending: Edit*. O token fica numa credencial do n8n.
 - **As execuções não são guardadas**, porque teriam os dados do Lead e o segredo.
 - **O fluxo guarda só o SHA-256 do segredo.** O valor existe apenas na Cloudflare.
 
@@ -117,6 +119,10 @@ Enquanto os dois divergirem, os Leads chegam pelo e-mail de backup.
 
 **Roteiro depois de mudar o fluxo ou a configuração**, sempre com dados fictícios e em
 `staging.site.derivadaengenharia.com`:
+
+O aviso no WhatsApp da homologação fica **desligado** no n8n. O endereço é público e o
+Turnstile de teste aprova qualquer um, então quem enviasse o formulário mandaria mensagem
+para o número de teste. Ligue o passo antes do roteiro e desligue no fim.
 
 1. Rode `npm run check:staging`.
 2. Envie com o nome `TESTE Staging`. Esperado: sucesso, uma linha na planilha de teste,
