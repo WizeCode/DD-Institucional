@@ -28,7 +28,9 @@ Com o `e2e:site` aberto, a suíte o reaproveita **sem refazer o build**. Depois 
 mudar o código, reinicie-o.
 
 `E2E_BASE_URL` aponta a suíte para outro endereço, `E2E_WORKERS` muda o paralelismo
-e `E2E_SKIP_BUILD=1` usa os últimos builds feitos pela suíte. O relatório fica em `playwright-report/`.
+e `E2E_SKIP_BUILD=1` usa os últimos builds feitos pela suíte. O relatório fica em
+`playwright-report/`. Em outro endereço, o bloqueio de buscadores não é testado pela
+suíte: use `npm run check:staging` ([`OPERATIONS.md`](OPERATIONS.md)).
 
 ## Onde fica cada coisa
 
@@ -39,7 +41,7 @@ e2e/
   support/             checkPage() e a comparação de texto
   contract/            o tipo das diferenças declaradas
   snapshots/text/      textos de referência
-  site/, scripts/      sobem o site e chamam o Playwright
+  site/, scripts/      sobem o site, chamam o Playwright e conferem o publicado
 ```
 
 ## Textos de referência
@@ -122,8 +124,8 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 
 O workflow [`site.yml`](../.github/workflows/site.yml) roda em **todo PR** e em cada
 push na `development`. Não usa segredos e não publica nada: quem publica é o
-Workers Builds, sem esperar o CI ([`OPERATIONS.md`](OPERATIONS.md)). São dois checks, que
-rodam em paralelo:
+Workers Builds, sem esperar o CI ([`OPERATIONS.md`](OPERATIONS.md)). São dois
+checks, que rodam em paralelo:
 
 | Nome exato do check | O que confere |
 | --- | --- |

@@ -30,9 +30,10 @@ responde em `<nome>.<domínio>`. Para ele atender em
 
 ### O que impede publicar errado
 
-- **Outra branch:** os builds de prévia ficam desligados. Se alguém os ligar,
-  `site/integrations/publish-check.ts` interrompe o build de qualquer branch que
-  não seja a do ambiente, e nada é publicado.
+- **Outra branch:** os builds de prévia ficam desligados. **Essa é a proteção.** Se
+  alguém os ligar por engano, `site/integrations/publish-check.ts` ainda interrompe
+  o build de uma branch com outro nome, mas não segura quem altere esse arquivo na
+  própria branch nem um fork com uma branch chamada `development`.
 - **Ambiente trocado:** a mesma trava recusa o build de produção na `development`
   e o de homologação na `main`.
 - **Código quebrado:** o Workers Builds **não espera o CI**. A proteção é o merge:
@@ -70,7 +71,9 @@ npm run check:staging
 ```
 
 Ele faz o build e compara com o endereço real: cada página e arquivo, os
-redirecionamentos e o bloqueio de buscadores em toda resposta. Só lê.
+redirecionamentos e o bloqueio de buscadores em cada uma dessas respostas. Os
+arquivos de `/_astro/` ficam de fora: o nome deles muda com o conteúdo, e as páginas
+que os citam são comparadas. Só lê.
 
 O `www` precisa continuar no WordPress. Este comando deve imprimir um número maior
 que zero:

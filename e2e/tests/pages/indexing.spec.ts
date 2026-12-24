@@ -13,12 +13,13 @@ const ANSWERS = [
     { kind: "página 404", path: "/endereco-que-nao-existe", status: 404 },
 ]
 
+test.skip(
+    !stagingURL,
+    "compara os dois builds locais; no ar, rode npm run check:staging"
+)
+
 for (const { kind, path, status } of ANSWERS) {
     test(`a homologação bloqueia buscadores: ${kind}`, async ({ request }) => {
-        test.skip(
-            !stagingURL,
-            "só o site local tem a homologação ao lado; no ar, rode check:staging"
-        )
         const response = await request.get(new URL(path, stagingURL).href, {
             maxRedirects: 0,
         })

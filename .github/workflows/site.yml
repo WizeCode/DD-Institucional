@@ -22,6 +22,7 @@ concurrency:
 env:
     ASTRO_TELEMETRY_DISABLED: "1"
     CF_SEND_TELEMETRY: "false"
+    WORKER_CONFIG: .cloudflare/output/v1/workers/default/worker.config.json
 
 jobs:
     static:
@@ -61,10 +62,12 @@ jobs:
             - name: Build de produção, com a publicação simulada
               run: |
                   npm run build
+                  grep '"name":"derivada-institucional"' "$WORKER_CONFIG"
                   npx cf deploy --prebuilt --dry-run
             - name: Build da homologação, com a publicação simulada
               run: |
                   npm run build:staging
+                  grep '"name":"derivada-institucional-staging"' "$WORKER_CONFIG"
                   npx cf deploy --prebuilt --dry-run
             - name: Confirmar que só a branch certa publica cada ambiente
               run: |

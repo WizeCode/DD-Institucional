@@ -8,7 +8,8 @@ import { access, mkdir, rename, rm } from "node:fs/promises"
 import { SITE_URL, STAGING_URL } from "./ports.mjs"
 
 const BUILD_OUTPUT = ".cloudflare/output"
-/** Every build writes to the same place, so staging is moved here. */
+/** Every build writes to the same place, so the suite moves its own here. */
+const PRODUCTION_ROOT = ".cloudflare/e2e/production"
 const STAGING_ROOT = ".cloudflare/e2e/staging"
 const env = { ...process.env, NODE_ENV: "production" }
 const skipBuild =
@@ -40,9 +41,12 @@ async function waitFor(url) {
     throw new Error(`${url} não respondeu`)
 }
 
-async function build(...args) {
+async function build(root, ...args) {
     const child = run(["node_modules/astro/bin/astro.mjs", "build", ...args])
     if ((await new Promise((done) => child.on("exit", done))) !== 0) stop(1)
+    await rm(root, { recursive: true, force: true })
+    await mkdir(`${root}/.cloudflare`, { recursive: true })
+    await rename(BUILD_OUTPUT, `${root}/${BUILD_OUTPUT}`)
 }
 
 async function serve(url, root) {
@@ -54,17 +58,14 @@ async function serve(url, root) {
 }
 
 if (skipBuild) {
-    await access(BUILD_OUTPUT)
+    await access(`${PRODUCTION_ROOT}/${BUILD_OUTPUT}`)
     await access(`${STAGING_ROOT}/${BUILD_OUTPUT}`)
 } else {
-    await build("--mode", "staging")
-    await rm(STAGING_ROOT, { recursive: true, force: true })
-    await mkdir(`${STAGING_ROOT}/.cloudflare`, { recursive: true })
-    await rename(BUILD_OUTPUT, `${STAGING_ROOT}/${BUILD_OUTPUT}`)
-    await build()
+    await build(STAGING_ROOT, "--mode", "staging")
+    await build(PRODUCTION_ROOT)
 }
 await serve(STAGING_URL, STAGING_ROOT)
 // Last: `run.mjs` takes this address answering as everything being ready.
-await serve(SITE_URL, ".")
+await serve(SITE_URL, PRODUCTION_ROOT)
 console.log(`[e2e] pronto: produção ${SITE_URL}, homologação ${STAGING_URL}`)
 process.send?.("ready")

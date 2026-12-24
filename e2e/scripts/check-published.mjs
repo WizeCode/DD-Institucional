@@ -13,6 +13,12 @@ const BUILD = ".cloudflare/output/v1/workers/default/assets"
 const [base] = process.argv.slice(2)
 if (!base) throw new Error("Informe o endereço publicado.")
 
+/**
+ * Only production may be indexed. Decided by the address, not by the build: a
+ * build that lost the header must not pass.
+ */
+const blocked = new URL(base).hostname !== "www.derivadaengenharia.com"
+
 /** Read by the Worker, never served. */
 const RULES = ["_headers", "_redirects"]
 const MISSING = "/endereco-que-nao-existe"
@@ -73,18 +79,17 @@ async function publishedFiles() {
         .filter((file) => !file.startsWith("_astro") && !RULES.includes(file))
 }
 
-/** Only production may be indexed. */
-function checkIndexing(url, response, blocked, problems) {
+function checkIndexing(url, response, problems) {
     const noindex = !!response.headers.get("x-robots-tag")?.includes("noindex")
     if (noindex !== blocked)
         problems.push(`${url}: ${noindex ? "com" : "sem"} noindex`)
 }
 
-async function compareFile(file, blocked, problems) {
+async function compareFile(file, problems) {
     const url = address(file)
     const response = await get(url)
     const live = Buffer.from(await response.arrayBuffer())
-    checkIndexing(url, response, blocked, problems)
+    checkIndexing(url, response, problems)
     const status = file === "404.html" ? 404 : 200
     if (response.status !== status)
         return problems.push(`${url}: status ${response.status}`)
@@ -98,12 +103,12 @@ async function compareFile(file, blocked, problems) {
         problems.push(`${url}: não é a versão deste build`)
 }
 
-async function compareRedirects(blocked, problems) {
+async function compareRedirects(problems) {
     const rules = (await read("_redirects")).split("\n").filter(Boolean)
     for (const rule of rules) {
         const [from, to, status] = rule.split(/\s+/)
         const response = await get(from)
-        checkIndexing(from, response, blocked, problems)
+        checkIndexing(from, response, problems)
         const location = response.headers.get("location")
         if (
             response.status !== Number(status) ||
@@ -117,15 +122,14 @@ async function compareRedirects(blocked, problems) {
 async function check() {
     const problems = []
     const queue = await publishedFiles()
-    const blocked = (await read("_headers")).includes("X-Robots-Tag: noindex")
     // A few at a time: the zone may challenge a burst.
     await Promise.all(
         Array.from({ length: 6 }, async () => {
             for (let file = queue.pop(); file; file = queue.pop())
-                await compareFile(file, blocked, problems)
+                await compareFile(file, problems)
         })
     )
-    await compareRedirects(blocked, problems)
+    await compareRedirects(problems)
     return problems.sort()
 }
 
