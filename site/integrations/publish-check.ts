@@ -2,8 +2,8 @@ import type { AstroIntegration } from "astro"
 
 /**
  * Stops a build in Workers Builds unless it is the Preview of `development` or
- * the production build of `main`. The Preview command there already skips other
- * branches; without it, any of them would replace staging.
+ * the production build of `main`. A second barrier: the Preview command there
+ * already skips the other branches, which would replace staging.
  */
 export function publishCheck(): AstroIntegration {
     return {

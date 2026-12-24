@@ -41,7 +41,7 @@ async function waitFor(url) {
     throw new Error(`${url} não respondeu`)
 }
 
-async function build(root, isPreview) {
+async function build(root, { isPreview }) {
     const child = run(["node_modules/astro/bin/astro.mjs", "build"], {
         CLOUDFLARE_PREVIEW_BUILD: String(isPreview),
     })
@@ -63,8 +63,8 @@ if (skipBuild) {
     await access(`${PRODUCTION_ROOT}/${BUILD_OUTPUT}`)
     await access(`${STAGING_ROOT}/${BUILD_OUTPUT}`)
 } else {
-    await build(STAGING_ROOT, true)
-    await build(PRODUCTION_ROOT, false)
+    await build(STAGING_ROOT, { isPreview: true })
+    await build(PRODUCTION_ROOT, { isPreview: false })
 }
 await serve(STAGING_URL, STAGING_ROOT)
 // Last: `run.mjs` takes this address answering as everything being ready.

@@ -74,7 +74,11 @@ estar na **mesma conta**.
 1. Crie o Worker `derivada-institucional` e ligue-o a este repositório, com `main`
    como branch de produção, os builds de prévia **ligados** e os comandos acima.
    O Node vem do `.nvmrc`. Não há variável nem segredo.
-2. Deixe o `workers.dev` desligado e não ligue rota nem domínio de produção.
+   Enquanto a `main` não tiver o site, o build dela **falha, e é o esperado**: a
+   homologação não depende dele.
+2. Desligue o `workers.dev` nas duas chaves, a de produção e a de Preview. O
+   `cloudflare.config.ts` só as desliga quando a produção publicar pela primeira vez.
+   Não ligue rota nem domínio de produção.
 3. Confira que o DNS não tem registro para `site` nem `*.site`. Depois, no Worker,
    adicione o domínio `site.derivadaengenharia.com` **só para Preview**. A Cloudflare
    cria o curinga e o certificado, que pode demorar.

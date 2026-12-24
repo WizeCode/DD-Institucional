@@ -10,8 +10,8 @@ import type { AstroIntegration } from "astro"
  * demand must set `X-Robots-Tag` itself.
  */
 export function edgeRules(): AstroIntegration {
-    // Set by `build:preview`; the CLI reads the same variable to decide whether
-    // the build may go to production.
+    // Set by `build:preview`. Cloudflare's plugin reads the same variable to mark
+    // the build, and the CLI refuses a marked one in production.
     const isPreview = process.env.CLOUDFLARE_PREVIEW_BUILD === "true"
 
     return {
