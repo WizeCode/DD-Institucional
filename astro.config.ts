@@ -2,6 +2,7 @@ import cloudflare from "@astrojs/cloudflare"
 import react from "@astrojs/react"
 import { defineConfig, fontProviders } from "astro/config"
 import { edgeRules } from "./site/integrations/edge-rules"
+import { publishCheck } from "./site/integrations/publish-check"
 
 /** The site lives in `site/`. See AGENTS.md. */
 export default defineConfig({
@@ -17,7 +18,7 @@ export default defineConfig({
     adapter: cloudflare({ imageService: "compile" }),
     // Not used; without this the adapter creates a KV namespace on deploy.
     session: false,
-    integrations: [react(), edgeRules()],
+    integrations: [react(), edgeRules(), publishCheck()],
     // The variable font the WordPress site loads from Google on Windows. Google
     // sends phones and Macs a copy without hinting, which they ignore anyway;
     // Astro's Google provider only downloads that one, and widths change.
