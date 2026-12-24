@@ -136,7 +136,7 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 | Em Climatização, os cartões de Benefícios são 11 px mais estreitos no computador e 32 px no celular, e o fundo do Portfólio tem o degradê das outras | só essa página fugia do padrão das outras cinco, que saem da mesma estrutura (#5) |
 | No menu do celular, o link de uma seção da própria página leva até ela | o foco voltava ao botão do menu e a página subia ao topo |
 | A foto da equipe tem texto alternativo | era um fundo sem descrição |
-| O aviso de cookies tem só Aceitar e Negar, com o mesmo destaque | decidido na spec (#1); o do WordPress destacava Aceitar e tinha categorias |
+| O aviso de cookies é um cartão claro, só com Aceitar e Negar, no mesmo destaque | os dois botões foram decididos na spec (#1) e o visual, pelo Pedro (#6); o do WordPress era preto, destacava Aceitar e tinha categorias |
 | Fontes e imagens vêm do próprio site | o único pedido a terceiros antes do consentimento é o do Turnstile, quando o visitante chega perto do formulário (#7) |
 | O telefone não tem escolha de país | só aceita números brasileiros (#7) |
 | O formulário tem mensagens próprias de confirmação, falha e verificação de segurança | a confirmação do WordPress não aparece na página pública, e as outras situações não existiam (#7) |

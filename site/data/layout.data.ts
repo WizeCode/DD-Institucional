@@ -17,6 +17,7 @@ export const skipLink = {
 }
 
 export const cookieNotice: CookieNoticeData = {
+    icon: "cookie",
     title: "Valorizamos sua Privacidade",
     description:
         "Utilizamos cookies para aprimorar sua experiência de navegação, exibir anúncios ou conteúdo personalizado e analisar nosso tráfego. Ao clicar em Aceitar, você concorda com nosso uso de cookies.",
