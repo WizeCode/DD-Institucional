@@ -1,5 +1,6 @@
 import { appendFile } from "node:fs/promises"
 import type { AstroIntegration } from "astro"
+import { oldAddresses } from "../data/redirects.data"
 
 /**
  * Writes the `_headers` and `_redirects` files the Worker applies to static
@@ -32,6 +33,8 @@ export function edgeRules(): AstroIntegration {
                     .map(({ pathname }) => `/${pathname}`)
                     .filter((path) => path !== "/" && path !== "/404")
                     .map((path) => `${path}/ ${path} 308`)
+                for (const { from, to } of oldAddresses)
+                    redirects.push(`${from} ${to} 308`)
                 await appendFile(
                     new URL("_redirects", dir),
                     `\n${redirects.join("\n")}\n`

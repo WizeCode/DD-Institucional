@@ -56,7 +56,7 @@ import { content, metadata } from "@/site/data/privacy-policy.data"
 import BaseLayout from "@/site/layouts/base-layout.astro"
 ---
 
-<BaseLayout title={metadata.title} canonical="/politica-de-privacidade">
+<BaseLayout {...metadata} canonical="/politica-de-privacidade">
     <LegalPage data={content} />
 </BaseLayout>
 ```
@@ -112,6 +112,9 @@ Nenhum endereço termina em barra. O link interno já nasce sem ela; quem chega 
 barra é redirecionado de forma permanente (308). A Cloudflare responderia 307, que
 é temporário, então `site/integrations/edge-rules.ts` gera no build uma regra para
 cada página. Página nova não precisa de nada: a regra dela sai sozinha.
+
+Endereço do WordPress que não existe mais entra em `site/data/redirects.data.ts`, com
+destino direto na página final.
 
 ## 8. Idioma e comentários
 

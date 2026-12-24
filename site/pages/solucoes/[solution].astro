@@ -13,6 +13,6 @@ export const getStaticPaths = () =>
 const { href, metadata, content } = Astro.props
 ---
 
-<BaseLayout title={metadata.title} canonical={href} ownSections={["contato"]}>
+<BaseLayout {...metadata} canonical={href} ownSections={["contato"]}>
     <SolutionPage data={content}><ContactForm /></SolutionPage>
 </BaseLayout>

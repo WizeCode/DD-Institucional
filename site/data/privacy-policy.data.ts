@@ -2,6 +2,7 @@ import type { LegalPageData } from "@/site/components/templates/legal-page.astro
 
 export const metadata = {
     title: "Política de Privacidade | Derivada Engenharia",
+    name: "Política de Privacidade",
 }
 
 /** Same text as the WordPress site, known errors included (#1). */
