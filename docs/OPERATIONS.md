@@ -53,6 +53,8 @@ domínio próprio. Quem bloqueia aqui é `site/integrations/edge-rules.ts`.
   próprio comando: fora da `development`, ele termina com sucesso sem publicar.
   **Não a remova.** Sem ela, `site/integrations/publish-check.ts` ainda interrompe o
   build, mas não segura quem altere esse arquivo na própria branch.
+  O Workers Builds cria sozinho um Preview vazio com o nome da branch, como
+  `development`; ele não publica nada.
 - **Ambiente trocado:** o `cf` recusa publicar um build de Preview em produção, e o
   contrário. O `publish-check.ts` recusa o build de produção na `development` e o de
   Preview na `main`.
@@ -81,7 +83,10 @@ estar na **mesma conta**.
    Não ligue rota nem domínio de produção.
 3. Confira que o DNS não tem registro para `site` nem `*.site`. Depois, no Worker,
    adicione o domínio `site.derivadaengenharia.com` **só para Preview**. A Cloudflare
-   cria o curinga e o certificado, que pode demorar.
+   cria o curinga e o certificado, que pode demorar. Ela recusa o domínio (erro
+   100124) enquanto o Worker não tiver um deploy de produção, mesmo que já tenha um
+   Preview. Por isso a produção tem hoje uma versão provisória, que só responde 404
+   com `noindex` e não tem endereço público. O primeiro deploy da `main` a substitui.
 4. Crie uma regra de configuração na zona, só para
    `staging.site.derivadaengenharia.com`, que desligue o Rocket Loader e a ofuscação
    de e-mail. Os dois alteram o HTML publicado.
