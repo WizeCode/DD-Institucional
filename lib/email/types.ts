@@ -1,6 +1,8 @@
 export interface EmailMessage {
     subject: string
+    /** For apps that do not show HTML. */
     text: string
+    html: string
 }
 
 export interface EmailAddresses {

@@ -1,4 +1,5 @@
 import type { EmailMessage } from "@/lib/email"
+import { backupEmailHtml } from "./backup-email-html"
 import type { Submission } from "./types"
 
 const SUBJECTS: Record<Submission["form"], string> = {
@@ -20,5 +21,6 @@ export function backupEmail({ form, fields }: Submission): EmailMessage {
     return {
         subject: `${SUBJECTS[form]}: ${fields.nome.replace(/\s+/g, " ")}`,
         text: `${INTRO}\n\n${lines.join("\n")}\n`,
+        html: backupEmailHtml(SUBJECTS[form], INTRO, fields),
     }
 }
