@@ -12,6 +12,7 @@ interface FormsEnv {
     /** Only the test suite sets it: no test calls the real Turnstile. */
     TURNSTILE_VERIFY_URL?: string
     BACKUP_EMAIL_FROM?: string
+    /** One address or more, separated by commas. */
     BACKUP_EMAIL_TO?: string
     EMAIL?: EmailBinding
 }
@@ -41,16 +42,27 @@ export function readFormsConfig(): {
         TURNSTILE_SECRET_KEY: turnstileSecret,
         TURNSTILE_VERIFY_URL: verifyUrl = SITEVERIFY,
         BACKUP_EMAIL_FROM: from,
-        BACKUP_EMAIL_TO: to,
+        BACKUP_EMAIL_TO: recipients = "",
         EMAIL: binding,
     } = bindings
-    if (!url || !secret || !turnstileSecret || !from || !to || !binding) {
+    const to = recipients
+        .split(",")
+        .map((address) => address.trim())
+        .filter(Boolean)
+    if (
+        !url ||
+        !secret ||
+        !turnstileSecret ||
+        !from ||
+        !to.length ||
+        !binding
+    ) {
         const missing = Object.entries({
             N8N_WEBHOOK_URL: url,
             N8N_WEBHOOK_SECRET: secret,
             TURNSTILE_SECRET_KEY: turnstileSecret,
             BACKUP_EMAIL_FROM: from,
-            BACKUP_EMAIL_TO: to,
+            BACKUP_EMAIL_TO: to.length,
             EMAIL: binding,
         })
             .filter(([, value]) => !value)

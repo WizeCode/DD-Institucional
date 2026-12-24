@@ -145,8 +145,9 @@ As que não são texto nem destino de link, e por isso não aparecem nessa lista
 
 Os destinos são **sempre simulados**: um servidor local (`e2e/site/stub.mjs`) faz o
 papel do n8n e da conferência do Turnstile, e o e-mail de backup vira arquivo. O
-widget do Turnstile também é simulado, em `e2e/support/turnstile.ts`. O Turnstile, o
-n8n e o e-mail reais só são conferidos à mão, na homologação ([`FORMS.md`](FORMS.md)).
+widget do Turnstile também é simulado, em `e2e/support/turnstile.ts`. O n8n e o e-mail
+reais só são conferidos à mão, na homologação; o Turnstile real, só com as chaves de
+produção ([`FORMS.md`](FORMS.md)).
 
 **Nenhum teste envia à produção.** Todo teste que envia começa por
 `requireSubmission()`, que falha em endereço não liberado. Além disso, o navegador da

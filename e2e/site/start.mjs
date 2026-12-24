@@ -100,7 +100,7 @@ async function configure(root, { webhook, email = {} }) {
         TURNSTILE_SECRET_KEY: FAKE_TURNSTILE_SECRET,
         TURNSTILE_VERIFY_URL: `${STUB_URL}/siteverify`,
         BACKUP_EMAIL_FROM: "site@example.com",
-        BACKUP_EMAIL_TO: "backup@example.com",
+        BACKUP_EMAIL_TO: "backup@example.com,copy@example.com",
     }))
         config.env[name] = { type: "text", value }
     Object.assign(config.env.EMAIL, email)
