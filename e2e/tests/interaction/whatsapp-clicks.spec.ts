@@ -6,10 +6,7 @@ import {
     openForm,
     submitButton,
 } from "../../support/forms"
-import {
-    recordDataLayer,
-    type DataLayerEntry,
-} from "../../support/tag-manager"
+import { recordDataLayer, type DataLayerEntry } from "../../support/tag-manager"
 import { expect, test as base } from "../../support/test"
 import { holdTurnstile, reportTurnstile } from "../../support/turnstile"
 
@@ -67,9 +64,7 @@ for (const { path, positions } of [
     }) => {
         await page.goto(path)
         for (const link of await whatsappLinks(page).all()) await link.click()
-        await expect
-            .poll(() => events(dataLayer))
-            .toEqual(positions.map(click))
+        await expect.poll(() => events(dataLayer)).toEqual(positions.map(click))
     })
 
 test("no menu do celular, o botão ORÇAMENTO é medido", async ({
@@ -91,7 +86,9 @@ test("quando o envio falha, o link do aviso é medido, e não como Lead", async 
     await fillForm(page, lead())
     await page.route("**/api/contato", (route) => route.abort())
     await submitButton(page).click()
-    await form(page).getByRole("link", { name: /WhatsApp/ }).click()
+    await form(page)
+        .getByRole("link", { name: /WhatsApp/ })
+        .click()
     await expect
         .poll(() => events(dataLayer))
         .toEqual([click("falha_no_envio")])
@@ -105,7 +102,9 @@ test("quando a verificação de segurança falha, o link do aviso é medido", as
     await page.goto("/")
     await submitButton(page).scrollIntoViewIfNeeded()
     await reportTurnstile(page, "error-callback", "300030")
-    await form(page).getByRole("link", { name: /WhatsApp/ }).click()
+    await form(page)
+        .getByRole("link", { name: /WhatsApp/ })
+        .click()
     await expect
         .poll(() => events(dataLayer))
         .toEqual([click("falha_na_verificacao")])

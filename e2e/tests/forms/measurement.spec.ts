@@ -8,10 +8,7 @@ import {
     submitButton,
     SUCCESS,
 } from "../../support/forms"
-import {
-    recordDataLayer,
-    type DataLayerEntry,
-} from "../../support/tag-manager"
+import { recordDataLayer, type DataLayerEntry } from "../../support/tag-manager"
 import { expect, test as base } from "../../support/test"
 
 // The event the client counts as a conversion (#10).
