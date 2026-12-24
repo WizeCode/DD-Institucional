@@ -4,7 +4,7 @@ import { solutions as solutionCatalog } from "@/lib/solutions"
 import automacao from "@/site/assets/home/automacao.jpg"
 import climatizacao from "@/site/assets/home/climatizacao.jpg"
 import energiaSolar from "@/site/assets/home/energia-solar.jpg"
-import equipe from "@/site/assets/home/equipe.jpg"
+import team from "@/site/assets/home/team.jpg"
 import heroImage from "@/site/assets/home/hero.jpg"
 import instalacaoEletrica from "@/site/assets/home/instalacao-eletrica.jpg"
 import quadroEletrico from "@/site/assets/home/quadro-eletrico.jpg"
@@ -115,7 +115,7 @@ export const about: AboutData = {
         },
     ],
     image: {
-        src: equipe,
+        src: team,
         alt: "Equipe da Derivada Engenharia",
         position: "50% 20%",
     },

@@ -16,7 +16,7 @@ interface MobileMenuProps {
     items: MenuItem[]
     label: string
     /** Address of this page, highlighted in the menu. */
-    currentPath: string
+    currentPath?: string
     title: string
     openLabel: string
     closeLabel: string

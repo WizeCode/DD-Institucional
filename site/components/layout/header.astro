@@ -27,12 +27,12 @@ export interface HeaderData {
 
 interface Props {
     data: HeaderData
+    /** Address of this page, highlighted in the menu. */
+    currentPath?: string
 }
 
 const { logo, menuLabel, menu, quote, mobileMenu } = Astro.props.data
-// The build names the start page `/index.html`; the visitor sees `/`.
-const currentPath =
-    Astro.url.pathname.replace(/\/index(\.html)?$|\.html$/, "") || "/"
+const { currentPath } = Astro.props
 ---
 
 <header

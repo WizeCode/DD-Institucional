@@ -81,7 +81,6 @@ const { title, description, items, expandLabel, collapseLabel, profile } =
                         data-review-toggle
                         data-expand={expandLabel}
                         data-collapse={collapseLabel}
-                        aria-expanded="false"
                         class="relative block text-[0.84375rem] text-black/60 after:absolute after:-inset-2 hover:text-foreground hover:underline"
                     >
                         {expandLabel}
@@ -108,16 +107,18 @@ const { title, description, items, expandLabel, collapseLabel, profile } =
         const toggle = review.querySelector<HTMLButtonElement>(
             "[data-review-toggle]"
         )!
-        // Which ones are cut depends on the width of the card.
-        new ResizeObserver(() => {
-            if ("expanded" in review.dataset) return
+        // Which ones are cut depends on the width of the card and on the font.
+        const measure = () => {
+            if (review.hasAttribute("data-expanded")) return
             toggle.hidden = text.scrollHeight <= text.clientHeight + 1
-        }).observe(text)
+        }
+        new ResizeObserver(measure).observe(text)
+        document.fonts.ready.then(measure)
         toggle.addEventListener("click", () => {
             const expanded = review.toggleAttribute("data-expanded")
             const { expand, collapse } = toggle.dataset
             toggle.textContent = (expanded ? collapse : expand) ?? ""
-            toggle.setAttribute("aria-expanded", String(expanded))
+            measure()
         })
     }
 </script>

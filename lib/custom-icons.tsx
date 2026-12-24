@@ -1,6 +1,6 @@
 import type { SVGProps } from "react"
 
-// Drawings of the WordPress site that Lucide does not have, or has thinner.
+// Drawings of the WordPress site that Lucide does not have, or draws differently.
 
 export function WhatsappIcon(props: SVGProps<SVGSVGElement>) {
     return (

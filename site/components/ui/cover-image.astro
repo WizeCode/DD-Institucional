@@ -19,14 +19,16 @@ interface Props {
 }
 
 const { image, sizes, priority = false } = Astro.props
+// Never larger than the original, which is itself the largest when it is small.
+const widths = [400, 640, 828, 1200, 1440].map((width) =>
+    Math.min(width, image.src.width)
+)
 ---
 
 <Image
     src={image.src}
     alt={image.alt}
-    widths={[400, 640, 828, 1200, 1440].filter(
-        (width) => width <= image.src.width
-    )}
+    widths={[...new Set(widths)]}
     sizes={sizes}
     loading={priority ? "eager" : "lazy"}
     fetchpriority={priority ? "high" : undefined}
