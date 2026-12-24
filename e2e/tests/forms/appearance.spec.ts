@@ -59,7 +59,9 @@ test("o botão de enviar é o do site antigo: mais claro até passar o mouse", a
 })
 
 test.describe("no celular", () => {
-    test.use({ viewport: { width: 390, height: 844 }, isMobile: true })
+    // Not 390: there the first two Soluções miss a shared line by less than 1px,
+    // and the width of a text varies that much between machines, on both sites.
+    test.use({ viewport: { width: 386, height: 844 }, isMobile: true })
 
     test("as Soluções quebram de linha como no site antigo", async ({
         page,
