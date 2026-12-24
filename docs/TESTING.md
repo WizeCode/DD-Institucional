@@ -3,8 +3,9 @@
 Há **um só ponto de teste**: o site rodando, visto por HTTP e pelo navegador. Não
 há teste unitário. A suíte faz o build de produção e o de homologação, sobe os
 dois no mesmo motor da Cloudflare (`workerd`) e os visita. Os testes usam o de
-produção; só o bloqueio de buscadores (`indexing.spec.ts`) compara os dois. Nenhum
-teste chama terceiros: o navegador só alcança o próprio site.
+produção; só o bloqueio de buscadores (`indexing.spec.ts`) e o GTM desligado na
+homologação (`consent.spec.ts`) usam os dois. Nenhum teste chama terceiros: o
+navegador só alcança o próprio site.
 
 ## Como rodar
 

@@ -1,9 +1,8 @@
 import type { BrowserContext } from "@playwright/test"
-import { baseURL } from "./env"
+import { baseURL, stagingURL } from "./env"
 
 /** The address visitors use, the only one where the site loads GTM. */
 export const PRODUCTION = "https://www.derivadaengenharia.com"
-/** Any other address of the same domain, such as staging. */
 export const STAGING = "https://staging.derivadaengenharia.com"
 const GTM = "https://www.googletagmanager.com"
 
@@ -11,19 +10,21 @@ const GTM = "https://www.googletagmanager.com"
 export type DataLayerEntry = unknown[]
 
 /**
- * Shows the site under test at the production and staging addresses, with a fake
- * GTM. All of them are answered here, so no request leaves the machine.
+ * Shows each build at its own address, production and staging, with a fake GTM. All of them are answered here, so no request leaves the machine.
  */
 export async function visitByAddress(context: BrowserContext) {
     const dataLayer: DataLayerEntry[] = []
     const gtmRequests: string[] = []
 
-    for (const address of [PRODUCTION, STAGING])
+    for (const [address, build] of [
+        [PRODUCTION, baseURL],
+        [STAGING, stagingURL ?? baseURL],
+    ])
         await context.route(`${address}/**`, async (route) => {
             const { pathname, search } = new URL(route.request().url())
             await route.fulfill({
                 response: await route.fetch({
-                    url: baseURL + pathname + search,
+                    url: build + pathname + search,
                 }),
             })
         })
