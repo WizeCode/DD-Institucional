@@ -10,6 +10,8 @@ const buttonVariants = cva(
                     "border-transparent bg-primary text-primary-foreground hover:scale-105 hover:shadow-[0_15px_25px_-7px_rgb(0_0_0/0.1)]",
                 // Over a dark picture: the text keeps the colour around it.
                 outline: "border-primary",
+                // On a white card.
+                dark: "border-transparent bg-chrome text-chrome-foreground hover:bg-panel",
             },
             size: {
                 default: "",

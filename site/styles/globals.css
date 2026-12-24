@@ -37,7 +37,7 @@
     --chrome-foreground: #ffffff;
     /* Middle of the gradient on dark sections. */
     --chrome-highlight: #121212;
-    /* Mobile menu. */
+    /* Mobile menu, and dark buttons under the mouse. */
     --panel: #2a2a2a;
     /* Stars of the Avaliações, as Google paints them. */
     --rating: #f6bb06;
