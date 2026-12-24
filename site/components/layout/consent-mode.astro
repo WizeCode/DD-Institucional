@@ -36,20 +36,23 @@ const { id, hosts } = Astro.props.data
     }
 
     function signals(accepted) {
-        const by = (category) =>
+        const stateOf = (category) =>
             accepted.includes(category) ? "granted" : "denied"
         return {
-            ad_storage: by("marketing"),
-            ad_user_data: by("marketing"),
-            ad_personalization: by("marketing"),
-            analytics_storage: by("statistics"),
-            personalization_storage: by("preferences"),
+            ad_storage: stateOf("marketing"),
+            ad_user_data: stateOf("marketing"),
+            ad_personalization: stateOf("marketing"),
+            analytics_storage: stateOf("statistics"),
+            personalization_storage: stateOf("preferences"),
             functionality_storage: "granted",
             security_storage: "granted",
         }
     }
 
-    /** Accepted categories, or null before the first choice. */
+    /**
+     * Accepted categories, or null before the first choice. Reads the format of
+     * vanilla-cookieconsent, which has not loaded yet: change both together.
+     */
     function savedChoice() {
         try {
             const cookie = document.cookie

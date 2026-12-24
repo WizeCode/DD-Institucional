@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test"
 import { baseURL } from "../../support/env"
 import { expect, test as base } from "../../support/test"
-import { PRODUCTION, visitAsProduction } from "../../support/tag-manager"
+import { PRODUCTION, STAGING, visitByAddress } from "../../support/tag-manager"
 
 // The order in which consent and events reach Google (#6).
 
@@ -27,12 +27,18 @@ const events = [
 ]
 
 const test = base.extend<{
-    production: Awaited<ReturnType<typeof visitAsProduction>>
+    production: Awaited<ReturnType<typeof visitByAddress>>
 }>({
     production: async ({ context }, provide) => {
-        await provide(await visitAsProduction(context))
+        await provide(await visitByAddress(context))
+        // A page may still be loading when the test ends.
+        await context.unrouteAll({ behavior: "ignoreErrors" })
     },
 })
+
+// What the test does not answer fails here instead of reaching the real site:
+// the browser may open connections that interception does not see.
+test.use({ proxy: { server: "http://127.0.0.1:9", bypass: "127.0.0.1" } })
 
 const notice = (page: Page) =>
     page.getByRole("region", { name: "Valorizamos sua Privacidade" })
@@ -179,6 +185,100 @@ test("o botão voltar não traz de volta um consentimento revogado", async ({
         .toEqual([["page", PAGE], denied, refused, gtm])
 })
 
+test("cada categoria libera só os sinais e o evento dela", async ({
+    page,
+    context,
+    production,
+}) => {
+    const only = async (category: string) => {
+        const now = new Date().toISOString()
+        const choice = {
+            categories: [category],
+            services: {},
+            revision: 0,
+            data: null,
+            consentId: "teste",
+            consentTimestamp: now,
+            lastConsentTimestamp: now,
+        }
+        await context.addCookies([
+            {
+                name: "consentimento",
+                value: encodeURIComponent(JSON.stringify(choice)),
+                url: PRODUCTION,
+            },
+        ])
+        production.dataLayer.length = 0
+        await page.goto(PRODUCTION + PAGE)
+        await page.waitForLoadState("networkidle")
+    }
+    const update = (granted: object) => [
+        "consent",
+        "update",
+        { ...signals("denied"), ...granted },
+    ]
+
+    await only("marketing")
+    await expect
+        .poll(() => production.dataLayer)
+        .toEqual([
+            ["page", PAGE],
+            denied,
+            update({
+                ad_storage: "granted",
+                ad_user_data: "granted",
+                ad_personalization: "granted",
+            }),
+            gtm,
+            ["event", "cmplz_event_marketing"],
+        ])
+    await only("statistics")
+    await expect
+        .poll(() => production.dataLayer)
+        .toEqual([
+            ["page", PAGE],
+            denied,
+            update({ analytics_storage: "granted" }),
+            gtm,
+            ["event", "cmplz_event_statistics"],
+        ])
+    await only("preferences")
+    await expect
+        .poll(() => production.dataLayer)
+        .toEqual([
+            ["page", PAGE],
+            denied,
+            update({ personalization_storage: "granted" }),
+            gtm,
+        ])
+})
+
+test("na homologação o GTM fica desligado e revogar apaga os cookies do domínio", async ({
+    page,
+    context,
+    production,
+}) => {
+    await page.goto(STAGING + PAGE)
+    await accept(page).click()
+    await context.addCookies([
+        {
+            name: "_ga",
+            value: "1",
+            domain: ".derivadaengenharia.com",
+            path: "/",
+        },
+    ])
+    await manage(page).click()
+    await refuse(page).click()
+    await expect
+        .poll(() => production.dataLayer.slice(-3))
+        .toEqual([["page", PAGE], denied, refused])
+    expect(production.dataLayer).not.toContainEqual(gtm)
+    expect(production.gtmRequests).toEqual([])
+    const cookies = (await context.cookies()).map(({ name }) => name)
+    expect(cookies).toEqual(["consentimento"])
+})
+
 test("fora do endereço de produção o GTM fica desligado e o aviso funciona", async ({
     page,
 }) => {
@@ -264,6 +364,14 @@ for (const { device, viewport } of [
             await expect(refuse(page)).toBeFocused()
             await page.keyboard.press("Enter")
             await expect(notice(page)).toBeHidden()
+
+            // The keyboard goes on from where the notice was.
+            await page.keyboard.press("Tab")
+            await expect(
+                page
+                    .getByRole("banner")
+                    .getByRole("link", { name: "Derivada Engenharia" })
+            ).toBeFocused()
 
             await manage(page).focus()
             await page.keyboard.press("Enter")

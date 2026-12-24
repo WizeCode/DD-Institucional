@@ -129,9 +129,9 @@ Para ligá-lo na homologação, acrescente o endereço dela a `tagManager.hosts`
 retire o endereço quando terminar.
 
 Os testes de `e2e/tests/interaction/consent.spec.ts` precisam do GTM ligado. Eles
-usam `visitAsProduction()`, que abre o site **em teste** como se estivesse no
-endereço de produção: o Playwright responde por esse endereço e pelo do GTM, então
-nada chega ao WordPress nem ao contêiner real.
+usam `visitByAddress()`, que abre o site **em teste** como se estivesse no
+endereço de produção ou no de homologação: o Playwright responde por eles e pelo do
+GTM, então nada chega ao WordPress nem ao contêiner real.
 
 ## CI
 

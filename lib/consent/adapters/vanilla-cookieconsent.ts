@@ -32,6 +32,13 @@ export async function createConsentStore(
     return {
         hasChoice: validConsent,
         choose: (answer) => acceptCategory(answer === "accept" ? "all" : []),
-        eraseCookies,
+        eraseCookies(names) {
+            eraseCookies(names)
+            // On its own, the library only goes up a level from `www`. The
+            // browser ignores domains that are not this site's.
+            const labels = location.hostname.split(".")
+            for (let level = 1; level < labels.length - 1; level++)
+                eraseCookies(names, "/", labels.slice(level).join("."))
+        },
     }
 }

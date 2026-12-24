@@ -8,7 +8,7 @@ export interface Consent {
 }
 
 export interface ConsentStore extends Consent {
-    /** Accepts names and patterns, on this host and on its parent domain. */
+    /** On this host and on every domain above it, where tags usually write. */
     eraseCookies(names: RegExp): void
 }
 
