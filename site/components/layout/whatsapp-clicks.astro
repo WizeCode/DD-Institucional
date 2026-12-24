@@ -1,0 +1,27 @@
+---
+/**
+ * Measures every Clique no WhatsApp of the page, also in links that appear
+ * later. The position comes from the closest `data-position` around the link:
+ * put one on each new part of the site that has such a link, and add it to
+ * docs/GTM.md.
+ */
+---
+
+<script>
+    import { trackWhatsappClick } from "@/lib/measurement"
+    import { WHATSAPP_ORIGIN } from "@/lib/social"
+
+    function measure({ target, button }: MouseEvent) {
+        // The right button only opens the browser's menu.
+        if (button === 2) return
+        const link = (target as Element).closest<HTMLAnchorElement>("a[href]")
+        if (link?.origin !== WHATSAPP_ORIGIN) return
+        const area = link.closest<HTMLElement>("[data-position]")
+        trackWhatsappClick(area?.dataset.position)
+    }
+
+    // Before the page's own handlers, which may take the link away.
+    document.addEventListener("click", measure, { capture: true })
+    // The middle button, which opens another tab.
+    document.addEventListener("auxclick", measure, { capture: true })
+</script>

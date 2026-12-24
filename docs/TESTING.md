@@ -23,8 +23,8 @@ npm run test:e2e
 | --- | --- |
 | `npm run test:e2e` | tudo |
 | `npm run test:e2e:pages` | rotas, textos, metadados, redirecionamento e 404 |
-| `npm run test:e2e:forms` | rota, entrega, backup, validação, Turnstile e logs do formulário |
-| `npm run test:e2e:interaction` | menus, rodapé, teclado, Avaliações, aviso de cookies e a ordem do consentimento |
+| `npm run test:e2e:forms` | rota, entrega, backup, validação, Turnstile, logs e o evento de Lead do formulário |
+| `npm run test:e2e:interaction` | menus, rodapé, teclado, Avaliações, aviso de cookies, a ordem do consentimento e os cliques no WhatsApp |
 | `npm run test:e2e -- -- --headed` | o que vem depois do segundo `--` vai para o Playwright |
 | `npm run e2e:site` | só o site, para repetir testes sem novo build |
 
@@ -172,6 +172,12 @@ Os testes de `e2e/tests/interaction/consent.spec.ts` precisam do GTM ligado. Ele
 usam `visitByAddress()`, que abre o site **em teste** como se estivesse no
 endereço de produção ou no de homologação: o Playwright responde por eles e pelo do
 GTM, então nada chega ao WordPress nem ao contêiner real.
+
+Os eventos `generate_lead` (`forms/measurement.spec.ts`) e `whatsapp_click`
+(`interaction/whatsapp-clicks.spec.ts`) são lidos direto da camada de dados, com
+`recordDataLayer()`, sem GTM. O que cada um significa está em [`GTM.md`](GTM.md),
+o guia do cliente. As tags dele dependem desses nomes: mudar um, ou criar uma posição
+nova, exige mudar o guia e avisar quem administra o GTM.
 
 ## CI
 

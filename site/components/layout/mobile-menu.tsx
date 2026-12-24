@@ -65,6 +65,7 @@ export function MobileMenu({
             </SheetTrigger>
 
             <SheetContent
+                data-position="menu_celular"
                 className="w-[85%] bg-panel px-6 pb-6 text-base font-bold text-chrome-foreground outline-none md:w-1/2"
                 aria-describedby={undefined}
                 onClick={closeOnNavigate}

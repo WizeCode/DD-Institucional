@@ -70,6 +70,8 @@ no WordPress. Configuração e volta de versão em
   propositais e CI.
 - [`docs/FORMS.md`](docs/FORMS.md): formulário de orçamento, entrega e
   configuração.
+- [`docs/GTM.md`](docs/GTM.md): eventos do site e configuração das tags, para quem
+  administra o GTM.
 - [`docs/OPERATIONS.md`](docs/OPERATIONS.md): ambientes, publicação e volta de
   versão.
 - [`CONTEXT.md`](CONTEXT.md): vocabulário do projeto.
