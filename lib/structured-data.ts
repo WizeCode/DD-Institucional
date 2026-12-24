@@ -10,8 +10,8 @@ const LOGO = `${BASE_URL}/ico/favicon-192x192.png`
  *
  * `Electrician` is the category of the company's Google profile.
  *
- * The street is missing on purpose: the Google profile and the privacy policy
- * publish different ones. The city is the same in both (#11).
+ * The address is the one in the privacy policy, the only one the site shows.
+ * The Google profile shows another; the client still has to confirm (#11).
  */
 export const companySchema = ({
     name,
@@ -32,6 +32,7 @@ export const companySchema = ({
     email: siteContact.email.address,
     address: {
         "@type": "PostalAddress",
+        streetAddress: "Rua Segunda, 1088 – Natal",
         addressLocality: "Ituiutaba",
         addressRegion: "MG",
         addressCountry: "BR",
