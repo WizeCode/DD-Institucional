@@ -1,5 +1,6 @@
 import { NO_EMAIL_URL, WRONG_WEBHOOK_URL } from "../../site/ports.mjs"
 import {
+    backupRecipients,
     expectBackups,
     deliveries,
     requireSubmission,
@@ -169,6 +170,18 @@ for (const { name, scenario } of [
         const kept = await expectBackups(data.nome, 1)
         expectDelivered(kept[0].fields, data, "/")
     })
+
+test("o e-mail de backup vai para cada endereço configurado", async ({
+    request,
+}) => {
+    const data = lead()
+    await setScenario(data.nome, { status: 500 })
+    await post(request, body(data))
+
+    await expect
+        .poll(() => backupRecipients(data.nome))
+        .toBe("backup@example.com, copy@example.com")
+})
 
 test("o backup não é usado quando o n8n aceita", async ({ request }) => {
     const data = lead()

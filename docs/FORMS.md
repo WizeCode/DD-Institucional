@@ -50,8 +50,8 @@ site não o segue, para não levar o Lead a outro endereço.
 ## O fluxo no n8n
 
 A homologação e a produção têm fluxos separados. O de homologação, "Derivada
-Institucional (staging)", só conhece a planilha e o WhatsApp de teste. O de produção é
-criado no #9, com os mesmos passos:
+Institucional (staging)", só conhece a planilha e o WhatsApp de teste. O de produção,
+"Derivada Institucional", usa os do cliente, com os mesmos passos:
 
 | Passo | Se der certo | Se falhar |
 | --- | --- | --- |
@@ -83,8 +83,8 @@ criado no #9, com os mesmos passos:
 
 ## Configuração
 
-Nenhum valor está no repositório, que é público. A homologação está cadastrada; a
-produção fica para o #9.
+Nenhum valor está no repositório, que é público. A homologação e a produção já estão
+cadastradas, com segredos diferentes.
 
 | Nome | Tipo | Onde fica |
 | --- | --- | --- |
@@ -97,9 +97,13 @@ produção fica para o #9.
 
 A homologação e a máquina local usam a chave pública de teste do Turnstile, que pede
 o segredo de teste. O remetente precisa ser de um domínio habilitado no Cloudflare
-Email Sending. A homologação usa o da WizeCode; o da produção é decidido no #9. Confirme
-com o dono da caixa de destino que o e-mail de teste chegou: a Cloudflare aceitar o envio
-não prova a entrega.
+Email Sending. Os dois ambientes usam o da WizeCode, sem mexer no DNS da Derivada.
+Confirme com o dono da caixa de destino que o e-mail de teste chegou: a Cloudflare
+aceitar o envio não prova a entrega.
+
+`BACKUP_EMAIL_TO` aceita mais de um endereço, separados por vírgula, e quem recebe vê os
+outros. Na produção, inclua a WizeCode: com o n8n fora do ar, nenhum alerta sai, e o
+backup é o único sinal de que algo quebrou.
 
 **Falha fechada:** se faltar qualquer item, a rota responde 503, o visitante vê o
 erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhook com
@@ -107,9 +111,8 @@ erro com o WhatsApp e nada é enviado a ninguém. O Preview só aceita um webhoo
 ambiente errado não mistura Leads de teste com os reais.
 
 **Os cinco segredos estão declarados**, sem valor, no `cloudflare.config.ts`. Na
-produção, o `cf` se recusa a publicar se algum faltar. Por isso, cadastre os dela
-**antes** do primeiro deploy da `main`. No Preview não há essa checagem: ele publica
-assim mesmo, o formulário responde 503 e o log mostra `config_missing`.
+produção, o `cf` se recusa a publicar se algum faltar. No Preview não há essa checagem:
+ele publica assim mesmo, o formulário responde 503 e o log mostra `config_missing`.
 
 ### Homologação
 
@@ -141,7 +144,8 @@ para o número de teste. Ligue o passo antes do roteiro e desligue no fim.
 5. Chame o webhook com um segredo errado. Esperado: 403 e nenhuma linha.
 
 A homologação usa as chaves de teste do Turnstile, que aprovam qualquer um. A
-verificação real só é exercitada com as chaves de produção (#9).
+verificação real só é exercitada com as chaves de produção, na virada (#13): até lá a
+produção não tem endereço.
 
 ### Local
 

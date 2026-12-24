@@ -5,7 +5,8 @@ export interface EmailMessage {
 
 export interface EmailAddresses {
     from: { email: string; name: string }
-    to: string
+    /** All of them get the same message and see each other. */
+    to: string[]
 }
 
 /**
