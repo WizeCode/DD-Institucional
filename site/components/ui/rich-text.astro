@@ -1,0 +1,16 @@
+---
+import { parseRich } from "@/lib/rich"
+
+/** Text with markers: `*texto*` is highlighted. */
+interface Props {
+    text: string
+}
+
+const parts = parseRich(Astro.props.text)
+---
+
+{
+    parts.map(({ text, accent }) =>
+        accent ? <span class="text-primary">{text}</span> : text
+    )
+}

@@ -1,0 +1,61 @@
+---
+import type { IconName } from "@/lib/icons"
+import type { Link } from "@/lib/link"
+import SectionHeading, {
+    type SectionHeadingData,
+} from "@/site/components/sections/section-heading.astro"
+import IconTile from "@/site/components/ui/icon-tile.astro"
+
+/**
+ * Request for a quote: the contact form, given in the slot, beside the contact
+ * channels and the opening hours.
+ *
+ * ```astro
+ * <Contact {...contact}>…the form…</Contact>
+ * ```
+ */
+export interface ContactData extends SectionHeadingData {
+    info: {
+        title: string
+        description: string
+        channels: (Link & { icon: IconName })[]
+        hours: { title: string; lines: string[] }
+    }
+}
+
+type Props = ContactData
+
+const { title, description, info } = Astro.props
+---
+
+<SectionHeading title={title} description={description} />
+<div class="mt-10 mb-6 grid gap-8 md:grid-cols-2">
+    {/* The frame of the form, with the old site's 783px breakpoint. */}
+    <div
+        class="rounded-2xl border border-muted-foreground px-8 py-6 min-[783px]:px-5"
+    >
+        <slot />
+    </div>
+    <div class="self-center text-center lg:text-left">
+        <h3 class="mb-2 text-2xl leading-[1.4] font-bold">{info.title}</h3>
+        <p>{info.description}</p>
+        <ul class="mt-8 space-y-4">
+            {
+                info.channels.map(({ icon, label, href }) => (
+                    <li class="flex items-center gap-4 rounded-2xl border border-muted-foreground p-2">
+                        <IconTile icon={icon} size="responsive" />
+                        <a href={href} class="underline">
+                            {label}
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+        <div
+            class="mt-4 space-y-1 rounded-2xl border border-muted-foreground bg-chrome p-6 text-chrome-foreground"
+        >
+            <p class="mb-5 font-bold">{info.hours.title}</p>
+            {info.hours.lines.map((line) => <p>{line}</p>)}
+        </div>
+    </div>
+</div>

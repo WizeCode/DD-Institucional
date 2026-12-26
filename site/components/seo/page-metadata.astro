@@ -1,0 +1,54 @@
+---
+import { siteMetadata } from "@/site/data/site.data"
+
+/**
+ * Search, sharing and icon tags. A page without its own address stays out of
+ * search and has nothing to share.
+ */
+interface Props {
+    title: string
+    description: string
+    canonical?: string
+}
+
+const { title, description, canonical } = Astro.props
+const url = canonical && new URL(canonical, Astro.site).href
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{
+    url ? (
+        <>
+            <link rel="canonical" href={url} />
+            <meta
+                name="robots"
+                content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+            />
+            <meta property="og:url" content={url} />
+            <meta property="og:site_name" content={siteMetadata.name} />
+            <meta property="og:locale" content="pt_BR" />
+            <meta
+                property="og:type"
+                content={canonical === "/" ? "website" : "article"}
+            />
+            <meta property="og:title" content={title} />
+            <meta property="og:description" content={description} />
+            <meta name="twitter:card" content="summary" />
+            <meta name="twitter:locale" content="pt_BR" />
+            <meta name="twitter:title" content={title} />
+            <meta name="twitter:description" content={description} />
+            <meta name="twitter:url" content={url} />
+        </>
+    ) : (
+        <meta name="robots" content="noindex" />
+    )
+}
+<link rel="icon" href="/ico/favicon-32x32.png" sizes="32x32" type="image/png" />
+<link
+    rel="icon"
+    href="/ico/favicon-192x192.png"
+    sizes="192x192"
+    type="image/png"
+/>
+<link rel="apple-touch-icon" href="/ico/apple-touch-icon.png" />

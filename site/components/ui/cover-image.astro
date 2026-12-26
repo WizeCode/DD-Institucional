@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+
+/** Picture that fills its container, which must be `relative`. */
+export interface CoverImageData {
+    src: ImageMetadata
+    alt: string
+    /** Part of the picture kept in view, as in CSS `object-position`. */
+    position: string
+}
+
+interface Props {
+    image: CoverImageData
+    /** Width it takes on each screen, as in the HTML `sizes`. */
+    sizes: string
+    /** For the picture seen as the page opens. */
+    priority?: boolean
+}
+
+const { image, sizes, priority = false } = Astro.props
+// Never larger than the original, which is itself the largest when it is small.
+const widths = [400, 640, 828, 1200, 1440].map((width) =>
+    Math.min(width, image.src.width)
+)
+---
+
+<Image
+    src={image.src}
+    alt={image.alt}
+    widths={[...new Set(widths)]}
+    sizes={sizes}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
+    style={{ objectPosition: image.position }}
+    class="absolute inset-0 size-full object-cover"
+/>

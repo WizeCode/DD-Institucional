@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+import type { IconName } from "@/lib/icons"
+import CoverImage, {
+    type CoverImageData,
+} from "@/site/components/ui/cover-image.astro"
+import IconTile from "@/site/components/ui/icon-tile.astro"
+
+/**
+ * Who the company is: the story and its strengths beside a picture. The slot
+ * goes under the picture.
+ *
+ * ```astro
+ * <About {...home.about}><Stats {...home.stats} /></About>
+ * ```
+ */
+export interface AboutData {
+    title: string
+    paragraphs: string[]
+    highlights: { icon: IconName; title: string; description: string }[]
+    image: CoverImageData
+    /** Placed over a corner of the picture. */
+    logo: { src: ImageMetadata; alt: string }
+}
+
+type Props = AboutData
+
+const { title, paragraphs, highlights, image, logo } = Astro.props
+---
+
+<div class="grid gap-8 md:grid-cols-2">
+    <div class="space-y-4 text-center lg:text-left">
+        <h2 class="text-[2rem] leading-[1.4] font-bold">{title}</h2>
+        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <ul class="space-y-3 pt-4 text-left">
+            {
+                highlights.map(({ icon, title, description }) => (
+                    <li class="flex items-center gap-3">
+                        <IconTile icon={icon} />
+                        <div>
+                            <p class="font-bold">{title}</p>
+                            <p class="text-sm leading-[1.4rem]">
+                                {description}
+                            </p>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+    <div class="flex flex-col gap-10 self-center md:gap-4">
+        <div class="relative h-84 overflow-hidden rounded-2xl px-6 py-4">
+            <CoverImage
+                image={image}
+                sizes="(min-width: 82.5rem) 620px, (min-width: 48rem) 48vw, 100vw"
+            />
+            <div
+                class="absolute inset-0 bg-linear-to-r/srgb from-black/25 via-transparent to-black/25"
+            >
+            </div>
+            <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={128}
+                densities={[1, 2, 3]}
+                class="relative ml-auto"
+            />
+        </div>
+        <slot />
+    </div>
+</div>

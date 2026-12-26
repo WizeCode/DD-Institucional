@@ -1,0 +1,51 @@
+---
+import Section from "@/site/components/layout/section.astro"
+import Benefits, {
+    type BenefitsData,
+} from "@/site/components/sections/benefits.astro"
+import Contact, {
+    type ContactData,
+} from "@/site/components/sections/contact.astro"
+import Portfolio, {
+    type PortfolioData,
+} from "@/site/components/sections/portfolio.astro"
+import HeroIcon, {
+    type HeroIconData,
+} from "@/site/components/sections/hero-icon.astro"
+import SlantedEdges from "@/site/components/ui/slanted-edges.astro"
+
+/**
+ * Whole page of a Solução. The slot is the contact form.
+ *
+ * ```astro
+ * <SolutionPage data={data}><ContactForm /></SolutionPage>
+ * ```
+ */
+export interface SolutionPageData {
+    hero: HeroIconData
+    benefits: BenefitsData
+    portfolio: PortfolioData
+    contact: ContactData
+}
+
+interface Props {
+    data: SolutionPageData
+}
+
+const { hero, benefits, portfolio, contact } = Astro.props.data
+---
+
+<HeroIcon {...hero} />
+<Section aria-label={benefits.title}>
+    <Benefits {...benefits} />
+</Section>
+<Section
+    aria-label={portfolio.title}
+    class="relative bg-chrome bg-linear-135/srgb from-chrome via-chrome-highlight to-chrome text-chrome-foreground"
+>
+    <SlantedEdges thick="right" />
+    <Portfolio {...portfolio} />
+</Section>
+<Section id="contato" aria-label={contact.title}>
+    <Contact {...contact}><slot /></Contact>
+</Section>

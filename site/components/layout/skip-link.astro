@@ -1,0 +1,16 @@
+---
+/** First stop of the keyboard: jumps over the menu. Hidden until focused. */
+interface Props {
+    label: string
+    href: string
+}
+
+const { label, href } = Astro.props
+---
+
+<a
+    href={href}
+    class="sr-only z-50 bg-background p-4 text-base font-bold text-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+>
+    {label}
+</a>

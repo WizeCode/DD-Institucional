@@ -1,0 +1,6 @@
+dist/
+node_modules/
+.astro/
+.cloudflare/
+playwright-report/
+test-results/

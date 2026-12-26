@@ -1,0 +1,66 @@
+---
+import { toOwnSection, type Link, type MenuItem } from "@/lib/link"
+import DesktopMenu from "@/site/components/layout/desktop-menu.astro"
+import { MobileMenu } from "@/site/components/layout/mobile-menu"
+import ButtonLink from "@/site/components/ui/button-link.astro"
+import Logo, { type LogoData } from "@/site/components/ui/logo.astro"
+
+/**
+ * Header of every page. Only the mobile menu is React, loaded only on the
+ * screen sizes that show it.
+ */
+export interface HeaderData {
+    logo: LogoData
+    /** Name of the menu for screen readers. */
+    menuLabel: string
+    menu: MenuItem[]
+    quote: Link
+    mobileMenu: {
+        /** Name of the panel for screen readers. */
+        title: string
+        openLabel: string
+        closeLabel: string
+        /** Opens in a new tab. */
+        quote: Link
+    }
+}
+
+interface Props {
+    data: HeaderData
+    /** Address of this page, highlighted in the menu. */
+    currentPath?: string
+    /** Sections of the menu that this page has too: their links stay on it. */
+    ownSections?: string[]
+}
+
+const { data, currentPath, ownSections = [] } = Astro.props
+const { logo, menuLabel, mobileMenu } = data
+const menu = data.menu.map((item) => toOwnSection(item, ownSections))
+const quote = toOwnSection(data.quote, ownSections)
+---
+
+<header
+    class="flex h-24 items-center justify-between bg-chrome px-4 text-base font-bold text-chrome-foreground"
+>
+    <div class="lg:flex-1">
+        <Logo data={logo} width={176} loading="eager" class="block w-fit" />
+    </div>
+    <DesktopMenu
+        label={menuLabel}
+        items={menu}
+        currentPath={currentPath}
+        class="hidden lg:block"
+    />
+    <div class="hidden flex-1 justify-end lg:flex">
+        <ButtonLink href={quote.href}>{quote.label}</ButtonLink>
+    </div>
+    <div class="lg:hidden">
+        <MobileMenu
+            client:media="(width < 64.0625rem)"
+            items={menu}
+            label={menuLabel}
+            currentPath={currentPath}
+            {...mobileMenu}
+        />
+    </div>
+</header>

@@ -1,0 +1,41 @@
+---
+import { cva, type VariantProps } from "class-variance-authority"
+
+/**
+ * Slanted yellow stripes on the top and bottom edges of the container, which
+ * must be `relative`. `thick` is the side where the bottom one is thicker; the
+ * top one mirrors it.
+ */
+const stripeVariants = cva(
+    "absolute left-0 h-[1.5625rem] w-full fill-primary",
+    {
+        variants: {
+            edge: { top: "top-[-1px]", bottom: "bottom-[-1px]" },
+            thick: { left: "", right: "" },
+        },
+        compoundVariants: [
+            { edge: "top", thick: "left", class: "rotate-180" },
+            { edge: "bottom", thick: "right", class: "-scale-x-100" },
+            { edge: "top", thick: "right", class: "-scale-y-100" },
+        ],
+    }
+)
+
+type Props = Required<Pick<VariantProps<typeof stripeVariants>, "thick">>
+
+const { thick } = Astro.props
+const edges = ["top", "bottom"] as const
+---
+
+{
+    edges.map((edge) => (
+        <svg
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class={stripeVariants({ edge, thick })}
+        >
+            <path d="M0 0l1000 100H0z" />
+        </svg>
+    ))
+}

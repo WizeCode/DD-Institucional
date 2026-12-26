@@ -1,0 +1,18 @@
+---
+import ContactForm from "@/site/components/forms/contact-form.astro"
+import SolutionPage from "@/site/components/templates/solution-page.astro"
+import { solutionPages } from "@/site/data/solutions.data"
+import BaseLayout from "@/site/layouts/base-layout.astro"
+
+export const getStaticPaths = () =>
+    solutionPages.map((page) => ({
+        params: { solution: page.href.replace("/solucoes/", "") },
+        props: page,
+    }))
+
+const { href, metadata, content } = Astro.props
+---
+
+<BaseLayout {...metadata} canonical={href} ownSections={["contato"]}>
+    <SolutionPage data={content}><ContactForm /></SolutionPage>
+</BaseLayout>

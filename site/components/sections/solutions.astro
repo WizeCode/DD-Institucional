@@ -1,0 +1,65 @@
+---
+import { ArrowRight } from "lucide-react"
+import type { IconName } from "@/lib/icons"
+import SectionHeading, {
+    type SectionHeadingData,
+} from "@/site/components/sections/section-heading.astro"
+import CoverImage, {
+    type CoverImageData,
+} from "@/site/components/ui/cover-image.astro"
+import IconTile from "@/site/components/ui/icon-tile.astro"
+
+/**
+ * One card for each Solução, with a link to its page.
+ *
+ * ```astro
+ * <Solutions {...home.solutions} />
+ * ```
+ */
+export interface SolutionsData extends SectionHeadingData {
+    linkLabel: string
+    items: {
+        name: string
+        description: string
+        href: string
+        icon: IconName
+        image: CoverImageData
+    }[]
+}
+
+type Props = SolutionsData
+
+const { title, description, linkLabel, items } = Astro.props
+
+const IMAGE_SIZES =
+    "(min-width: 82.5rem) 403px, (min-width: 64.0625rem) 31vw, (min-width: 48rem) 47vw, 100vw"
+---
+
+<SectionHeading title={title} description={description} />
+<ul class="mt-10 mb-6 grid gap-8 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
+    {
+        items.map(({ name, description, href, icon, image }) => (
+            <li class="flex flex-col overflow-hidden rounded-2xl bg-background shadow-[0_0_16px_4px_rgb(0_0_0/0.1)]">
+                <div class="relative flex h-44 items-end px-6 py-4">
+                    <CoverImage image={image} sizes={IMAGE_SIZES} />
+                    <div class="absolute inset-0 bg-linear-to-r/srgb from-black to-transparent to-80%" />
+                    <div class="relative">
+                        <IconTile icon={icon} size="large" />
+                    </div>
+                </div>
+                <div class="flex flex-col items-start gap-3 px-6 py-4">
+                    <h3 class="text-2xl leading-[1.4] font-bold">{name}</h3>
+                    <p>{description}</p>
+                    <a
+                        href={href}
+                        aria-label={`${linkLabel}: ${name}`}
+                        class="mt-2 flex items-center gap-2 font-bold transition-colors duration-200 hover:text-primary"
+                    >
+                        {linkLabel}
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                    </a>
+                </div>
+            </li>
+        ))
+    }
+</ul>

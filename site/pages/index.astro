@@ -1,0 +1,29 @@
+---
+import Section from "@/site/components/layout/section.astro"
+import ContactForm from "@/site/components/forms/contact-form.astro"
+import About from "@/site/components/sections/about.astro"
+import Contact from "@/site/components/sections/contact.astro"
+import HeroImage from "@/site/components/sections/hero-image.astro"
+import Reviews from "@/site/components/sections/reviews.astro"
+import Solutions from "@/site/components/sections/solutions.astro"
+import Stats from "@/site/components/sections/stats.astro"
+import { contact } from "@/site/data/contact.data"
+import * as home from "@/site/data/home.data"
+import BaseLayout from "@/site/layouts/base-layout.astro"
+---
+
+<BaseLayout {...home.metadata} canonical="/">
+    <HeroImage {...home.hero} />
+    <Section id="solucoes" aria-label={home.solutions.title}>
+        <Solutions {...home.solutions} />
+    </Section>
+    <Section id="sobre" aria-label={home.about.title}>
+        <About {...home.about}><Stats {...home.stats} /></About>
+    </Section>
+    <Section id="avaliacoes" aria-label={home.reviews.title}>
+        <Reviews {...home.reviews} />
+    </Section>
+    <Section id="contato" aria-label={contact.title}>
+        <Contact {...contact}><ContactForm /></Contact>
+    </Section>
+</BaseLayout>

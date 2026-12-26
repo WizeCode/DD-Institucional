@@ -1,0 +1,29 @@
+---
+import HeroFrame, {
+    type HeroFrameData,
+} from "@/site/components/sections/hero-frame.astro"
+import RichText from "@/site/components/ui/rich-text.astro"
+
+/**
+ * Opening of a page: title and buttons over a darkened picture, between two
+ * slanted yellow stripes. Full width, so it goes straight into the page.
+ *
+ * ```astro
+ * <HeroImage {...home.hero} />
+ * ```
+ */
+export interface HeroImageData extends HeroFrameData {
+    /** Accepts `*destaque*` and line breaks. */
+    title: string
+}
+
+type Props = HeroImageData
+
+const { title, ...frame } = Astro.props
+---
+
+<HeroFrame {...frame}>
+    <h1 class="mb-16 text-[2rem] leading-[1.4] font-bold whitespace-pre-line">
+        <RichText text={title} />
+    </h1>
+</HeroFrame>
