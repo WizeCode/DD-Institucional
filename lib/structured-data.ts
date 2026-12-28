@@ -10,8 +10,8 @@ const LOGO = `${BASE_URL}/ico/favicon-192x192.png`
  *
  * `Electrician` is the category of the company's Google profile.
  *
- * The address is the one in the privacy policy, the only one the site shows.
- * The Google profile shows another; the client still has to confirm (#11).
+ * The address must stay the same here, in the privacy policy and in the Google
+ * profile. The client confirmed it on 2026-12-28.
  */
 export const companySchema = ({
     name,
@@ -32,9 +32,10 @@ export const companySchema = ({
     email: siteContact.email.address,
     address: {
         "@type": "PostalAddress",
-        streetAddress: "Rua Segunda, 1088 – Natal",
+        streetAddress: "Avenida Dezessete, 1727 – Centro",
         addressLocality: "Ituiutaba",
         addressRegion: "MG",
+        postalCode: "38300-132",
         addressCountry: "BR",
     },
     openingHoursSpecification: {
