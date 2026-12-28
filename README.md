@@ -57,8 +57,8 @@ npm run test:e2e
 ## Publicação
 
 Cada merge na `development` publica `https://staging.site.derivadaengenharia.com`, um
-Preview do Worker, pelo Workers Builds, da Cloudflare. A produção ainda não tem endereço: o `www` continua
-no WordPress. Configuração e volta de versão em
+Preview do Worker, pelo Workers Builds, da Cloudflare. Cada merge na `main` publica
+`https://www.derivadaengenharia.com`. Configuração e volta de versão em
 [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 ## Documentação

@@ -51,8 +51,8 @@ site não o segue, para não levar o Lead a outro endereço.
 
 A homologação e a produção têm fluxos separados. O de homologação, "Derivada
 Institucional (staging)", só conhece a planilha e o WhatsApp de teste. O de produção,
-"Derivada Institucional", usa os do cliente, com os mesmos passos. Ele só é publicado no
-teste com o grupo do cliente (#9): antes da virada, confira que está ativo.
+"Derivada Institucional", usa os do cliente, com os mesmos passos. Até o teste
+com o grupo do cliente (#9), marcado para 28/12/2026, ele avisa o WhatsApp da WizeCode.
 
 | Passo | Se der certo | Se falhar |
 | --- | --- | --- |
@@ -145,8 +145,8 @@ para o número de teste. Ligue o passo antes do roteiro e desligue no fim.
 5. Chame o webhook com um segredo errado. Esperado: 403 e nenhuma linha.
 
 A homologação usa as chaves de teste do Turnstile, que aprovam qualquer um. A
-verificação real só é exercitada com as chaves de produção, na virada (#13): até lá a
-produção não tem endereço.
+verificação real só é exercitada com as chaves de produção, no `www`. Lá, todo envio
+entra na planilha do cliente: teste só com nome `TESTE`, e apague a linha depois.
 
 ### Local
 

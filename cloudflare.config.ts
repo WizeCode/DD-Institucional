@@ -6,8 +6,8 @@ import { bindings, defineConfig } from "cf/config"
  * production, and the reverse.
  *
  * Domains stay out of this file on purpose. With them here, every automatic
- * deploy replaces an existing DNS record without asking. Production has no
- * public address yet. See docs/OPERATIONS.md.
+ * deploy replaces an existing DNS record without asking. The `www` routes live
+ * in the dashboard. See docs/OPERATIONS.md.
  */
 export default defineConfig(({ isPreview, mode }) => ({
     worker: {

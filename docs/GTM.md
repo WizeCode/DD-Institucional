@@ -4,8 +4,7 @@ Para quem administra o contêiner `GTM-WTX8CZ8B`. Não é preciso ler o código.
 
 O site só avisa o GTM do que aconteceu. Quem decide o que fazer com o aviso (GA4,
 Google Ads, Pixel da Meta) são as tags que você cria. Os eventos de Lead e de WhatsApp
-existem só no site novo: enquanto o endereço ainda mostrar o WordPress, eles não
-aparecem.
+existem só no site novo, no ar desde 26/12/2026.
 
 ## Os eventos
 

@@ -55,9 +55,10 @@ for (const { path } of pages)
             email: "derivadaengenharia.br@gmail.com",
             address: {
                 "@type": "PostalAddress",
-                streetAddress: "Rua Segunda, 1088 – Natal",
+                streetAddress: "Avenida Dezessete, 1727 – Centro",
                 addressLocality: "Ituiutaba",
                 addressRegion: "MG",
+                postalCode: "38300-132",
                 addressCountry: "BR",
             },
             openingHoursSpecification: {

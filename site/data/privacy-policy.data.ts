@@ -11,7 +11,7 @@ export const content: LegalPageData = {
     blocks: [
         {
             paragraph:
-                "Bem-vindo à Derivada Engenharia, inscrita no CNPJ 57.305.065/0001-62, com sede na Rua Segunda, 1088 – Natal, Ituiutaba, Minas Gerais. Nosso compromisso é com a integridade e a segurança dos dados pessoais dos nossos usuários e clientes. Esta Política de Privacidade aplica-se a todas as interações digitais realizadas em nosso site www.derivadaengenharia.com, serviços associados, aplicativos móveis e outras plataformas digitais sob nosso controle.",
+                "Bem-vindo à Derivada Engenharia, inscrita no CNPJ 57.305.065/0001-62, com sede na Avenida Dezessete, 1727 – Centro, Ituiutaba, Minas Gerais. Nosso compromisso é com a integridade e a segurança dos dados pessoais dos nossos usuários e clientes. Esta Política de Privacidade aplica-se a todas as interações digitais realizadas em nosso site www.derivadaengenharia.com, serviços associados, aplicativos móveis e outras plataformas digitais sob nosso controle.",
         },
         {
             paragraph:
