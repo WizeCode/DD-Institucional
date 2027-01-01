@@ -1,6 +1,7 @@
 ---
 import { icons, type IconName } from "@/lib/icons"
 import type { Link } from "@/lib/link"
+import CurrentYear from "@/site/components/ui/current-year.astro"
 import Logo, { type LogoData } from "@/site/components/ui/logo.astro"
 import RichText from "@/site/components/ui/rich-text.astro"
 
@@ -10,6 +11,7 @@ export interface FooterData {
     socials: (Link & { icon: IconName })[]
     /** Titles accept the `*destaque*` marker. */
     sections: { title: string; links: Link[] }[]
+    /** `after` comes without the "© year." prefix, which follows the calendar. */
     credit: { before: string; link: Link; after: string }
     /** Always there, so that the choice about cookies can change. */
     openCookieNoticeLabel: string
@@ -75,7 +77,7 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" }
                 href={credit.link.href}
                 class="font-bold"
                 {...newTab}>{credit.link.label}</a
-            >{" "}{credit.after}
+            >{" "}© <CurrentYear />.{" "}{credit.after}
         </p>
         <button
             type="button"
