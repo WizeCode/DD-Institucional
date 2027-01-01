@@ -27,6 +27,12 @@ const manageCookies: Difference = {
     after: "Todos os direitos reservados.\nGerenciar Cookies",
 }
 
+const currentYear: Difference = {
+    reason: "O ano do rodapé acompanha o calendário, sem depender de um novo build.",
+    before: "© 2026.",
+    after: `© ${new Date().getFullYear()}.`,
+}
+
 const solutions = [
     { name: "CLIMATIZAÇÃO", href: "/solucoes/climatizacao" },
     { name: "SEGURANÇA", href: "/solucoes/seguranca" },
@@ -218,7 +224,10 @@ test.describe("menu no celular", () => {
 test.describe("rodapé", () => {
     test("mantém os textos e os destinos", async ({ page }) => {
         await page.goto(PAGE)
-        await expectReferenceText(footer(page), "footer", [manageCookies])
+        await expectReferenceText(footer(page), "footer", [
+            manageCookies,
+            currentYear,
+        ])
         for (const { name, href } of [
             { name: "HOME", href: "/" },
             ...solutions,
