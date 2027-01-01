@@ -85,7 +85,7 @@ export const footer: FooterData = {
             label: "WizeCode",
             href: "https://www.instagram.com/wize.code/",
         },
-        after: "© 2026. Derivada Engenharia. Todos os direitos reservados.",
+        after: "Derivada Engenharia. Todos os direitos reservados.",
     },
     openCookieNoticeLabel: "Gerenciar Cookies",
 }
